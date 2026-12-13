@@ -1,0 +1,2929 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Talent & EU ESCO Career Ladder · 99题天赋与欧盟职业阶梯测评</title>
+<style>
+:root {
+  --primary: #1e40af;
+  --primary-light: #eff6ff;
+  --primary-mid: #dbeafe;
+  --accent: #0f766e;
+  --accent-light: #f0fdfa;
+  --ok: #15803d;
+  --warn: #b45309;
+  --bg: #f8fafc;
+  --card: #ffffff;
+  --text: #0f172a;
+  --muted: #64748b;
+  --border: #e2e8f0;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+header {
+  background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 55%, #0f766e 100%);
+  color: #fff;
+  padding: 20px 24px;
+}
+.header-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+header h1 { margin: 0; font-size: 21px; letter-spacing: -0.3px; }
+header p { margin: 4px 0 0; opacity: 0.9; font-size: 13.5px; }
+
+.lang-switch {
+  display: flex;
+  background: rgba(255,255,255,0.16);
+  padding: 4px;
+  border-radius: 999px;
+  gap: 4px;
+}
+.lang-switch button {
+  border: none;
+  background: transparent;
+  color: #fff;
+  padding: 5px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  transition: 0.2s;
+}
+.lang-switch button.active {
+  background: #fff;
+  color: var(--primary);
+}
+
+nav {
+  background: #fff;
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 15;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+}
+.nav-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 10px 16px;
+}
+nav button {
+  border: 1px solid var(--border);
+  background: #fff;
+  color: var(--text);
+  padding: 6px 11px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 12.5px;
+  font-weight: 500;
+  transition: 0.15s;
+}
+nav button:hover { border-color: var(--primary); color: var(--primary); }
+nav button.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+nav button.opt-hidden { display: none !important; }
+
+main { max-width: 1120px; margin: 0 auto; padding: 20px 16px 56px; }
+section {
+  display: none;
+  background: var(--card);
+  border-radius: 12px;
+  padding: 24px;
+  border: 1px solid var(--border);
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+section.active { display: block; }
+h2 { color: var(--primary); margin-top: 0; font-size: 20px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
+h3 { color: var(--text); font-size: 16.5px; margin: 18px 0 8px; }
+
+.verse {
+  background: var(--primary-light);
+  border-left: 4px solid var(--primary);
+  padding: 10px 14px;
+  margin: 14px 0;
+  font-size: 13.5px;
+  color: #1e3a8a;
+  border-radius: 0 8px 8px 0;
+}
+label { display: block; margin: 10px 0 5px; font-weight: 600; font-size: 14px; }
+input[type=text], input[type=date], textarea, select {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 14px;
+  background: #fff;
+}
+input:focus, textarea:focus, select:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(30,64,175,0.1); }
+textarea { min-height: 75px; }
+
+.btn {
+  background: var(--primary);
+  color: #fff;
+  border: none;
+  padding: 8px 15px;
+  border-radius: 8px;
+  cursor: pointer;
+  margin: 6px 6px 0 0;
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.btn:hover { opacity: 0.92; }
+.btn.sec { background: #64748b; }
+.btn.teal { background: var(--accent); }
+.btn.indigo { background: #4338ca; }
+
+table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 14px; }
+th { background: var(--primary); color: #fff; padding: 8px; font-weight: 600; }
+td { border: 1px solid var(--border); padding: 8px; text-align: center; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+.card { border: 1px solid var(--border); border-radius: 10px; padding: 14px; background: #fff; }
+.role-badge {
+  display: inline-block;
+  background: var(--primary);
+  color: #fff;
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 6px;
+  margin-bottom: 6px;
+}
+.barwrap { background: #e2e8f0; border-radius: 999px; flex: 1; height: 12px; overflow: hidden; }
+.bar { height: 100%; background: var(--primary); border-radius: 999px; transition: width 0.3s ease; }
+.row { display: flex; align-items: center; gap: 10px; margin: 6px 0; }
+
+.days { display: grid; grid-template-columns: repeat(10, 1fr); gap: 6px; }
+.day {
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  padding: 8px 0;
+  text-align: center;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  user-select: none;
+}
+.day.done { background: var(--ok); color: #fff; border-color: var(--ok); }
+
+.tag {
+  display: inline-block;
+  background: var(--primary-mid);
+  color: var(--primary);
+  padding: 3px 10px;
+  border-radius: 999px;
+  margin: 3px;
+  font-size: 12.5px;
+  font-weight: 500;
+}
+.esco-tag {
+  display: inline-block;
+  background: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  color: #1e293b;
+  padding: 4px 10px;
+  border-radius: 6px;
+  margin: 3px;
+  font-size: 12.5px;
+}
+.result {
+  background: var(--accent-light);
+  border: 1px solid #99f6e4;
+  padding: 16px;
+  border-radius: 10px;
+  margin-top: 16px;
+}
+.muted { color: var(--muted); font-size: 13px; }
+.sub-divider { border: 0; border-top: 1px dashed #cbd5e1; margin: 22px 0; }
+
+/* Quiz & Assessment Styling */
+.quiz-sticky {
+  position: sticky;
+  top: 48px;
+  background: #fff;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+  z-index: 8;
+  margin-bottom: 12px;
+}
+.filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 8px;
+}
+.filter-pills button {
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: #334155;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  cursor: pointer;
+}
+.filter-pills button.active {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+.q-item {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #f1f5f9;
+  padding: 10px 4px;
+  gap: 10px;
+}
+.q-item.hidden { display: none; }
+.q-text { flex: 1; min-width: 260px; font-size: 14px; }
+.q-dim-hint { font-size: 11.5px; color: var(--muted); display: block; margin-top: 2px; }
+.likert { display: flex; gap: 5px; align-items: center; }
+.likert label {
+  margin: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  font-size: 13px;
+  font-weight: 600;
+  transition: 0.15s;
+}
+.likert input { display: none; }
+.likert label:has(input:checked) {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+}
+
+.center-banner {
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin: 16px 0 8px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.mbti-pair {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin-bottom: 10px;
+  background: #f8fafc;
+}
+.mbti-choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 8px;
+  margin-top: 8px;
+}
+.mbti-opt {
+  border: 1px solid #cbd5e1;
+  background: #fff;
+  border-radius: 8px;
+  padding: 8px 10px;
+  cursor: pointer;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 13.5px;
+  margin: 0;
+}
+.mbti-opt:has(input:checked) {
+  border-color: var(--primary);
+  background: var(--primary-light);
+}
+
+/* Career Ladder & EU ESCO Visual Blueprint */
+.ladder-container {
+  margin-top: 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  background: #fff;
+}
+.ladder-header {
+  background: #0f172a;
+  color: #fff;
+  padding: 14px 18px;
+}
+.ladder-header h3 { color: #fff; margin: 0; font-size: 16.5px; }
+.ladder-header p { margin: 4px 0 0; font-size: 13px; color: #cbd5e1; }
+.ladder-steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0;
+}
+.ladder-step {
+  padding: 15px;
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.ladder-badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: 4px;
+  margin-bottom: 6px;
+}
+.lvl-1 { background: #e0f2fe; color: #0369a1; }
+.lvl-2 { background: #dcfce7; color: #15803d; }
+.lvl-3 { background: #fef3c7; color: #b45309; }
+.lvl-4 { background: #fae8ff; color: #86198f; }
+.ladder-role { font-weight: 700; font-size: 14.5px; color: var(--text); margin-bottom: 6px; }
+.ladder-desc { font-size: 13px; color: var(--muted); margin: 0; }
+.esco-box {
+  padding: 14px 18px;
+  background: #f8fafc;
+  border-top: 1px solid var(--border);
+}
+
+.map-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 12px;
+  margin-top: 14px;
+}
+.map-box {
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px;
+}
+.map-box h4 {
+  margin: 0 0 8px;
+  font-size: 14px;
+  color: var(--primary);
+}
+.map-box ul {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 13.5px;
+}
+.map-box li { margin-bottom: 4px; }
+
+@media print {
+  nav, header, .btn, .noprint, .quiz-sticky { display: none !important; }
+  section { display: block !important; box-shadow: none; border: none; page-break-after: always; }
+  body.pm section:not(#map) { display: none !important; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div>
+      <h1 data-i18n="appTitle">99题天赋与欧盟职业阶梯测评</h1>
+      <p data-i18n="appSub">10大 ESCO 知识领域 · DISC · MBTI · 九型人格 (Enneagram) · Word/PPT 导出</p>
+    </div>
+    <div class="lang-switch">
+      <button onclick="setLang('zh')" id="btn-zh" class="active">中文</button>
+      <button onclick="setLang('en')" id="btn-en">English</button>
+      <button onclick="setLang('nl')" id="btn-nl">Nederlands</button>
+    </div>
+  </div>
+</header>
+
+<nav>
+  <div class="nav-inner">
+    <button data-tab="home" class="active" data-i18n="navHome">开始</button>
+    <button data-tab="quiz" data-i18n="navQuiz">★ 99题天赋测评</button>
+    <button data-tab="disc" data-i18n="navDisc">DISC 行为测评</button>
+    <button data-tab="mbti" data-i18n="navMbti">MBTI 人格测评</button>
+    <button data-tab="enneagram" data-i18n="navEnneagram">九型人格 Enneagram</button>
+    <button data-tab="skills" data-i18n="navSkills">S/T 技能测评</button>
+    <button data-tab="knowledge" id="navKnowledgeBtn" data-i18n="navKnowledge">K 知识测评 (可选)</button>
+    <button data-tab="energy" data-i18n="navEnergy">① 精力记录</button>
+    <button data-tab="feedback" data-i18n="navFb">② 三人反馈</button>
+    <button data-tab="circles" data-i18n="navCircles">③ 三个圈</button>
+    <button data-tab="score" data-i18n="navScore">④ 四看打分</button>
+    <button data-tab="roadmap" data-i18n="navRoadmap">⑤ 30→90天计划</button>
+    <button data-tab="map" data-i18n="navMap">⑥ 职业地图</button>
+  </div>
+</nav>
+
+<main>
+<!-- HOME -->
+<section id="home" class="active">
+  <h2 data-i18n="homeTitle">欢迎来到全景天赋与欧盟 ESCO 职业阶梯探索中心</h2>
+  <p data-i18n="homeIntro">本工具整合了<strong>99题天赋测评</strong>、<strong>10大 ESCO 知识领域匹配 (01–10)</strong>、<strong>DISC 行为测评</strong>、<strong>MBTI 人格测评</strong>、<strong>九型人格 (Enneagram) 测评</strong>、<strong>S/T 技能测评</strong>、<strong>可选 K-知识测评</strong>、<strong>30→90天行动实验与计划</strong>，并支持一键导出 <strong>Word (.doc)</strong> 与 <strong>PPT (.ppt)</strong>。</p>
+  <div class="verse" data-i18n="homeVerse">“我要称谢你，因我受造奇妙可畏。”——诗篇 139:14</div>
+  <p data-i18n="homeTip"><strong>使用建议：</strong>先完成 <b>99题天赋测评</b>、<b>DISC</b>、<b>MBTI</b> 与 <b>九型人格 (Enneagram)</b>，再按需填写 <b>S/T 技能测评</b> 与 <b>可选 K 知识测评</b>，最后在 <b>职业地图</b> 智能综合生成并导出 Word 或 PPT。</p>
+  <div class="noprint">
+    <button class="btn" onclick="switchTab('quiz')" data-i18n="btnStartQuiz">开始 99题测评 →</button>
+    <button class="btn teal" onclick="exportWordReport()" data-i18n="btnExportWord">导出 Word 报告 (.doc)</button>
+    <button class="btn indigo" onclick="exportPptSlides()" data-i18n="btnExportPpt">导出 PPT 幻灯片 (.ppt)</button>
+    <button class="btn sec" onclick="exportData()" data-i18n="btnExportJson">导出备份 (JSON)</button>
+    <label class="btn sec" style="font-weight:500"><span data-i18n="btnImport">导入备份</span><input type="file" accept=".json" style="display:none" onchange="importData(this.files[0])"></label>
+    <button class="btn sec" onclick="window.print()" data-i18n="btnPrintAll">打印全部</button>
+    <button class="btn sec" onclick="resetAll()" data-i18n="btnReset">清空数据</button>
+  </div>
+</section>
+
+<!-- 99-QUESTION QUIZ -->
+<section id="quiz">
+  <h2 data-i18n="quizTitle">99题全景天赋测评（含9道关键偏好题 · 映射10大 ESCO 知识领域）</h2>
+  <p data-i18n="quizDesc">按真实情况作答：<strong>1 = 完全不符合</strong>，<strong>2 = 较少符合</strong>，<strong>3 = 一般/中立</strong>，<strong>4 = 比较符合</strong>，<strong>5 = 非常符合</strong>。已融入你的9道关键偏好与应对方式题目，系统将自动匹配 <strong>10 大 ESCO 知识领域 (01–10)</strong> 与<strong>四级职业发展阶梯</strong>。</p>
+  <div class="quiz-sticky">
+    <div class="row">
+      <span id="qzCountText" style="font-weight:700;font-size:14px">0 / 99</span>
+      <div class="barwrap"><div class="bar" id="qzTopBar" style="width:0%"></div></div>
+      <button class="btn sec noprint" style="margin:0;padding:4px 10px;font-size:12px" onclick="clearQuiz()" data-i18n="btnClearQuiz">重置测评</button>
+    </div>
+    <div class="filter-pills noprint" id="qzFilters"></div>
+  </div>
+  <div id="qzBox"></div>
+  <div id="qzRes"></div>
+</section>
+
+<!-- DISC QUESTIONNAIRE & ANALYSIS -->
+<section id="disc">
+  <h2 data-i18n="discTitle">DISC 行为风格问卷与分析 (D · I · S · C)</h2>
+  <p data-i18n="discDesc">评估你在日常协作与任务推进中的行为偏好（1–5分）：<strong>D 支配</strong>、<strong>I 影响</strong>、<strong>S 稳健</strong>、<strong>C 严谨</strong>。</p>
+  <div id="discBox"></div>
+  <div id="discRes"></div>
+</section>
+
+<!-- MBTI QUESTIONNAIRE & ANALYSIS -->
+<section id="mbti">
+  <h2 data-i18n="mbtiTitle">MBTI 人格类型问卷与分析 (E/I · S/N · T/F · J/P)</h2>
+  <p data-i18n="mbtiDesc">在每组维度中勾选更贴近你自然状态的选项，系统将自动计算四维倾向与 <strong>MBTI 类型分析</strong>。</p>
+  <div id="mbtiBox"></div>
+  <div id="mbtiRes"></div>
+</section>
+
+<!-- ENNEAGRAM QUESTIONNAIRE & ANALYSIS -->
+<section id="enneagram">
+  <h2 data-i18n="enneaTitle">九型人格测试 (Enneagram · 三大中心与九种类型)</h2>
+  <p data-i18n="enneaDesc">九型人格（Enneagram）将性格分为 <strong>9 种类型</strong> 与 <strong>3 大中心</strong>：<strong>思考主導（腦中心：第5、6、7型）</strong>、<strong>感情主導（心中心：第2、3、4型）</strong>、<strong>行動主導（腹中心：第8、9、1型）</strong>。请按 1–5 分评估你的核心动机、恐懼与慾望。</p>
+  <div id="enneaBox"></div>
+  <div id="enneaRes"></div>
+</section>
+
+<!-- SKILL TEST (S & T PILLARS) -->
+<section id="skills">
+  <h2 data-i18n="skTitle">欧盟 ESCO 技能测评 (S - Skills &amp; T - Transversal Skills)</h2>
+  <p data-i18n="skDesc">对照 ESCO 技能与横向能力框架（<strong>S1–S8</strong> 专业技能与 <strong>T1–T6</strong> 横向能力），评估你当前的熟练度（1–5分）并生成优势技能雷达与提升建议。</p>
+  <div id="skBox"></div>
+  <div id="skRes"></div>
+</section>
+
+<!-- OPTIONAL KNOWLEDGE TEST (K - KNOWLEDGE 00-10, 99) -->
+<section id="knowledge">
+  <h2 data-i18n="knTitle">可选 · 欧盟 ESCO 知识领域测评 (K - Knowledge)</h2>
+  <p data-i18n="knDesc">本模块为<strong>选填项</strong>。你可以随时显示或隐藏导航栏中的“知识测评 (可选)”，并按 ESCO 知识领域（01–10 十大核心领域及 00/99 参考项）评估你的知识掌握度（1–5分）。</p>
+  <div class="noprint" style="margin-bottom:12px">
+    <button class="btn sec" onclick="toggleKnowledgeTab()" id="btnToggleKnTab"></button>
+  </div>
+  <div id="knBox"></div>
+  <div id="knRes"></div>
+</section>
+
+<!-- 1. ENERGY LOG -->
+<section id="energy">
+  <h2 data-i18n="enTitle">① 精力观察记录表</h2>
+  <p data-i18n="enDesc">每天花5分钟记录：哪件事让你越做越有劲（充电）？哪件事让你感到消耗（耗电）？坚持两周，天赋规律自然显现。</p>
+  <div class="grid">
+    <div><label data-i18n="lblDate">日期</label><input type="date" id="lgDate"></div>
+    <div><label data-i18n="lblAct">我做了什么</label><input type="text" id="lgAct"></div>
+    <div><label data-i18n="lblFeel">精力状态</label>
+      <select id="lgFeel">
+        <option value="+" data-i18n="optPlus">＋ 越做越有劲 (充电)</option>
+        <option value="0" data-i18n="optZero">○ 平常 (中性)</option>
+        <option value="-" data-i18n="optMinus">－ 特别疲惫 (耗电)</option>
+      </select>
+    </div>
+    <div><label data-i18n="lblFb">结果或他人反馈</label><input type="text" id="lgFb"></div>
+  </div>
+  <button class="btn" onclick="addLog()" data-i18n="btnAdd">添加</button>
+  <table>
+    <thead><tr><th data-i18n="thDate">日期</th><th data-i18n="thAct">事件</th><th data-i18n="thFeel">状态</th><th data-i18n="thFb">反馈</th><th></th></tr></thead>
+    <tbody id="lgBody"></tbody>
+  </table>
+  <div class="result" id="lgSum"></div>
+</section>
+
+<!-- 2. 3-PERSON FEEDBACK -->
+<section id="feedback">
+  <h2 data-i18n="fbTitle">② 三人视角反馈（家人 · 老师或同学 · 朋友）</h2>
+  <p data-i18n="fbDesc">分别邀请<strong>家人</strong>、<strong>老师或同学</strong>、<strong>朋友</strong>回答下面三个问题并提炼关键词，系统自动统计跨视角共识。</p>
+  <div class="grid" id="fbBox"></div>
+  <div class="result" id="fbRes"></div>
+</section>
+
+<!-- 3. THREE CIRCLES -->
+<section id="circles">
+  <h2 data-i18n="ciTitle">③ 三个圈：热爱 · 擅长 · 价值</h2>
+  <p data-i18n="ciDesc">每行输入一项。尽量使用相同的关键词，系统会自动计算三圈交汇点。</p>
+  <div class="grid">
+    <div><label data-i18n="ciL1">我热爱做的事 (Passion)</label><textarea data-bind="circles.like" data-after="anaCircles"></textarea></div>
+    <div><label data-i18n="ciL2">我擅长做的事 (Strength)</label><textarea data-bind="circles.good" data-after="anaCircles"></textarea></div>
+    <div><label data-i18n="ciL3">他人与社会需要的事 (Value)</label><textarea data-bind="circles.need" data-after="anaCircles"></textarea></div>
+  </div>
+  <div class="result" id="ciRes"></div>
+</section>
+
+<!-- 4. 4-CRITERIA SCORING -->
+<section id="score">
+  <h2 data-i18n="scTitle">④ 四看标准打分</h2>
+  <p data-i18n="scDesc">将候选方向加入列表，从四个维度（1-5分）评估。16分以上为核心天赋，12-15分为潜力方向。</p>
+  <div class="row noprint">
+    <input type="text" id="cdName">
+    <button class="btn" onclick="addCand()" style="margin:0" data-i18n="btnAdd">添加</button>
+  </div>
+  <div class="grid" id="cdBox" style="margin-top:12px"></div>
+  <div class="result" id="cdRank"></div>
+</section>
+
+<!-- 5. MERGED 30-DAY EXPERIMENT + 90-DAY PLAN -->
+<section id="roadmap">
+  <h2 data-i18n="rmTitle">⑤ 30天微实验与90天职业阶梯计划</h2>
+  <p data-i18n="rmDesc">先通过<strong>30天每日微实验</strong>验证真实手感，再推进<strong>90天分阶段计划</strong>稳步攀登职业阶梯。</p>
+  <h3 data-i18n="exSubTitle">Part A · 30天微实验打卡与复盘</h3>
+  <div class="grid">
+    <div><label data-i18n="exName">实验主题</label><input type="text" data-bind="exp.name"></div>
+    <div><label data-i18n="exStart">开始日期</label><input type="date" data-bind="exp.start"></div>
+  </div>
+  <label data-i18n="exCheck">30天打卡面板</label>
+  <div class="days" id="exDays"></div>
+  <p id="exProg" class="muted"></p>
+  <div class="grid">
+    <div><label data-i18n="exR1">复盘一：我还想继续深耕吗？为什么？</label><textarea data-bind="exp.q1"></textarea></div>
+    <div><label data-i18n="exR2">复盘二：我取得了哪些具体进步？</label><textarea data-bind="exp.q2"></textarea></div>
+    <div><label data-i18n="exR3">复盘三：外界或他人给出了什么反馈？</label><textarea data-bind="exp.q3"></textarea></div>
+  </div>
+  <hr class="sub-divider">
+  <h3 data-i18n="plSubTitle">Part B · 90天行动计划清单</h3>
+  <div id="plProg"></div>
+  <div class="grid" id="plBox" style="margin-top:12px"></div>
+</section>
+
+<!-- 6. SMART MAP & EXPORT -->
+<section id="map">
+  <h2 data-i18n="mpTitle">⑥ 智能天赋与 10 大 ESCO 职业阶梯地图</h2>
+  <p class="noprint" data-i18n="mpDesc">点击“⚡ 智能综合生成”，系统将自动综合 99 题测评、10 大 ESCO 知识领域、DISC、MBTI、九型人格 (Enneagram)、技能测评及 30→90 天进度，并支持一键导出 Word 或 PPT。</p>
+  <div class="noprint">
+    <button class="btn" onclick="autoMap(false)" data-i18n="btnAutoMap">⚡ 智能综合生成</button>
+    <button class="btn teal" onclick="exportWordReport()" data-i18n="btnExportWord">导出 Word 报告 (.doc)</button>
+    <button class="btn indigo" onclick="exportPptSlides()" data-i18n="btnExportPpt">导出 PPT 幻灯片 (.ppt)</button>
+    <button class="btn sec" onclick="printMap()" data-i18n="btnPrintMap">打印地图</button>
+  </div>
+
+  <div id="smartFriendlyView" class="result"></div>
+
+  <h3 data-i18n="mpEditTitle">可编辑微调字段（自动同步至 Word / PPT 报告）</h3>
+  <div class="grid">
+    <div><label data-i18n="mpMain">核心天赋 · DISC · MBTI · 九型人格画像</label><textarea data-bind="map.main" data-after="renderFriendlyMap"></textarea></div>
+    <div><label data-i18n="mpSub">技能测评 · 知识测评 · 三人共识</label><textarea data-bind="map.sub" data-after="renderFriendlyMap"></textarea></div>
+  </div>
+  <label data-i18n="mpDirs">10 大 ESCO 知识领域匹配职业与四级阶梯路径</label><textarea data-bind="map.dirs" data-after="renderFriendlyMap" style="min-height:110px"></textarea>
+  <label data-i18n="mpActs">30→90天核心行动与实验总结</label><textarea data-bind="map.acts" data-after="renderFriendlyMap"></textarea>
+</section>
+</main>
+
+<script>
+const KEY = 'talent_esco_10cat_v7';
+const def = {
+  lang: 'zh',
+  showKnowledgeTab: true,
+  log: [], fb: [],
+  circles: { like: '', good: '', need: '' },
+  quiz: {}, disc: {}, mbti: {}, enneagram: {}, skills: {}, knowledge: {},
+  cands: [],
+  exp: { name: '', start: '', days: [], q1: '', q2: '', q3: '' },
+  plan: {}, map: { main: '', sub: '', dirs: '', acts: '' }
+};
+let S = {};
+try { S = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { S = {}; }
+for (const k in def) { if (S[k] === undefined) S[k] = JSON.parse(JSON.stringify(def[k])); }
+const save = () => localStorage.setItem(KEY, JSON.stringify(S));
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const getP = p => p.split('.').reduce((o, k) => o[k], S);
+function setP(p, v) { const ks = p.split('.'); const last = ks.pop(); ks.reduce((o, k) => o[k], S)[last] = v; save(); }
+
+let quizFilter = 'all';
+
+/* ==================== 10 ESCO KNOWLEDGE CATEGORIES (01 - 10) + 00 / 99 ==================== */
+const ESCO_K_FIELDS = [
+  { code: '01', en: '01 - education', zh: '01 - 教育学 (Education)', nl: '01 - Onderwijs (Education)' },
+  { code: '02', en: '02 - arts and humanities', zh: '02 - 艺术与人文 (Arts & Humanities)', nl: '02 - Kunst & Geesteswetenschappen' },
+  { code: '03', en: '03 - social sciences, journalism and information', zh: '03 - 社会科学、新闻与信息', nl: '03 - Sociale Wetenschappen, Journalistiek & Informatie' },
+  { code: '04', en: '04 - business, administration and law', zh: '04 - 商业、管理与法律', nl: '04 - Bedrijfskunde, Bestuur & Recht' },
+  { code: '05', en: '05 - natural sciences, mathematics and statistics', zh: '05 - 自然科学、数学与统计学', nl: '05 - Natuurwetenschappen, Wiskunde & Statistiek' },
+  { code: '06', en: '06 - information and communication technologies (icts)', zh: '06 - 信息与通信技术 (ICT)', nl: '06 - Informatie- & Communicatietechnologie (ICT)' },
+  { code: '07', en: '07 - engineering, manufacturing and construction', zh: '07 - 工程、制造业与建筑', nl: '07 - Techniek, Industrie & Bouw' },
+  { code: '08', en: '08 - agriculture, forestry, fisheries and veterinary', zh: '08 - 农业、林业、渔业与兽医学', nl: '08 - Landbouw, Bosbouw, Visserij & Diergeneeskunde' },
+  { code: '09', en: '09 - health and welfare', zh: '09 - 健康与福利', nl: '09 - Gezondheid & Welzijn' },
+  { code: '10', en: '10 - services', zh: '10 - 服务业 (Services)', nl: '10 - Dienstverlening (Services)' }
+];
+
+const ESCO_K_EXTRA = [
+  { code: '00', en: '00 - generic programmes and qualifications', zh: '00 - 通识课程与综合资格', nl: '00 - Algemene Programma’s & Kwalificaties' },
+  { code: '99', en: '99 - field unknown', zh: '99 - 领域未界定 (Field Unknown)', nl: '99 - Vakgebied Onbekend' }
+];
+
+/* ==================== 11 TALENT DIMENSIONS (99 QUESTIONS) WITH USER CRITICAL QUESTIONS ==================== */
+const DIMENSIONS = [
+  {
+    id: 'science_math',
+    escoCode: '05',
+    short: { zh: '1.数理科学', en: '1.Natural Sci & Math', nl: '1.Natuurwetenschap & Wiskunde' },
+    name: { zh: '自然科学、数学与统计 [ESCO 05]', en: 'Natural Sciences, Math & Statistics [ESCO 05]', nl: 'Natuurwetenschappen, Wiskunde & Statistiek [ESCO 05]' },
+    questions: {
+      zh: [
+        '面对复杂现象时，我总想追根溯源，弄清背后的底层原理和因果链条。',
+        '我擅长从大量杂乱的数据或实验记录中发现规律、异常值和统计趋势。',
+        '做判断前，我习惯先寻找可验证的客观证据，而不是凭直觉或从众下结论。',
+        '我喜欢推演逻辑谜题、数学模型或假设检验，享受严密推理带来的清晰感。',
+        '在阅读专业文献、研究报告或技术白皮书时，我能快速抓住核心论证框架。',
+        '当一个结论存在漏洞时，我通常能敏锐地指出前提假设或数据样本的偏差。',
+        '我愿意花较长时间独立钻研一个高难度课题，直到把所有细节彻底搞懂。',
+        '我习惯用结构化图表、变量矩阵或因果图来梳理复杂问题。',
+        '你喜欢热闹还是一个人安静听音乐或看书？（越偏向安静独处/阅读/听音乐思考得分越高）'
+      ],
+      en: [
+        'When facing complex phenomena, I instinctively dig for underlying principles and root causes.',
+        'I excel at spotting patterns, anomalies, and statistical trends inside raw datasets.',
+        'Before forming conclusions, I look for verifiable evidence rather than relying on hearsay.',
+        'I enjoy mathematical modeling, logic puzzles, and hypothesis testing.',
+        'When reading research papers or technical reports, I quickly grasp the core methodology.',
+        'I easily spot flawed assumptions or sample biases in an argument.',
+        'I willingly immerse myself in deep research until every piece of a hard problem makes sense.',
+        'I naturally organize complex issues into structured matrices, variables, and causal diagrams.',
+        'Do you prefer lively crowds or quietly listening to music or reading alone? (Higher score = stronger quiet/solo focus)'
+      ],
+      nl: [
+        'Bij complexe verschijnselen zoek ik automatisch naar de onderliggende principes en oorzaken.',
+        'Ik herken snel patronen, afwijkingen en statistische trends in ruwe datasets.',
+        'Voordat ik conclusies trek, zoek ik eerst verifieerbaar bewijs in plaats van aannames.',
+        'Ik houd van wiskundige modellen, logische puzzels en het testen van hypothesen.',
+        'Bij het lezen van onderzoeksrapporten doorzie ik snel de kern van de methodologie.',
+        'Ik merk zwakke aannames of vertekeningen in een redenering direct op.',
+        'Ik verdiep me graag langdurig in een lastig vraagstuk totdat elk detail klopt.',
+        'Ik breng complexe problemen vanzelf in kaart met variabelen en oorzaak-gevolgschema’s.',
+        'Houd je meer van drukte of van rustig alleen muziek luisteren of lezen? (Hogere score = meer rust/alleen)'
+      ]
+    },
+    escoRoles: {
+      zh: ['ESCO 05 / 211-212: 数据科学家、统计学家与定量分析师', 'ESCO 05 / 2131: 生物、化学与地球科学研究员', 'ESCO 05 / 2120: 精算师与风险建模专家'],
+      en: ['ESCO 05: Data Scientists, Statisticians & Quantitative Analysts', 'ESCO 05: Biologists, Chemists & Earth Scientists', 'ESCO 05: Actuaries & Quantitative Risk Modelers'],
+      nl: ['ESCO 05: Data Scientists, Statistici & Kwantitatief Analisten', 'ESCO 05: Biologen, Chemici & Aardwetenschappers', 'ESCO 05: Actuarissen & Kwantitatief Risicomodelleurs']
+    },
+    ladder: {
+      zh: [
+        { lvl: 'L1 · 入门阶梯', role: '初级数据分析师 / 实验室研究员', desc: '执行数据清洗、统计检验与实验记录，产出可靠分析报告。' },
+        { lvl: 'L2 · 进阶阶梯', role: '高级数据科学家 / 科研项目骨干', desc: '构建预测与因果模型，主导核心研究课题并验证结论。' },
+        { lvl: 'L3 · 高阶阶梯', role: '首席科学家 / 数据科学负责人', desc: '统筹跨团队科研与数据战略，建立严密的方法论标准。' },
+        { lvl: 'L4 · 决策阶梯', role: '首席科学官 / 研究院院长', desc: '引领前沿科学研究方向与组织级数据决策体系。' }
+      ],
+      en: [
+        { lvl: 'L1 · Entry', role: 'Junior Data Analyst / Research Associate', desc: 'Clean datasets, run statistical tests, and document repeatable findings.' },
+        { lvl: 'L2 · Mid', role: 'Senior Data Scientist / Principal Researcher', desc: 'Build predictive models and lead core scientific or analytical investigations.' },
+        { lvl: 'L3 · Senior', role: 'Principal Scientist / Head of Data Science', desc: 'Set analytical standards, mentor researchers, and guide multi-year research.' },
+        { lvl: 'L4 · Executive', role: 'Chief Scientific Officer / Research Director', desc: 'Shape long-term scientific strategy and evidence-driven leadership.' }
+      ],
+      nl: [
+        { lvl: 'L1 · Starter', role: 'Junior Data-analist / Onderzoeker', desc: 'Bereid data voor, voer statistische analyses uit en rapporteer bevindingen.' },
+        { lvl: 'L2 · Medior', role: 'Senior Data Scientist / Hoofdonderzoeker', desc: 'Ontwikkel voorspellende modellen en leid zelfstandig onderzoekstrajecten.' },
+        { lvl: 'L3 · Senior', role: 'Principal Scientist / Lead Data Science', desc: 'Bewaak methodologische kwaliteit en stuur onderzoekslijnen aan.' },
+        { lvl: 'L4 · Directie', role: 'Chief Scientific Officer / Onderzoeksdirecteur', desc: 'Bepaal de wetenschappelijke en data-gedreven strategie van de organisatie.' }
+      ]
+    }
+  },
+  {
+    id: 'ict_systems',
+    escoCode: '06',
+    short: { zh: '2.信息通信技术', en: '2.ICT & Digital', nl: '2.ICT & Digitaal' },
+    name: { zh: '信息与通信技术 (ICT) [ESCO 06]', en: 'Information & Communication Technologies [ESCO 06]', nl: 'Informatie- & Communicatietechnologie [ESCO 06]' },
+    questions: {
+      zh: [
+        '我喜欢理解软件、网络、云系统或数字平台内部模块是如何协同工作的。',
+        '遇到重复繁琐的流程时，我总想写一段脚本、搭建工作流或用数字工具自动化。',
+        '从零开始编写代码、配置系统并看到它稳定运行，会让我产生强烈的成就感。',
+        '排查系统故障（Debug）时，我能保持耐心，通过日志与隔离测试逐步锁定根因。',
+        '我非常关注系统的安全性、可扩展性、性能瓶颈以及边缘异常情况。',
+        '学习新的编程语言、云架构、AI工具或工程标准对我来说是一件有趣的事。',
+        '我喜欢把抽象的需求转化为清晰的接口定义、数据结构和模块化架构。',
+        '相比于口头承诺，我更相信自动化测试、版本控制和可复现的工程交付。',
+        '对一个有挑战的工作，你是喜欢一个人完成还是与他人协作完成？（越偏向独立攻坚/深度掌控得分越高）'
+      ],
+      en: [
+        'I enjoy understanding how software, networks, cloud platforms, or digital systems interoperate.',
+        'When facing repetitive workflows, I immediately want to script or automate them.',
+        'Building software, digital tools, or cloud workflows from scratch thrills me.',
+        'During debugging, I patiently isolate variables and trace logs until the root cause is fixed.',
+        'I naturally think about system reliability, cybersecurity, scalability, and edge cases.',
+        'Learning new programming languages, cloud architectures, or AI tools excites me.',
+        'I like translating vague requirements into clean APIs, data schemas, and modular systems.',
+        'I value automated testing, version control, and reproducible delivery over guesswork.',
+        'For a challenging task, do you prefer completing it alone or collaborating with others? (Higher score = stronger solo drive)'
+      ],
+      nl: [
+        'Ik begrijp graag hoe software, netwerken, cloudomgevingen of digitale systemen samenwerken.',
+        'Bij repetitieve taken wil ik direct een script, workflow of digitale tool bouwen.',
+        'Vanaf nul software of digitale oplossingen bouwen geeft mij energie.',
+        'Bij het oplossen van storingen (debugging) isoleer ik geduldig variabelen tot de oorzaak weg is.',
+        'Ik denk vanzelf na over betrouwbaarheid, cybersecurity, schaalbaarheid en uitzonderingen.',
+        'Nieuwe programmeertalen, cloudarchitectuur of AI-tools leren vind ik boeiend.',
+        'Ik vertaal vage wensen graag naar heldere API’s, datastructuren en modulaire systemen.',
+        'Ik hecht veel waarde aan geautomatiseerde tests, versiebeheer en reproduceerbaarheid.',
+        'Bij een uitdagende taak: werk je liever alleen of samen met anderen? (Hogere score = meer alleen)'
+      ]
+    },
+    escoRoles: {
+      zh: ['ESCO 06 / 2512: 软件开发工程师与全栈工程师', 'ESCO 06 / 2511: 系统分析师与云架构师', 'ESCO 06 / 2529: 网络安全与数据工程专家'],
+      en: ['ESCO 06: Software Developers & Full-Stack Engineers', 'ESCO 06: Systems Analysts & Cloud Architects', 'ESCO 06: Cybersecurity & Data Engineering Specialists'],
+      nl: ['ESCO 06: Softwareontwikkelaars & Full-Stack Engineers', 'ESCO 06: Systeemanalisten & Cloud Architecten', 'ESCO 06: Cybersecurity & Data-engineering Specialisten']
+    },
+    ladder: {
+      zh: [
+        { lvl: 'L1 · 入门阶梯', role: '初级软件工程师 / ICT 运维与支持专员', desc: '编写规范代码、完成功能模块与基础测试，保障日常系统运行。' },
+        { lvl: 'L2 · 进阶阶梯', role: '高级全栈/云/安全工程师', desc: '主导核心系统架构、性能优化与安全防护，解决关键技术难题。' },
+        { lvl: 'L3 · 高阶阶梯', role: '首席工程师 / 技术架构总监', desc: '制定跨团队技术平台与安全规范，提升整体工程效能。' },
+        { lvl: 'L4 · 决策阶梯', role: '首席技术官 (CTO) / 数字化转型负责人', desc: '规划企业级技术与数字基础设施战略。' }
+      ],
+      en: [
+        { lvl: 'L1 · Entry', role: 'Junior Software Engineer / ICT Support Specialist', desc: 'Write clean features, run tests, and support reliable day-to-day operations.' },
+        { lvl: 'L2 · Mid', role: 'Senior Full-Stack / Cloud / Security Engineer', desc: 'Design core services, optimize performance, and resolve complex incidents.' },
+        { lvl: 'L3 · Senior', role: 'Staff Engineer / Architecture Lead', desc: 'Set platform standards, guide engineering teams, and scale reliability.' },
+        { lvl: 'L4 · Executive', role: 'Chief Technology Officer (CTO) / Digital Lead', desc: 'Own enterprise technology vision and digital transformation.' }
+      ],
+      nl: [
+        { lvl: 'L1 · Starter', role: 'Junior Software Engineer / ICT-beheerder', desc: 'Bouw afgebakende features, voer tests uit en ondersteun het systeembeheer.' },
+        { lvl: 'L2 · Medior', role: 'Senior Full-Stack / Cloud / Security Engineer', desc: 'Ontwerp complexe systemen, verbeter prestaties en los storingen op.' },
+        { lvl: 'L3 · Senior', role: 'Staff Engineer / Architectuur Lead', desc: 'Bepaal technische standaarden en coach engineeringteams.' },
+        { lvl: 'L4 · Directie', role: 'Chief Technology Officer (CTO) / Digitaal Directeur', desc: 'Bepaal de technologische koers en digitale strategie.' }
+      ]
+    }
+  },
+  {
+    id: 'eng_mfg_const',
+    escoCode: '07',
+    short: { zh: '3.工程制造建筑', en: '3.Eng, Mfg & Const', nl: '3.Techniek, Industrie & Bouw' },
+    name: { zh: '工程、制造业与建筑 [ESCO 07]', en: 'Engineering, Manufacturing & Construction [ESCO 07]', nl: 'Techniek, Industrie & Bouw [ESCO 07]' },
+    questions: {
+      zh: [
+        '相比于纯办公室文书，我更喜欢亲手组装、调试、建造、维修或制作实物。',
+        '我对三维空间结构、机械传动、电路连接或建筑施工有着天然的方向感。',
+        '看图纸或观察一台机器/建筑结构时，我能迅速在脑海里还原它的立体运转与受力方式。',
+        '我享受使用专业工具、仪器或工程设备把材料打磨成高精度成品的过程。',
+        '当设备或工程现场出现物理故障时，我喜欢通过检查部件与测试逐步修复。',
+        '我对材料特性、安全规范、施工精度与制造工艺品质有较高要求。',
+        '在工坊、实验室、制造产线或工程现场推进项目时，我精力格外充沛。',
+        '看到自己参与建造或制造的实体工程/产品安全耐用，会让我感到踏实自豪。',
+        '你喜欢自己做决定还是愿意别人告诉你应该做什么？（越偏向自主判断/独立决策得分越高）'
+      ],
+      en: [
+        'I prefer building, calibrating, constructing, repairing, or crafting physical systems over desk-only tasks.',
+        'I have a strong intuitive grasp of 3D space, mechanics, circuitry, or structural layout.',
+        'Looking at blueprints or equipment, I easily visualize how parts fit and operate.',
+        'I enjoy using precision tools and instruments to turn materials into reliable builds.',
+        'When physical equipment or field builds hit a snag, I systematically diagnose and fix them.',
+        'I care deeply about material quality, safety standards, tolerances, and craftsmanship.',
+        'Working in labs, workshops, factories, or construction sites energizes me.',
+        'Seeing a physical build or engineering project work safely gives me tangible pride.',
+        'Do you prefer making your own decisions or being told what to do? (Higher score = stronger self-decision)'
+      ],
+      nl: [
+        'Ik werk liever praktisch aan bouw, montage, techniek of reparatie dan alleen achter een bureau.',
+        'Ik heb een sterk ruimtelijk inzicht en gevoel voor mechanica, elektra of constructies.',
+        'Bij bouwtekeningen of installaties zie ik snel hoe onderdelen samenhangen en werken.',
+        'Ik gebruik graag meetapparatuur en gereedschap om betrouwbare oplossingen te realiseren.',
+        'Bij technische storingen onderzoek ik stap voor stap de oorzaak en herstel het systeem.',
+        'Ik hecht veel waarde aan materiaalkwaliteit, veiligheid, maatvoering en vakmanschap.',
+        'Werken in een lab, werkplaats, fabriek of op een bouwlocatie geeft mij energie.',
+        'Een veilige, goed werkende installatie of constructie opleveren geeft mij voldoening.',
+        'Neem je liever zelf beslissingen of hoor je liever wat je moet doen? (Hogere score = meer zelf beslissen)'
+      ]
+    },
+    escoRoles: {
+      zh: ['ESCO 07 / 2144: 机械、机电与自动化工程师', 'ESCO 07 / 2142: 土木工程师与建筑项目技术专家', 'ESCO 07 / 3113-3122: 电气/能源技师与生产制造主管'],
+      en: ['ESCO 07: Mechanical, Mechatronics & Automation Engineers', 'ESCO 07: Civil Engineers & Construction Specialists', 'ESCO 07: Electrical/Energy Technicians & Manufacturing Leads'],
+      nl: ['ESCO 07: Werktuigbouwkundig, Mechatronica- & Automatiseringsingenieurs', 'ESCO 07: Civiel Ingenieurs & Bouwspecialisten', 'ESCO 07: Elektrotechnisch/Energie Technici & Productieleiders']
+    },
+    ladder: {
+      zh: [
+        { lvl: 'L1 · 入门阶梯', role: '助理工程师 / 机电或建筑技术员', desc: '按图纸与安全规范完成装配、测试、测量或现场技术支持。' },
+        { lvl: 'L2 · 进阶阶梯', role: '高级项目工程师 / 工艺与质量工程师', desc: '独立负责工程模块设计、产线工艺优化或施工质量把控。' },
+        { lvl: 'L3 · 高阶阶梯', role: '工程经理 / 制造与施工总监', desc: '统筹大型工程或制造团队，保障安全、成本、进度与交付品质。' },
+        { lvl: 'L4 · 决策阶梯', role: '总工程师 / 运营与制造副总裁', desc: '制定工业制造、工程建设与技术装备长期战略。' }
+      ],
+      en: [
+        { lvl: 'L1 · Entry', role: 'Junior Engineer / Engineering or Construction Technician', desc: 'Follow schematics and safety codes to build, test, measure, or support field work.' },
+        { lvl: 'L2 · Mid', role: 'Senior Project / Process / Structural Engineer', desc: 'Lead engineering designs, optimize production/build quality, and solve field issues.' },
+        { lvl: 'L3 · Senior', role: 'Engineering Manager / Operations & Site Lead', desc: 'Manage technical teams, schedules, safety, and multi-site execution.' },
+        { lvl: 'L4 · Executive', role: 'Chief Engineer / VP of Manufacturing & Construction', desc: 'Direct industrial strategy, capital projects, and technical standards.' }
+      ],
+      nl: [
+        { lvl: 'L1 · Starter', role: 'Junior Engineer / Technicus Techniek of Bouw', desc: 'Werk volgens tekeningen en veiligheidsregels bij bouw, test of uitvoering.' },
+        { lvl: 'L2 · Medior', role: 'Senior Project- / Proces- / Constructie-engineer', desc: 'Leid technische ontwerpen, bewaak kwaliteit en los complexe problemen op.' },
+        { lvl: 'L3 · Senior', role: 'Engineering Manager / Uitvoeringsleider', desc: 'Stuur technische teams aan en bewaak planning, veiligheid en budget.' },
+        { lvl: 'L4 · Directie', role: 'Hoofdingenieur / Directeur Techniek & Bouw', desc: 'Bepaal de meerjarige technische en industriële koers.' }
+      ]
+    }
+  },
+  {
+    id: 'arts_humanities',
+    escoCode: '02',
+    short: { zh: '4.艺术与人文', en: '4.Arts & Humanities', nl: '4.Kunst & Geesteswetenschappen' },
+    name: { zh: '艺术与人文 [ESCO 02]', en: 'Arts & Humanities [ESCO 02]', nl: 'Kunst & Geesteswetenschappen [ESCO 02]' },
+    questions: {
+      zh: [
+        '我对色彩搭配、视觉构图、文学叙事、历史文化或哲学思辨有浓厚兴趣。',
+        '在没有固定模板的开放性创作任务中，我能产生多种富有原创性的构思。',
+        '我喜欢通过文字、设计、影像、音乐或策展表达情感与深层观念。',
+        '我对语言文字的分寸感、跨文化背景与人类精神世界有着敏锐体察。',
+        '在设计界面、海报、品牌视觉或内容作品时，我自然关注整体审美与感染力。',
+        '我愿意花时间深入阅读人文经典、艺术评论或文化研究资料。',
+        '别人常赞赏我的创意想法、审美眼光或独特的表达视角。',
+        '我喜欢把抽象的文化理念或情感体验转化为直观可感的艺术/创意作品。',
+        '你喜欢动手还是动脑？（越偏向创意构思/动脑推演与表达得分越高）'
+      ],
+      en: [
+        'I am drawn to visual aesthetics, storytelling, literature, history, culture, or philosophy.',
+        'Open-ended creative tasks without rigid templates spark my most original ideas.',
+        'I enjoy expressing concepts and emotions through writing, design, media, or curation.',
+        'I am attentive to nuance in language, cultural context, and human meaning.',
+        'When shaping visuals, layouts, or narratives, aesthetic coherence matters naturally to me.',
+        'I enjoy reading humanities, cultural criticism, or creative works in depth.',
+        'Others often appreciate my creative concepts, visual sense, or fresh perspective.',
+        'I can turn abstract cultural or human themes into tangible creative work.',
+        'Do you prefer hands-on making or mental/conceptual thinking? (Higher score = stronger mental/conceptual focus)'
+      ],
+      nl: [
+        'Ik heb belangstelling voor esthetiek, verhalen, literatuur, geschiedenis, cultuur of filosofie.',
+        'Open creatieve opdrachten zonder vast stramien brengen mijn beste ideeën naar boven.',
+        'Ik geef graag vorm aan ideeën via tekst, ontwerp, beeld, geluid of curatie.',
+        'Ik heb oog voor taalnuances, culturele context en menselijke zingeving.',
+        'Bij vormgeving of teksten let ik vanzelf op samenhang, sfeer en zeggingskracht.',
+        'Ik verdiep me graag in geesteswetenschappen, cultuur of creatieve voorbeelden.',
+        'Anderen waarderen mijn creatieve invalshoeken, stijlgevoel of eigen blik.',
+        'Ik kan abstracte thema’s vertalen naar herkenbare creatieve uitingen.',
+        'Werk je liever praktisch met je handen of met je hoofd/ideeën? (Hogere score = meer hoofd/ideeën)'
+      ]
+    },
+    escoRoles: {
+      zh: ['ESCO 02 / 2166: 视觉、平面与数字媒体设计师', 'ESCO 02 / 2641-2643: 作家、编辑、文案与语言文化专员', 'ESCO 02 / 2652-2654: 艺术创作、策展与影视多媒体制作'],
+      en: ['ESCO 02: Visual, Graphic & Digital Media Designers', 'ESCO 02: Writers, Editors, Copywriters & Language Specialists', 'ESCO 02: Artists, Curators & Multimedia Creators'],
+      nl: ['ESCO 02: Visueel, Grafisch & Digitale Media Ontwerpers', 'ESCO 02: Schrijvers, Redacteuren, Copywriters & Taalspecialisten', 'ESCO 02: Kunstenaars, Curatoren & Multimediamakers']
+    },
+    ladder: {
+      zh: [
+        { lvl: 'L1 · 入门阶梯', role: '初级视觉/内容设计师 / 编辑与文案专员', desc: '在指导下完成设计稿件、图文编辑或内容制作，打磨作品集。' },
+        { lvl: 'L2 · 进阶阶梯', role: '资深设计师 / 主编或创意策划', desc: '独立主导创意概念、品牌视觉体系或深度内容企划。' },
+        { lvl: 'L3 · 高阶阶梯', role: '创意总监 / 设计或内容负责人', desc: '把控整体创作水准与文化调性，带领创意团队产出标杆作品。' },
+        { lvl: 'L4 · 决策阶梯', role: '首席创意官 / 文化机构或艺术总监', desc: '定义品牌美学愿景或文化项目战略方向。' }
+      ],
+      en: [
+        { lvl: 'L1 · Entry', role: 'Junior Designer / Content Writer or Junior Editor', desc: 'Produce visual assets, copy, or editorial pieces and build a strong portfolio.' },
+        { lvl: 'L2 · Mid', role: 'Senior Designer / Lead Editor or Creative Strategist', desc: 'Own creative concepts, brand systems, or flagship editorial/media projects.' },
+        { lvl: 'L3 · Senior', role: 'Creative Director / Head of Design or Editorial', desc: 'Guide creative direction, quality standards, and multidisciplinary artists.' },
+        { lvl: 'L4 · Executive', role: 'Chief Creative Officer / Artistic or Cultural Director', desc: 'Shape long-term creative vision and cultural impact.' }
+      ],
+      nl: [
+        { lvl: 'L1 · Starter', role: 'Junior Ontwerper / Contentredacteur of Tekstschrijver', desc: 'Maak ontwerpen, teksten of redactionele bijdragen en bouw een portfolio op.' },
+        { lvl: 'L2 · Medior', role: 'Senior Ontwerper / Eindredacteur of Conceptstrateeg', desc: 'Leid creatieve concepten, huisstijlen of hoofdproducties.' },
+        { lvl: 'L3 · Senior', role: 'Creatief Directeur / Hoofd Design of Redactie', desc: 'Bewaak de creatieve lijn en kwaliteit en begeleid makers.' },
+        { lvl: 'L4 · Directie', role: 'Chief Creative Officer / Artistiek of Cultureel Directeur', desc: 'Bepaal de creatieve visie en culturele koers.' }
+      ]
+    }
+  },
+  {
+    id: 'social_media_info',
+    escoCode: '03',
+    short: { zh: '5.社科新闻信息', en: '5.Social Sci & Media', nl: '5.Sociale Wet & Media' },
+    name: { zh: '社会科学、新闻与信息 [ESCO 03]', en: 'Social Sciences, Journalism & Information [ESCO 03]', nl: 'Sociale Wetenschappen, Journalistiek & Informatie [ESCO 03]' },
+    questions: {
+      zh: [
+        '我喜欢观察社会现象、群体行为、公共议题或政策如何影响普通人的生活。',
+        '面对新闻事件或争议话题时，我习惯核实信源、梳理背景并寻找多方视角。',
+        '我擅长整理海量信息与文献资料，构建清晰的知识库或信息分类体系。',
+        '在访谈、调研或沟通中，我能提出切中要害的问题并倾听真实声音。',
+        '我对心理学、社会学、经济学、国际关系或信息检索研究有浓厚兴趣。',
+        '我能把复杂的社会调研或政策信息写成通俗易懂、有条理的分析报告。',
+        '我关注传播渠道、公众认知变化以及信息透明度与可信度。',
+        '帮助他人快速找到准确信息或看清事件全貌，让我感到很有价值。',
+        '对你不懂的事，你喜欢哪一种方式学习：1）老师教 2）自己看书学习 3）自己边干边学？（越倾向自主看书/边干边学探索得分越高）'
+      ],
+      en: [
+        'I enjoy observing social trends, group behavior, public issues, or how policies affect people.',
+        'When covering news or debates, I check sources, trace context, and compare perspectives.',
+        'I like organizing information, research notes, or knowledge archives into clear structures.',
+        'In interviews or research, I ask clear questions and listen carefully to what people mean.',
+        'Psychology, sociology, economics, public affairs, or information science interest me.',
+        'I can turn research findings into clear, well-structured reports or stories.',
+        'I pay attention to how information spreads, builds trust, and informs decisions.',
+        'Helping others find reliable information or understand complex issues feels rewarding.',
+        'For what you do not yet know, how do you prefer to learn: (1) taught by a teacher, (2) reading on your own, or (3) learning by doing? (Higher score = stronger self-directed reading/doing)'
+      ],
+      nl: [
+        'Ik volg graag maatschappelijke trends, gedrag, publieke thema’s of beleidseffecten.',
+        'Bij actuele thema’s controleer ik graag bronnen, context en verschillende standpunten.',
+        'Ik orden graag informatie, onderzoek en kennis in overzichtelijke structuren.',
+        'In gesprekken of onderzoek stel ik gerichte vragen en luister ik scherp.',
+        'Psychologie, sociologie, economie, bestuurskunde of informatiewetenschap boeien mij.',
+        'Ik zet onderzoeksresultaten graag om in heldere rapporten of verhalen.',
+        'Ik heb oog voor hoe informatie wordt gedeeld, begrepen en vertrouwd.',
+        'Anderen helpen met betrouwbare informatie of overzicht geeft mij voldoening.',
+        'Hoe leer je het liefst wat je nog niet kent: 1) via een docent, 2) zelf lezen, of 3) al doende? (Hogere score = meer zelf lezen/doen)'
+      ]
+    },
+    escoRoles: {
+      zh: ['ESCO 03 / 2642: 新闻记者、调查编辑与媒体传播专员', 'ESCO 03 / 2634: 心理学研究员、社会分析师与政策研究员', 'ESCO 03 / 2622: 信息架构师、档案与知识管理专员'],
+      en: ['ESCO 03: Journalists, Editors & Media Analysts', 'ESCO 03: Social Researchers, Psychologists & Policy Analysts', 'ESCO 03: Information Specialists, Archivists & Knowledge Leads'],
+      nl: ['ESCO 03: Journalisten, Redacteuren & Media-analisten', 'ESCO 03: Sociaal Onderzoekers, Psychologen & Beleidsanalisten', 'ESCO 03: Informatiespecialisten, Archivarissen & Kennisbeheerders']
+    },
+    ladder: {
+      zh: [
+        { lvl: 'L1 · 入门阶梯', role: '调研助理 / 初级记者或信息整理专员', desc: '开展基础调研、核查资料与撰写简报，积累信息分析经验。' },
+        { lvl: 'L2 · 进阶阶梯', role: '资深记者 / 社会与政策研究员 / 知识管理专员', desc: '独立完成专题报道、调研报告或企业/机构信息体系建设。' },
+        { lvl: 'L3 · 高阶阶梯', role: '首席分析师 / 调研与编辑负责人', desc: '主导核心研究议题或传播栏目，把控事实核查与研究深度。' },
+        { lvl: 'L4 · 决策阶梯', role: '研究总监 / 媒体总编或智库负责人', desc: '引领社会洞察、信息治理与公共传播战略。' }
+      ],
+      en: [
+        { lvl: 'L1 · Entry', role: 'Research Assistant / Junior Reporter or Information Specialist', desc: 'Gather sources, verify facts, and draft clear research or media notes.' },
+        { lvl: 'L2 · Mid', role: 'Senior Journalist / Social or Policy Analyst', desc: 'Lead in-depth investigations, policy briefs, or information systems.' },
+        { lvl: 'L3 · Senior', role: 'Lead Analyst / Head of Research or Editorial', desc: 'Direct research agendas, editorial quality, and analytical teams.' },
+        { lvl: 'L4 · Executive', role: 'Director of Research / Editor-in-Chief', desc: 'Shape long-term research, media, or public-information strategy.' }
+      ],
+      nl: [
+        { lvl: 'L1 · Starter', role: 'Onderzoeksassistent / Junior Verslaggever of Informatiespecialist', desc: 'Verzamel bronnen, check feiten en schrijf heldere notities of artikelen.' },
+        { lvl: 'L2 · Medior', role: 'Senior Journalist / Sociaal of Beleidsanalist', desc: 'Leid verdiepende analyses, beleidsadviezen of informatiesystemen.' },
+        { lvl: 'L3 · Senior', role: 'Hoofdanalist / Hoofd Onderzoek of Redactie', desc: 'Stuur onderzoekslijnen en redactiekwaliteit aan en coach analisten.' },
+        { lvl: 'L4 · Directie', role: 'Directeur Onderzoek / Hoofdredacteur', desc: 'Bepaal de strategie voor onderzoek, informatie en berichtgeving.' }
+      ]
+    }
+  },
+  {
+    id: 'business_admin_law',
+    escoCode: '04',
+    short: { zh: '6.商管与法律', en: '6.Business, Admin & Law', nl: '6.Bedrijfskunde, Bestuur & Recht' },
+    name: { zh: '商业、管理与法律 [ESCO 04]', en: 'Business, Administration & Law [ESCO 04]', nl: 'Bedrijfskunde, Bestuur & Recht [ESCO 04]' },
+    questions: {
+      zh: [
+        '我喜欢分析商业模式、市场机会、组织管理或规章制度与法律条款。',
+        '做决策前，我习惯权衡成本收益、合规风险、合同权责与执行可行性。',
+        '我善于把模糊目标拆解为计划、预算、分工与可衡量的推进步骤。',
+        '在谈判、协调资源或推进合作时，我能兼顾原则底线与务实共赢。',
+        '我对财务数据、运营指标、合规审查或公共管理规则有较高的敏感度。',
+        '当团队分工混乱或流程卡顿时，我愿意站出来理顺规则与协作机制。',
+        '我重视契约精神、风险控制与清晰的权责边界。',
+        '推动项目落地、创造商业价值或建立稳健制度，会让我感到成就感。',
+        '遇到不同意见时，你如何处理？（越偏向理性沟通/厘清规则与共识推进得分越高）'
+      ],
+      en: [
+        'I enjoy analyzing business models, market opportunities, management, or legal/regulatory rules.',
+        'Before deciding, I weigh costs, benefits, compliance risks, and practical execution.',
+        'I break goals into plans, budgets, clear responsibilities, and milestones.',
+        'In negotiations or partnerships, I balance principled boundaries with practical alignment.',
+        'I pay close attention to budgets, metrics, governance rules, or legal clauses.',
+        'When roles or workflows are unclear, I step in to bring structure and accountability.',
+        'I value clear agreements, risk awareness, and reliable processes.',
+        'Delivering commercial results or sound governance gives me strong satisfaction.',
+        'How do you handle differing opinions? (Higher score = constructive alignment & rule-grounded resolution)'
+      ],
+      nl: [
+        'Ik analyseer graag verdienmodellen, marktkansen, bedrijfsvoering of wet- en regelgeving.',
+        'Bij besluiten weeg ik kosten, baten, risico’s, compliance en haalbaarheid af.',
+        'Ik splits doelen graag op in planningen, budgetten, rollen en mijlpalen.',
+        'Bij onderhandelingen of samenwerking combineer ik duidelijke kaders met praktische oplossingen.',
+        'Ik heb oog voor cijfers, KPI’s, toezichtregels of juridische voorwaarden.',
+        'Bij onduidelijke rollen of processen breng ik graag structuur en duidelijkheid aan.',
+        'Ik hecht waarde aan goede afspraken, risicobeheersing en betrouwbare procedures.',
+        'Resultaat boeken of een stevige organisatie/regelgeving neerzetten geeft mij energie.',
+        'Hoe ga je om met verschillende meningen? (Hogere score = constructief afstemmen op feiten en kaders)'
+      ]
+    },
+    escoRoles: {
+      zh: ['ESCO 04 / 121-243: 商业分析师、项目/运营经理与市场拓展专员', 'ESCO 04 / 2411-2413: 财务/审计分析师、风控与合规专家', 'ESCO 04 / 2611-2619: 法务专员、合同顾问与公共治理专家'],
+      en: ['ESCO 04: Business Analysts, Project/Ops Managers & BD Leads', 'ESCO 04: Finance, Audit, Risk & Compliance Specialists', 'ESCO 04: Legal Counsel, Contract Advisors & Governance Specialists'],
+      nl: ['ESCO 04: Bedrijfsanalisten, Project-/Operationsmanagers & BD-leads', 'ESCO 04: Financiële, Audit-, Risico- & Compliancespecialisten', 'ESCO 04: Juridisch Adviseurs, Contractspecialisten & Governance-experts']
+    },
+    ladder: {
+      zh: [
+        { lvl: 'L1 · 入门阶梯', role: '商业/财务/法务助理 / 项目协调员', desc: '协助编制报表、审查基础条款、跟进项目进度与运营台账。' },
+        { lvl: 'L2 · 进阶阶梯', role: '业务/风控/合规经理 / 项目经理', desc: '独立负责业务拓展、预算与风险管控或跨部门项目交付。' },
+        { lvl: 'L3 · 高阶阶梯', role: '运营/财务/法务或商务总监', desc: '管理业务团队与关键指标，制定部门战略与风控体系。' },
+        { lvl: 'L4 · 决策阶梯', role: '总经理 / 首席运营官 / 首席财务或法务官', desc: '统筹组织商业战略、资本稳健与合规治理。' }
+      ],
+      en: [
+        { lvl: 'L1 · Entry', role: 'Business / Finance / Legal Associate or Project Coordinator', desc: 'Support analyses, basic reviews, budgets, and milestone tracking.' },
+        { lvl: 'L2 · Mid', role: 'Business / Risk / Compliance Lead or Project Manager', desc: 'Own commercial initiatives, risk controls, or cross-functional delivery.' },
+        { lvl: 'L3 · Senior', role: 'Director of Operations, Finance, Legal or Business', desc: 'Lead teams and KPIs, and shape functional strategy and governance.' },
+        { lvl: 'L4 · Executive', role: 'General Manager / COO / CFO / CLO', desc: 'Steer enterprise strategy, financial health, and regulatory integrity.' }
+      ],
+      nl: [
+        { lvl: 'L1 · Starter', role: 'Junior Bedrijfs-/Financieel/Juridisch Medewerker of Projectcoördinator', desc: 'Ondersteun analyses, beoordelingen, budgetten en voortgangsbewaking.' },
+        { lvl: 'L2 · Medior', role: 'Bedrijfs-/Risico-/Compliance-lead of Projectmanager', desc: 'Verantwoordelijk voor commerciële trajecten, risicobeheer of projecten.' },
+        { lvl: 'L3 · Senior', role: 'Directeur Operations, Financiën, Juridisch of Business', desc: 'Stuur teams en KPI’s aan en bepaal de tactische koers en governance.' },
+        { lvl: 'L4 · Directie', role: 'Algemeen Directeur / COO / CFO / CLO', desc: 'Bepaal de strategie, financiële continuïteit en juridische koers.' }
+      ]
+    }
+  },
+  {
+    id: 'education_coaching',
+    escoCode: '01',
+    short: { zh: '7.教育与赋能', en: '7.Education & Training', nl: '7.Onderwijs & Training' },
+    name: { zh: '教育学 [ESCO 01]', en: 'Education [ESCO 01]', nl: 'Onderwijs [ESCO 01]' },
+    questions: {
+      zh: [
+        '把复杂难懂的知识拆解成清晰、循序渐进的讲解，对我来说很有成就感。',
+        '我能敏锐察觉学习者或伙伴的卡点，并用合适的例子帮他们豁然开朗。',
+        '我喜欢设计课程大纲、学习路径、工作坊或辅导方案，帮助他人成长。',
+        '在指导他人时，我能保持耐心与鼓励，让他们敢于尝试并建立信心。',
+        '看到学生、学员或同事因为我的引导而掌握新技能，我感到由衷开心。',
+        '我能根据不同人的基础与节奏，灵活调整教学或辅导方式。',
+        '我对教育方法、学习科学、职业辅导或人才发展有持续兴趣。',
+        '在分享经验与复盘总结时，我擅长提炼可复用的方法与行动步骤。',
+        '遇到挫折时，你如何处理？（越偏向复盘调整、寻求支持并持续成长得分越高）'
+      ],
+      en: [
+        'Breaking complex ideas into clear, step-by-step explanations feels rewarding to me.',
+        'I spot where a learner is stuck and find an example that makes it click.',
+        'I enjoy designing lessons, learning paths, workshops, or coaching guides.',
+        'When mentoring others, I stay patient and encouraging so they build confidence.',
+        'Seeing a learner or teammate master a skill through my guidance makes me glad.',
+        'I adapt my teaching or coaching style to fit different backgrounds and paces.',
+        'Teaching methods, learning design, career coaching, or talent growth interest me.',
+        'I distill lessons into practical steps others can apply right away.',
+        'How do you handle setbacks? (Higher score = reflecting, adjusting approach, and learning forward)'
+      ],
+      nl: [
+        'Ingewikkelde stof stap voor stap helder uitleggen geeft mij voldoening.',
+        'Ik zie snel waar iemand vastloopt en vind een voorbeeld dat het kwartje doet vallen.',
+        'Ik ontwerp graag lessen, leerroutes, workshops of begeleidingsplannen.',
+        'Bij het begeleiden van anderen blijf ik geduldig en stimulerend.',
+        'Een lerende of collega zien groeien dankzij mijn uitleg geeft mij energie.',
+        'Ik pas mijn uitleg of coaching aan op het niveau en tempo van de ander.',
+        'Didactiek, leerontwerp, loopbaanbegeleiding of talentontwikkeling boeien mij.',
+        'Ik vat ervaringen graag samen in concrete stappen waar anderen direct mee verder kunnen.',
+        'Hoe ga je om met tegenslagen? (Hogere score = reflecteren, bijsturen en doorzetten)'
+      ]
+    },
+    escoRoles: {
+      zh: ['ESCO 01 / 2310-2359: 教师、讲师、职业导师与教育培训师', 'ESCO 01 / 2354-2424: 教学设计师 (L&D)、学习顾问与生涯教练', 'ESCO 01 / 2352: 特殊教育与个性化学习支持专家'],
+      en: ['ESCO 01: Teachers, Lecturers, Vocational & Training Educators', 'ESCO 01: Learning & Development (L&D) Designers & Career Coaches', 'ESCO 01: Educational Support & Inclusive Learning Specialists'],
+      nl: ['ESCO 01: Docenten, Lectoren, Vakopleiders & Trainers', 'ESCO 01: Leerontwerpers (L&D) & Loopbaanbegeleiders', 'ESCO 01: Onderwijsondersteuners & Specialisten Passend Leren']
+    },
+    ladder: {
+      zh: [
+        { lvl: 'L1 · 入门阶梯', role: '助教 / 培训专员 / 初级导师', desc: '开展基础授课、辅导答疑与学习资料整理，积累教学经验。' },
+        { lvl: 'L2 · 进阶阶梯', role: '资深教师 / 课程与培训经理 / 生涯教练', desc: '独立设计完整课程或培养体系，评估学习成效并持续优化。' },
+        { lvl: 'L3 · 高阶阶梯', role: '教研组长 / 学习与发展 (L&D) 负责人', desc: '统筹课程标准与师资/导师团队，推动教学质量提升。' },
+        { lvl: 'L4 · 决策阶梯', role: '教学院长 / 教育项目总监', desc: '规划教育或人才发展战略与体系创新。' }
+      ],
+      en: [
+        { lvl: 'L1 · Entry', role: 'Teaching Assistant / Training Coordinator / Junior Coach', desc: 'Deliver sessions, support learners, and organize study materials.' },
+        { lvl: 'L2 · Mid', role: 'Senior Educator / Curriculum & L&D Manager / Coach', desc: 'Design full curricula or coaching programs and measure learning outcomes.' },
+        { lvl: 'L3 · Senior', role: 'Department Lead / Head of Learning & Development', desc: 'Set learning standards, mentor educators, and scale program quality.' },
+        { lvl: 'L4 · Executive', role: 'Dean of Studies / Director of Education & Talent', desc: 'Shape educational strategy and long-term capability building.' }
+      ],
+      nl: [
+        { lvl: 'L1 · Starter', role: 'Docentassistent / Opleidingscoördinator / Junior Coach', desc: 'Verzorg lessen of trainingen, ondersteun deelnemers en bereid materiaal voor.' },
+        { lvl: 'L2 · Medior', role: 'Senior Docent / Opleidings- & L&D-manager / Coach', desc: 'Ontwerp complete leertrajecten en evalueer en verbeter leerresultaten.' },
+        { lvl: 'L3 · Senior', role: 'Vakgroepvoorzitter / Hoofd Learning & Development', desc: 'Bewaak onderwijskwaliteit, coach docenten en schaal leerprogramma’s op.' },
+        { lvl: 'L4 · Directie', role: 'Directeur Onderwijs / Directeur Opleiding & Talent', desc: 'Bepaal de onderwijs- en opleidingsstrategie op lange termijn.' }
+      ]
+    }
+  },
+  {
+    id: 'agri_vet_env',
+    escoCode: '08',
+    short: { zh: '8.农林渔牧兽医', en: '8.Agri, Forestry & Vet', nl: '8.Landbouw, Bosbouw & Dier' },
+    name: { zh: '农业、林业、渔业与兽医学 [ESCO 08]', en: 'Agriculture, Forestry, Fisheries & Veterinary [ESCO 08]', nl: 'Landbouw, Bosbouw, Visserij & Diergeneeskunde [ESCO 08]' },
+    questions: {
+      zh: [
+        '我在自然田野、森林、农场、水域或与动植物打交道时，感到身心放松且有活力。',
+        '我对作物生长、土壤生态、森林养护、水产养殖或动物健康有浓厚兴趣。',
+        '我愿意参与户外考察、生态监测、可持续农业或动物照护与健康管理。',
+        '在评估食物生产、土地利用或供应链时，我自然关注生态可持续与资源循环。',
+        '我对智慧农业、精准种植、生态修复或兽医/动物福利议题充满关注。',
+        '观察自然节律与生命成长，能让我获得安静而持久的专注力。',
+        '我能细致观察动植物或环境细微变化，及时发现异常并采取照护措施。',
+        '为健康食物、可持续土地与动物福祉贡献力量，让我感到很有意义。',
+        '哪一种学习方法对你最有效？（越偏向实践验证/观察总结与持续练习结合得分越高）'
+      ],
+      en: [
+        'Being outdoors in fields, forests, farms, coastal areas, or with animals energizes me.',
+        'Plant growth, soil health, forestry, aquaculture, or animal care interest me.',
+        'Field surveys, ecological monitoring, sustainable farming, or animal health appeal to me.',
+        'I naturally consider soil, water, biodiversity, and sustainable food systems.',
+        'Agritech, land stewardship, restoration, or veterinary/animal welfare draw my curiosity.',
+        'Observing natural cycles and living systems brings me steady focus.',
+        'I notice subtle changes in plants, animals, or habitats and respond carefully.',
+        'Supporting healthy food, resilient land, and animal wellbeing feels worthwhile.',
+        'Which learning method works most effectively for you? (Higher score = hands-on observation, synthesis & practice)'
+      ],
+      nl: [
+        'Buiten zijn in natuur, bos, landbouwgebied, aan het water of met dieren geeft mij energie.',
+        'Gewassen, bodemgezondheid, bosbeheer, aquacultuur of diergezondheid boeien mij.',
+        'Veldwerk, natuurmonitoring, duurzame landbouw of dierverzorging spreken mij aan.',
+        'Ik let vanzelf op bodem, water, biodiversiteit en duurzame voedselketens.',
+        'Agritech, landschapsbeheer, herstel of diergezondheid wekken mijn interesse.',
+        'Natuurlijke processen en groei observeren geeft mij rust en focus.',
+        'Ik zie subtiele signalen bij planten, dieren of leefgebieden en handel zorgvuldig.',
+        'Bijdragen aan gezonde voeding, duurzame grond en dierwelzijn geeft voldoening.',
+        'Welke leermethode werkt voor jou het meest effectief? (Hogere score = praktijk, observatie & herhaling)'
+      ]
+    },
+    escoRoles: {
+      zh: ['ESCO 08 / 2132: 农艺师、林业专家与可持续农业顾问', 'ESCO 08 / 2250: 兽医与动物健康/福利专业人员', 'ESCO 08 / 611-622: 智慧农业、园艺与水产养殖技术专家'],
+      en: ['ESCO 08: Agronomists, Forestry Specialists & Sustainable Farming Advisors', 'ESCO 08: Veterinarians & Animal Health/Welfare Professionals', 'ESCO 08: Agritech, Horticulture & Aquaculture Specialists'],
+      nl: ['ESCO 08: Agronomen, Bosbouwspecialisten & Duurzame Landbouwadviseurs', 'ESCO 08: Dierenartsen & Diergezondheids-/Welzijnsspecialisten', 'ESCO 08: Agritech-, Tuinbouw- & Aquacultuurspecialisten']
+    },
+    ladder: {
+      zh: [
+        { lvl: 'L1 · 入门阶梯', role: '农业/林业/动保技术员 / 野外调研助理', desc: '执行样本采集、生长/健康记录与现场照护，积累一线实操经验。' },
+        { lvl: 'L2 · 进阶阶梯', role: '农艺顾问 / 执业兽医或生态项目主管', desc: '独立制定种植/养殖/动物诊疗或生态修复方案，解决复杂现场问题。' },
+        { lvl: 'L3 · 高阶阶梯', role: '农业与生态项目总监 / 首席兽医或场站负责人', desc: '统筹区域生产、动物健康标准或可持续供应链落地。' },
+        { lvl: 'L4 · 决策阶梯', role: '农业/生态与动物健康战略负责人', desc: '引领可持续农业、生物多样性与动物健康长期规划。' }
+      ],
+      en: [
+        { lvl: 'L1 · Entry', role: 'Agri / Forestry / Animal Care Technician or Field Assistant', desc: 'Collect field data, track health/growth logs, and support daily care.' },
+        { lvl: 'L2 · Mid', role: 'Agronomy Advisor / Veterinarian or Field Project Lead', desc: 'Lead crop/animal health plans, ecological restoration, or farm/site operations.' },
+        { lvl: 'L3 · Senior', role: 'Head of Agriculture/Ecology or Chief Veterinarian', desc: 'Oversee regional operations, welfare standards, and sustainable supply.' },
+        { lvl: 'L4 · Executive', role: 'Director of Agri-Food, Land & Animal Health', desc: 'Shape long-term sustainable food, land, and animal-health strategy.' }
+      ],
+      nl: [
+        { lvl: 'L1 · Starter', role: 'Technicus Landbouw/Bos/Dier of Veldassistent', desc: 'Voer metingen uit, houd gezondheids- of groeilogs bij en ondersteun de zorg.' },
+        { lvl: 'L2 · Medior', role: 'Teelt-/Dieradviseur, Dierenarts of Projectleider', desc: 'Stel teelt-, gezondheids- of beheerplannen op en los knelpunten op.' },
+        { lvl: 'L3 · Senior', role: 'Hoofd Landbouw/Natuur of Hoofddierenarts', desc: 'Stuur teams, welzijnsnormen en duurzame bedrijfsvoering aan.' },
+        { lvl: 'L4 · Directie', role: 'Directeur Agribusiness, Natuur & Diergezondheid', desc: 'Bepaal de koers voor duurzame voedselproductie, natuur en diergezondheid.' }
+      ]
+    }
+  },
+  {
+    id: 'health_welfare',
+    escoCode: '09',
+    short: { zh: '9.健康与福利', en: '9.Health & Welfare', nl: '9.Gezondheid & Welzijn' },
+    name: { zh: '健康与福利 [ESCO 09]', en: 'Health & Welfare [ESCO 09]', nl: 'Gezondheid & Welzijn [ESCO 09]' },
+    questions: {
+      zh: [
+        '我对人体健康、康复护理、营养促进、心理支持或社会福利有真诚关怀。',
+        '面对他人身体不适、情绪困扰或生活困境时，我能保持冷静并给予支持。',
+        '我在执行健康评估、照护流程或关怀服务时细心严谨、尊重边界。',
+        '我喜欢结合科学知识与日常习惯，帮助他人改善身心状态或生活质量。',
+        '看到服务对象或患者在照护与支持下好转，我感到深层职业价值。',
+        '我能用清晰、温和、易懂的语言向他人解释健康或福利建议。',
+        '我对预防医学、康复理疗、心理健康、养老关怀或社会工作有兴趣。',
+        '在压力较大的照护或支持场景中，我兼具共情力与情绪稳健度。',
+        '哪一种工作方式对你最有效率？团队还是个人？多任务并行还是专注一件事？（越偏向清晰节奏与专注投入高效推进得分越高）'
+      ],
+      en: [
+        'I care deeply about physical health, rehabilitation, nutrition, mental wellbeing, or social care.',
+        'When someone is unwell, distressed, or in need, I stay calm and supportive.',
+        'I follow care, assessment, or support protocols carefully and respectfully.',
+        'I enjoy helping people improve wellbeing through practical, evidence-informed habits.',
+        'Seeing someone recover or gain stability through care is deeply meaningful to me.',
+        'I explain health or support options clearly, calmly, and empathetically.',
+        'Preventive care, therapy, mental health, elder care, or social work interest me.',
+        'In demanding care settings, I pair empathy with steady composure.',
+        'Which way of working makes you most efficient: team or solo, multitasking or single-task focus? (Higher score = clear rhythm & focused execution)'
+      ],
+      nl: [
+        'Ik heb oprechte aandacht voor gezondheid, revalidatie, voeding, mentaal welzijn of zorg.',
+        'Als iemand ziek, gespannen of kwetsbaar is, blijf ik kalm en help ik graag.',
+        'Ik volg zorg-, begeleidings- of veiligheidsafspraken nauwkeurig en met respect.',
+        'Ik help mensen graag met haalbare stappen voor gezondheid en welzijn.',
+        'Zien dat iemand herstelt of meer veerkracht krijgt geeft mij voldoening.',
+        'Ik leg zorg- of ondersteuningsopties rustig, duidelijk en invoelend uit.',
+        'Preventie, fysiotherapie, mentale zorg, ouderenzorg of maatschappelijk werk spreken mij aan.',
+        'In drukke zorgsituaties combineer ik empathie met rust en stabiliteit.',
+        'Welke manier van werken geeft jou de meeste efficiency: team of individueel, multitasken of één ding tegelijk? (Hogere score = duidelijke focus & ritme)'
+      ]
+    },
+    escoRoles: {
+      zh: ['ESCO 09 / 221-222: 临床医师、注册护士与高级照护专员', 'ESCO 09 / 2264-2265: 物理治疗师、康复师与营养健康顾问', 'ESCO 09 / 2635-3412: 社会工作者、心理/福利支持与健康服务专员'],
+      en: ['ESCO 09: Physicians, Registered Nurses & Clinical Care Specialists', 'ESCO 09: Physiotherapists, Rehab Therapists & Nutrition Specialists', 'ESCO 09: Social Workers, Wellbeing Advisors & Health Service Leads'],
+      nl: ['ESCO 09: Artsen, Verpleegkundigen & Klinische Zorgspecialisten', 'ESCO 09: Fysiotherapeuten, Revalidatiespecialisten & Diëtisten', 'ESCO 09: Maatschappelijk Werkers, Welzijnsadviseurs & Zorgcoördinatoren']
+    },
+    ladder: {
+      zh: [
+        { lvl: 'L1 · 入门阶梯', role: '助理医护/照护专员 / 初级康复或社工专员', desc: '执行基础评估、日常照护与健康/福利支持，积累一线经验。' },
+        { lvl: 'L2 · 进阶阶梯', role: '主治医师/专科护士 / 资深治疗师或社工', desc: '独立处理复杂个案与康复/支持方案，提供专业评估与介入。' },
+        { lvl: 'L3 · 高阶阶梯', role: '科室/照护团队负责人 / 健康服务经理', desc: '统筹团队照护质量、服务规范与多学科协作。' },
+        { lvl: 'L4 · 决策阶梯', role: '医疗/健康或福利机构负责人', desc: '引领健康服务模式、质量安全与社会福祉战略。' }
+      ],
+      en: [
+        { lvl: 'L1 · Entry', role: 'Junior Care / Nursing / Rehab or Social Support Worker', desc: 'Provide structured care, assessments, and support under guidance.' },
+        { lvl: 'L2 · Mid', role: 'Specialist Clinician / Senior Therapist or Social Worker', desc: 'Manage complex cases independently and tailor care or support plans.' },
+        { lvl: 'L3 · Senior', role: 'Care Team Lead / Clinical or Welfare Services Manager', desc: 'Oversee service quality, protocols, and multidisciplinary coordination.' },
+        { lvl: 'L4 · Executive', role: 'Director of Health, Care or Social Services', desc: 'Shape care models, quality standards, and wellbeing strategy.' }
+      ],
+      nl: [
+        { lvl: 'L1 · Starter', role: 'Junior Zorg-/Verpleegkundig/Revalidatie- of Welzijnsmedewerker', desc: 'Bied zorg, ondersteuning en basisbeoordelingen volgens afspraak.' },
+        { lvl: 'L2 · Medior', role: 'Specialist / Senior Therapeut of Maatschappelijk Werker', desc: 'Behandel complexere casussen zelfstandig en stel plannen op maat op.' },
+        { lvl: 'L3 · Senior', role: 'Teamleider Zorg / Manager Gezondheid of Welzijn', desc: 'Bewaak zorgkwaliteit, protocollen en samenwerking in het team.' },
+        { lvl: 'L4 · Directie', role: 'Directeur Zorg, Gezondheid of Welzijn', desc: 'Bepaal de koers voor zorgkwaliteit, preventie en maatschappelijke steun.' }
+      ]
+    }
+  },
+  {
+    id: 'services_sector',
+    escoCode: '10',
+    short: { zh: '10.服务业', en: '10.Services', nl: '10.Dienstverlening' },
+    name: { zh: '服务业 [ESCO 10]', en: 'Services [ESCO 10]', nl: 'Dienstverlening [ESCO 10]' },
+    questions: {
+      zh: [
+        '我喜欢与不同背景的客户或访客打交道，倾听需求并提供贴心及时的服务。',
+        '在接待、导览、活动统筹、客户成功或体验服务中，我能营造友好氛围。',
+        '面对突发的服务需求或现场变动，我能迅速响应并妥善安抚与解决。',
+        '我注重服务细节、现场秩序与客户体验的连贯性。',
+        '我对酒店/文旅体验、商业服务、客户运营、安全/公共服务等方向有兴趣。',
+        '帮客户顺利完成目标或收获超出预期的体验，会让我感到开心。',
+        '在多任务并行的服务现场，我能保持条理与礼貌沟通。',
+        '我善于根据客户反馈不断优化服务流程与体验触点。',
+        '用专业、真诚的服务连接人与体验，是我的优势所在。'
+      ],
+      en: [
+        'I enjoy working with diverse clients or guests, listening to needs, and delivering helpful service.',
+        'In hospitality, client success, events, or user support, I create a welcoming experience.',
+        'When service issues or schedule changes arise, I respond quickly and solve problems calmly.',
+        'I pay attention to service details, smooth operations, and customer experience.',
+        'Hospitality/tourism, client operations, service design, or public/safety services appeal to me.',
+        'Helping clients succeed or enjoy a smooth experience feels rewarding.',
+        'In fast-paced service environments, I stay organized and courteous.',
+        'I use client feedback to improve service workflows and touchpoints.',
+        'Delivering attentive, dependable service is a strength of mine.'
+      ],
+      nl: [
+        'Ik werk graag met diverse klanten of gasten en help hen met aandacht en praktische oplossingen.',
+        'Bij klantcontact, hospitality, evenementen of serviceverlening zorg ik voor een prettige sfeer.',
+        'Bij onverwachte vragen of wijzigingen schakel ik snel en blijf ik rustig en behulpzaam.',
+        'Ik let op details, een soepel verloop en een goede klantervaring.',
+        'Hospitality/toerisme, client success, servicedesign of publieke dienstverlening spreken mij aan.',
+        'Klanten goed helpen of een prettige ervaring bezorgen geeft mij voldoening.',
+        'In een dynamische serviceomgeving blijf ik overzichtelijk en vriendelijk.',
+        'Ik gebruik feedback van klanten om processen en service steeds te verbeteren.',
+        'Betrouwbare en gastvrije dienstverlening past goed bij mij.'
+      ]
+    },
+    escoRoles: {
+      zh: ['ESCO 10 / 511-522: 客户成功、商业服务与款待/旅游体验专员', 'ESCO 10 / 141-143: 酒店、活动、文旅与服务运营主管', 'ESCO 10 / 541: 安全、公共服务与现场服务协调专员'],
+      en: ['ESCO 10: Client Success, Commercial Service & Hospitality/Tourism Leads', 'ESCO 10: Hospitality, Event, Travel & Service Operations Managers', 'ESCO 10: Safety, Public Service & Field Service Coordinators'],
+      nl: ['ESCO 10: Client Success, Commerciële Service & Hospitality/Toerisme', 'ESCO 10: Hospitality-, Evenementen-, Reis- & Servicemanagers', 'ESCO 10: Veiligheids-, Publieke Dienst- & Servicecoördinatoren']
+    },
+    ladder: {
+      zh: [
+        { lvl: 'L1 · 入门阶梯', role: '客户服务/接待/活动专员', desc: '提供规范、友好的日常服务，准确处理咨询与现场支持。' },
+        { lvl: 'L2 · 进阶阶梯', role: '客户成功经理 / 服务运营主管', desc: '独立负责关键客户体验、复杂服务升级与服务流程优化。' },
+        { lvl: 'L3 · 高阶阶梯', role: '客户体验与服务运营总监', desc: '管理服务团队与服务标准，提升客户留存与满意度指标。' },
+        { lvl: 'L4 · 决策阶梯', role: '首席客户官 / 服务运营副总裁', desc: '构建组织级服务体验体系与多区域服务网络。' }
+      ],
+      en: [
+        { lvl: 'L1 · Entry', role: 'Customer Service / Hospitality / Event Specialist', desc: 'Deliver helpful, reliable support and handle day-to-day client needs.' },
+        { lvl: 'L2 · Mid', role: 'Client Success Manager / Service Operations Lead', desc: 'Own client retention, escalations, and service workflow improvements.' },
+        { lvl: 'L3 · Senior', role: 'Director of Customer Experience & Service Ops', desc: 'Lead service teams, SLA quality, and satisfaction outcomes.' },
+        { lvl: 'L4 · Executive', role: 'Chief Customer Officer / VP of Service Operations', desc: 'Shape enterprise service strategy and customer experience.' }
+      ],
+      nl: [
+        { lvl: 'L1 · Starter', role: 'Klantenservice- / Hospitality- / Evenementenmedewerker', desc: 'Bied gastvrije ondersteuning en help klanten bij dagelijkse vragen.' },
+        { lvl: 'L2 · Medior', role: 'Client Success Manager / Teamleider Service', desc: 'Beheer klantrelaties, escalaties en verbetering van serviceprocessen.' },
+        { lvl: 'L3 · Senior', role: 'Directeur Klantbeleving & Service Operations', desc: 'Stuur serviceteams aan en bewaak kwaliteit en klanttevredenheid.' },
+        { lvl: 'L4 · Directie', role: 'Chief Customer Officer / Directeur Serviceverlening', desc: 'Bepaal de strategie voor dienstverlening en klantervaring.' }
+      ]
+    }
+  },
+  {
+    id: 'cross_disciplinary',
+    escoCode: '00',
+    short: { zh: '11.跨学科综合', en: '11.Cross-Disciplinary', nl: '11.Interdisciplinair' },
+    name: { zh: '跨领域综合与通识整合 [参考 ESCO 00 / 99]', en: 'Cross-Disciplinary & General Integration [Ref ESCO 00 / 99]', nl: 'Interdisciplinair & Algemeen [Ref ESCO 00 / 99]' },
+    questions: {
+      zh: [
+        '我喜欢把不同学科、行业或技能组合在一起，解决没有现成答案的综合问题。',
+        '在跨界团队中，我能充当“翻译官”，让不同背景的人听懂彼此。',
+        '我对多元文化与新领域保持开放心态，乐于尝试跨界学习。',
+        '面对全新课题时，我能快速拼凑零散线索并形成可行方案。',
+        '我既能看全局方向，也能落地推进关键一步。',
+        '我常在看似不相关的事物之间发现新的连接点。',
+        '适应变化与不确定性对我来说相对自然。',
+        '我喜欢在探索中逐步明晰自己的独特交叉定位。',
+        '跨界整合带来新视角与新机会，让我感到很有意思。'
+      ],
+      en: [
+        'I enjoy combining ideas from different fields to solve open-ended problems.',
+        'In cross-functional groups, I help bridge different backgrounds and languages.',
+        'I stay curious across unfamiliar domains and enjoy cross-disciplinary learning.',
+        'When facing something new, I connect scattered clues into a practical path.',
+        'I can zoom out to the big picture and still take concrete next steps.',
+        'I often spot useful links between seemingly unrelated topics.',
+        'Adapting to changing situations feels fairly natural to me.',
+        'I like shaping a distinctive cross-disciplinary niche over time.',
+        'Connecting different worlds to create fresh solutions interests me.'
+      ],
+      nl: [
+        'Ik combineer graag kennis uit verschillende vakgebieden voor brede vraagstukken.',
+        'In gemengde teams help ik verschillende achtergronden en talen te verbinden.',
+        'Ik blijf nieuwsgierig naar nieuwe domeinen en leer graag vakoverstijgend.',
+        'Bij iets nieuws leg ik verbanden tussen losse signalen tot een aanpak.',
+        'Ik kan overzicht houden en toch concrete vervolgstappen zetten.',
+        'Ik zie vaak bruikbare parallellen tussen ogenschijnlijk losse onderwerpen.',
+        'Omgaan met veranderingen en onzekerheid gaat mij redelijk natuurlijk af.',
+        'Ik bouw graag aan een eigen, onderscheidende combinatie van interesses.',
+        'Verschillende werelden verbinden tot nieuwe oplossingen spreekt mij aan.'
+      ]
+    },
+    escoRoles: {
+      zh: ['ESCO 00/99 交叉定位: 综合项目专员、跨界顾问与通识型复合岗位', '可结合得分最高的 01–10 ESCO 领域锁定主赛道', '适合在探索期结合 30→90 天实验验证主方向'],
+      en: ['ESCO 00/99 Cross-Disciplinary: Generalist Project Leads, Advisors & Hybrid Roles', 'Pair with your highest-scoring ESCO 01–10 field for a primary anchor', 'Ideal for testing paths via a 30→90-day experiment'],
+      nl: ['ESCO 00/99 Interdisciplinair: Brede Projectrollen, Adviseurs & Hybride Functies', 'Combineer met je hoogste ESCO 01–10 domein als hoofdanker', 'Geschikt om richtingen te testen via het 30→90-dagen experiment']
+    },
+    ladder: {
+      zh: [
+        { lvl: 'L1 · 入门阶梯', role: '跨部门项目专员 / 综合研究与支持专员', desc: '协助多领域任务协调与信息整合，积累跨界经验。' },
+        { lvl: 'L2 · 进阶阶梯', role: '跨界项目经理 / 综合业务顾问', desc: '独立推进跨领域项目，整合不同专业资源达成目标。' },
+        { lvl: 'L3 · 高阶阶梯', role: '综合战略或创新项目负责人', desc: '统筹跨部门创新与复合型团队协作。' },
+        { lvl: 'L4 · 决策阶梯', role: '综合型管理者或创业/创新负责人', desc: '以全局视角整合多维资源推动长期发展。' }
+      ],
+      en: [
+        { lvl: 'L1 · Entry', role: 'Cross-Functional Coordinator / Generalist Analyst', desc: 'Support multi-topic coordination and synthesize information across teams.' },
+        { lvl: 'L2 · Mid', role: 'Cross-Disciplinary Project Lead / Generalist Consultant', desc: 'Lead hybrid initiatives and align diverse specialists toward clear outcomes.' },
+        { lvl: 'L3 · Senior', role: 'Head of Cross-Functional Initiatives / Innovation Lead', desc: 'Coordinate multi-domain programs and build collaborative momentum.' },
+        { lvl: 'L4 · Executive', role: 'Generalist Leader or Venture / Program Director', desc: 'Integrate diverse capabilities to drive long-term organizational value.' }
+      ],
+      nl: [
+        { lvl: 'L1 · Starter', role: 'Breed Projectmedewerker / Allround Analist', desc: 'Ondersteun domeinoverstijgende afstemming en bundel informatie.' },
+        { lvl: 'L2 · Medior', role: 'Interdisciplinair Projectleider / Allround Adviseur', desc: 'Leid hybride trajecten en breng verschillende disciplines bij elkaar.' },
+        { lvl: 'L3 · Senior', role: 'Lead Domeinoverstijgende Projecten / Innovatie', desc: 'Stuur brede initiatieven en samenwerking over teams heen aan.' },
+        { lvl: 'L4 · Directie', role: 'Allround Leider of Programmadirecteur', desc: 'Verbind uiteenlopende krachten voor duurzame ontwikkeling.' }
+      ]
+    }
+  }
+];
+
+/* ==================== DISC QUESTIONNAIRE DATA (12 ITEMS) ==================== */
+const DISC_ITEMS = [
+  { dim: 'D', zh: '面对挑战或停滞时，我倾向于直接拍板、快速推进并争取主导权。', en: 'When facing a challenge or stall, I step up directly, push pace, and take ownership.', nl: 'Bij uitdagingen of vertraging neem ik direct initiatief, tempo en verantwoordelijkheid.' },
+  { dim: 'D', zh: '我喜欢设定高目标、看重结果效率，不拘泥于繁琐客套。', en: 'I set ambitious targets, focus on results, and prefer directness over long formalities.', nl: 'Ik stel hoge doelen, focus op resultaat en houd van directe communicatie.' },
+  { dim: 'D', zh: '遇到阻力或难题时，我更愿意迎难而上而不是被动等待指令。', en: 'When obstacles appear, I confront them proactively rather than waiting for instructions.', nl: 'Bij knelpunten pak ik het probleem actief aan in plaats van af te wachten.' },
+  { dim: 'I', zh: '在团队或社交场合中，我容易带动气氛、表达热情并感染他人。', en: 'In groups or social settings, I naturally bring energy, warmth, and enthusiasm.', nl: 'In groepen of gesprekken breng ik vanzelf energie, enthousiasme en openheid.' },
+  { dim: 'I', zh: '我擅长通过故事、沟通与人际互动建立信任、凝聚共识。', en: 'I build rapport, persuade, and rally people through conversation and storytelling.', nl: 'Ik bouw graag vertrouwen op en verbind mensen via gesprek en overtuiging.' },
+  { dim: 'I', zh: '与人交流、头脑风暴和拓展人脉通常会让我感到有活力。', en: 'Talking with people, brainstorming aloud, and networking energize me.', nl: 'Sparren met anderen, ideeën uitwisselen en netwerken geven mij energie.' },
+  { dim: 'S', zh: '我倾向于稳步推进工作，重视团队和谐、信任与可靠承诺。', en: 'I prefer steady progress and value team harmony, trust, and dependable follow-through.', nl: 'Ik werk graag gestaag en hecht aan teamharmonie, vertrouwen en betrouwbaarheid.' },
+  { dim: 'S', zh: '面对突然变化时，我更喜欢先理顺节奏与支持关系，稳扎稳打。', en: 'When sudden changes happen, I value stability, clear support, and a measured pace.', nl: 'Bij plotselinge veranderingen hecht ik aan rust, duidelijke steun en een vast ritme.' },
+  { dim: 'S', zh: '我是团队中耐心的倾听者和支持者，愿意默默补位协助他人。', en: 'I am a patient listener and reliable teammate who gladly backs others up.', nl: 'Ik luister geduldig en ondersteun collega’s graag op een betrouwbare manier.' },
+  { dim: 'C', zh: '做事前我习惯先看规则、标准、细节与事实依据，力求准确。', en: 'Before acting, I check standards, details, facts, and quality criteria for accuracy.', nl: 'Voordat ik begin, check ik kaders, details, feiten en kwaliteitseisen.' },
+  { dim: 'C', zh: '我喜欢严密的逻辑、清晰的流程与高质量、少出错的交付。', en: 'I value clear logic, structured processes, and accurate, low-error work.', nl: 'Ik hecht aan heldere logica, gestructureerde processen en nauwkeurig werk.' },
+  { dim: 'C', zh: '面对模糊或仓促的方案时，我会仔细核查潜在漏洞与风险。', en: 'When plans look rushed or vague, I examine potential gaps and risks carefully.', nl: 'Bij haastige of vage plannen kijk ik scherp naar mogelijke gaten en risico’s.' }
+];
+
+const DISC_PROFILES = {
+  D: { zh: 'D 型（支配型 · 果断驱动）：适合攻坚、目标推进、创业/商务开拓与决策管理。', en: 'D Style (Dominance · Results-Driven): Strong in decisive action, target ownership, entrepreneurship, and leadership.', nl: 'D-stijl (Dominant · Resultaatgericht): Sterk in beslissen, doelen halen, ondernemerschap en aansturing.' },
+  I: { zh: 'I 型（影响型 · 沟通感染）：适合传播表达、客户合作、团队激励、市场拓展与社群连接。', en: 'I Style (Influence · People-Energized): Strong in communication, partnerships, team motivation, and outreach.', nl: 'I-stijl (Beïnvloedend · Mensgericht): Sterk in communicatie, samenwerken, inspireren en relaties.' },
+  S: { zh: 'S 型（稳健型 · 协同步调）：适合团队协作、客户陪伴、运营维护、教育辅导与稳健交付。', en: 'S Style (Steadiness · Harmonious & Reliable): Strong in team support, client care, steady operations, and coaching.', nl: 'S-stijl (Stabiel · Betrouwbaar & Ondersteunend): Sterk in teamwerk, zorg, continuïteit en begeleiding.' },
+  C: { zh: 'C 型（严谨型 · 逻辑分析）：适合科研分析、系统工程、财务风控、合规审查与高质量专业精研。', en: 'C Style (Conscientiousness · Analytical & Exact): Strong in research, systems/ICT, risk/compliance, and precision work.', nl: 'C-stijl (Consciëntieus · Analytisch & Nauwkeurig): Sterk in analyse, techniek, risico/compliance en kwaliteit.' }
+};
+
+/* ==================== MBTI QUESTIONNAIRE DATA (12 PAIRS) ==================== */
+const MBTI_PAIRS = [
+  { axis: 'EI', a: 'E', b: 'I',
+    q: { zh: '1. 精力来源：与人互动交流 vs. 独处安静思考', en: '1. Energy Source: Engaging outwardly with others vs. Quiet solo reflection', nl: '1. Energiebron: Actief contact met anderen vs. Rustig alleen nadenken' },
+    optA: { zh: 'E：在互动、讨论与外部交流中更快充电', en: 'E: Energized by interaction, discussion, and external engagement', nl: 'E: Krijg energie van contact, overleg en interactie' },
+    optB: { zh: 'I：需要安静独处空间整理思绪，再对外表达', en: 'I: Recharge with quiet solo time to reflect before speaking', nl: 'I: Laad op met rust en reflectie voor ik naar buiten treed' }
+  },
+  { axis: 'EI', a: 'E', b: 'I',
+    q: { zh: '2. 思考方式：边说边想、行动中校准 vs. 先想清楚再开口', en: '2. Processing: Thinking out loud & acting vs. Thinking through first', nl: '2. Verwerken: Hardop denken & doen vs. Eerst rustig doordenken' },
+    optA: { zh: 'E：倾向边沟通边梳理想法，行动力快', en: 'E: Clarify ideas through conversation and active momentum', nl: 'E: Orden gedachten graag in gesprek en actie' },
+    optB: { zh: 'I：倾向先在内心推演成熟，再精准表达', en: 'I: Formulate thoughts internally first and share deliberately', nl: 'I: Denk ideeën eerst rustig uit voor ik ze deel' }
+  },
+  { axis: 'EI', a: 'E', b: 'I',
+    q: { zh: '3. 工作节奏：开放协作环境 vs. 专注深度工作区', en: '3. Work Setting: Collaborative/open vs. Focused/quiet space', nl: '3. Werkomgeving: Samenwerking/dynamiek vs. Rust/diepe focus' },
+    optA: { zh: 'E：喜欢多人协作、即时沟通与活跃氛围', en: 'E: Enjoy lively collaboration, real-time talk, and shared energy', nl: 'E: Houd van samenwerking, direct overleg en levendigheid' },
+    optB: { zh: 'I：喜欢不受打扰的深度专注时段与独立推进', en: 'I: Value uninterrupted deep work and focused independent execution', nl: 'I: Waardeer ongestoorde focus en zelfstandig verdiepen' }
+  },
+  { axis: 'SN', a: 'S', b: 'N',
+    q: { zh: '4. 关注焦点：现实事实与当下细节 vs. 趋势模式与未来可能', en: '4. Focus: Concrete facts & present details vs. Patterns & future possibilities', nl: '4. Aandacht: Feiten & concrete details vs. Patronen & mogelijkheden' },
+    optA: { zh: 'S：更相信眼前事实、过往经验与可操作细节', en: 'S: Grounded in concrete facts, proven experience, and practical details', nl: 'S: Gericht op feiten, bewezen praktijk en concrete details' },
+    optB: { zh: 'N：更容易看到潜在规律、概念联系与未来趋势', en: 'N: Drawn to big-picture patterns, concepts, and future possibilities', nl: 'N: Gericht op verbanden, concepten en toekomstige kansen' }
+  },
+  { axis: 'SN', a: 'S', b: 'N',
+    q: { zh: '5. 学习偏好：一步步实操演练 vs. 先理解框架与底层逻辑', en: '5. Learning: Step-by-step practical examples vs. Big-picture concepts first', nl: '5. Leren: Stap-voor-stap praktijk vs. Eerst het grotere concept' },
+    optA: { zh: 'S：喜欢清晰步骤、具体案例与马上能用的方法', en: 'S: Prefer clear step-by-step instructions and concrete examples', nl: 'S: Houd van duidelijke stappen en concrete voorbeelden' },
+    optB: { zh: 'N：喜欢先看整体框架、原理与多种创新设想', en: 'N: Prefer grasping the overarching model, theory, and options first', nl: 'N: Begrijp graag eerst het totaalbeeld, principe en alternatieven' }
+  },
+  { axis: 'SN', a: 'S', b: 'N',
+    q: { zh: '6. 改进视角：优化现有流程与标准 vs. 探索全新模式与突破', en: '6. Improvement: Refining existing systems vs. Exploring new approaches', nl: '6. Verbeteren: Verfijnen wat werkt vs. Nieuwe wegen verkennen' },
+    optA: { zh: 'S：擅长把现有方案打磨得更稳妥、更精细', en: 'S: Skilled at refining existing processes so they run reliably', nl: 'S: Sterk in het verfijnen en betrouwbaar maken van bestaande processen' },
+    optB: { zh: 'N：擅长提出新概念、新组合与前瞻性方向', en: 'N: Skilled at spotting new concepts, fresh combinations, and shifts', nl: 'N: Sterk in nieuwe ideeën, combinaties en toekomstbeelden' }
+  },
+  { axis: 'TF', a: 'T', b: 'F',
+    q: { zh: '7. 决策依据：逻辑分析与客观标准 vs. 人的感受、价值与关系', en: '7. Decisions: Objective logic & criteria vs. People, values & harmony', nl: '7. Besluiten: Logica & criteria vs. Mensen, waarden & harmonie' },
+    optA: { zh: 'T：做判断时优先看逻辑一致性、因果证据与规则标准', en: 'T: Prioritize logical consistency, objective criteria, and fair rules', nl: 'T: Kijk eerst naar logica, feiten, criteria en eerlijke regels' },
+    optB: { zh: 'F：做判断时优先考量对人的影响、价值观与团队关系', en: 'F: Prioritize human impact, shared values, and healthy relationships', nl: 'F: Kijk eerst naar menselijke impact, waarden en onderlinge relaties' }
+  },
+  { axis: 'TF', a: 'T', b: 'F',
+    q: { zh: '8. 反馈风格：直接指出问题与改进点 vs. 先肯定与体谅再沟通', en: '8. Feedback: Direct critique & problem-solving vs. Empathy & appreciation first', nl: '8. Feedback: Direct & inhoudelijk vs. Invoelend & waarderend' },
+    optA: { zh: 'T：倾向客观指出逻辑漏洞或改进空间，对事不对人', en: 'T: Give direct, objective feedback focused on solving the issue', nl: 'T: Geef directe, zakelijke feedback gericht op de oplossing' },
+    optB: { zh: 'F：倾向先理解对方处境与感受，再用建设性方式沟通', en: 'F: Tune into feelings and context first to keep feedback constructive', nl: 'F: Stem eerst af op gevoel en context voor opbouwende feedback' }
+  },
+  { axis: 'TF', a: 'T', b: 'F',
+    q: { zh: '9. 衡量成功：方案严密性与效能成果 vs. 团队认同与意义价值', en: '9. Success: Analytical rigor & outcomes vs. Meaning & human connection', nl: '9. Succes: Analyse & resultaat vs. Betekenis & verbinding' },
+    optA: { zh: 'T：看重清晰推理、可衡量结果与系统合理性', en: 'T: Value sound reasoning, measurable outcomes, and clear structure', nl: 'T: Waardeer heldere analyse, meetbaar resultaat en structuur' },
+    optB: { zh: 'F：看重工作意义、人文关怀与大家是否真正受益', en: 'F: Value meaningful purpose, care for people, and positive impact', nl: 'F: Waardeer betekenis, aandacht voor mensen en positieve impact' }
+  },
+  { axis: 'JP', a: 'J', b: 'P',
+    q: { zh: '10. 计划习惯：提前规划、确定清单与按时收尾 vs. 保持弹性、随机应变', en: '10. Structure: Planned schedule & closure vs. Flexible & open-ended', nl: '10. Structuur: Plannen & afronden vs. Flexibel & open houden' },
+    optA: { zh: 'J：喜欢提前列计划、明确节点并尽快完成闭环', en: 'J: Prefer clear plans, set milestones, and bringing tasks to closure', nl: 'J: Houd van vooraf plannen, mijlpalen en zaken netjes afronden' },
+    optB: { zh: 'P：喜欢保留空间、根据新信息灵活调整推进方式', en: 'P: Prefer staying adaptable and adjusting as new info emerges', nl: 'P: Blijf graag flexibel en pas aan op basis van nieuwe informatie' }
+  },
+  { axis: 'JP', a: 'J', b: 'P',
+    q: { zh: '11. 面对截止期：提前分步推进避免临近慌乱 vs. 临近截止时灵感与冲刺更强', en: '11. Deadlines: Steady advance steps vs. Adaptive bursts as options stay open', nl: '11. Deadlines: Stap voor stap vooruit vs. Wendbaar bijsturen onderweg' },
+    optA: { zh: 'J：习惯把任务拆解并稳步提前完成，减少不确定性', en: 'J: Break work down early so progress stays predictable', nl: 'J: Splits werk tijdig op voor een voorspelbaar verloop' },
+    optB: { zh: 'P：在探索阶段保持开放，遇到新启发愿意随时优化', en: 'P: Keep options open while exploring and adapt smoothly when needed', nl: 'P: Houd opties open tijdens verkennen en schakel soepel mee' }
+  },
+  { axis: 'JP', a: 'J', b: 'P',
+    q: { zh: '12. 日常秩序：有条理的秩序与明确预期 vs. 自由探索与多样体验', en: '12. Order: Predictable order & clear scope vs. Variety & open exploration', nl: '12. Orde: Duidelijke kaders & rust vs. Variatie & open verkennen' },
+    optA: { zh: 'J：有明确规则与计划时更安心、推进更顺畅', en: 'J: Feel steadier and move faster with clear expectations and plans', nl: 'J: Voel mij prettiger en sneller met heldere kaders en planning' },
+    optB: { zh: 'P：在多样体验与开放探索中更能保持好奇与灵动', en: 'P: Stay curious and nimble with variety and room to explore', nl: 'P: Blijf scherp en nieuwsgierig met variatie en ruimte om te ontdekken' }
+  }
+];
+
+/* ==================== ENNEAGRAM DATA (3 CENTERS & 9 TYPES) ==================== */
+const ENNEAGRAM_CENTERS = [
+  {
+    id: 'head',
+    zh: '思考主導（腦中心 · 通過分析理解世界）',
+    en: 'Thinking / Head Center (Understanding via Analysis)',
+    nl: 'Denk- / Hoofdcentrum (Begrijpen via Analyse)'
+  },
+  {
+    id: 'heart',
+    zh: '感情主導（心中心 · 擅長處理情緒與人際互動）',
+    en: 'Feeling / Heart Center (Navigating Emotion & Relationships)',
+    nl: 'Gevoels- / Hartcentrum (Emoties & Relaties)'
+  },
+  {
+    id: 'gut',
+    zh: '行動主導（腹中心 · 依靠直覺與行動應對挑戰）',
+    en: 'Action / Gut Center (Acting via Instinct & Agency)',
+    nl: 'Actie- / Buikcentrum (Handelen via Intuïtie & Kracht)'
+  }
+];
+
+const ENNEAGRAM_TYPES = [
+  {
+    num: 5,
+    center: 'head',
+    short: { zh: '第5型 · 博學多聞者', en: 'Type 5 · Investigator', nl: 'Type 5 · Onderzoeker' },
+    title: {
+      zh: '第五型：博學多聞者，追求知識，喜歡獨立思考',
+      en: 'Type 5: The Investigator — Seeks knowledge, values independent thinking',
+      nl: 'Type 5: De Onderzoeker — Zoekt kennis, houdt van onafhankelijk denken'
+    },
+    q: {
+      zh: '我渴望深入理解事物运作原理，喜欢独立思考与沉淀知识，害怕能力不足或被过度索取精力。',
+      en: 'I seek deep understanding and knowledge, value independent thought, and guard my energy and competence.',
+      nl: 'Ik wil dingen doorgronden, denk graag zelfstandig na en bewaak mijn kennis en energie.'
+    },
+    motive: {
+      zh: '核心動機：掌握知识与洞察；核心恐懼：无能/被淹没；核心慾望：胜任与自主。',
+      en: 'Core Motive: Mastery & insight · Fear: Incompetence/intrusion · Desire: Capability & autonomy.',
+      nl: 'Kernmotivatie: Kennis & inzicht · Angst: Onbekwaamheid/overrompeling · Verlangen: Competentie & ruimte.'
+    }
+  },
+  {
+    num: 6,
+    center: 'head',
+    short: { zh: '第6型 · 忠誠懷疑者', en: 'Type 6 · Loyalist', nl: 'Type 6 · Loyalist' },
+    title: {
+      zh: '第六型：忠誠懷疑者，注重安全，謹慎多疑',
+      en: 'Type 6: The Loyalist — Values security, cautious and questioning',
+      nl: 'Type 6: De Loyalist — Hecht aan zekerheid, voorzichtig en kritisch'
+    },
+    q: {
+      zh: '我非常看重安全感、风险预案与可靠承诺，习惯提前推演潜在问题并保持谨慎验证。',
+      en: 'I value security, contingency planning, and reliable trust, staying alert to potential risks.',
+      nl: 'Ik hecht aan zekerheid, voorbereiding en betrouwbaarheid en let scherp op risico’s.'
+    },
+    motive: {
+      zh: '核心動機：获得安全与支持；核心恐懼：失去支撑/陷于无助；核心慾望：安心与确定性。',
+      en: 'Core Motive: Security & support · Fear: Being without support · Desire: Safety & certainty.',
+      nl: 'Kernmotivatie: Zekerheid & steun · Angst: Zonder houvast staan · Verlangen: Veiligheid & vertrouwen.'
+    }
+  },
+  {
+    num: 7,
+    center: 'head',
+    short: { zh: '第7型 · 幻想嘗新者', en: 'Type 7 · Enthusiast', nl: 'Type 7 · Enthusiast' },
+    title: {
+      zh: '第七型：幻想嘗新者，追求快樂，喜歡新鮮刺激',
+      en: 'Type 7: The Enthusiast — Pursues joy, loves novelty and stimulation',
+      nl: 'Type 7: De Enthusiast — Zoekt plezier, houdt van vernieuwing en prikkels'
+    },
+    q: {
+      zh: '我喜欢新鲜创意、多元体验与开放选择，倾向保持乐观活力，不愿被单调或受限困住。',
+      en: 'I love fresh ideas, varied experiences, and open options, avoiding boredom or feeling trapped.',
+      nl: 'Ik houd van nieuwe ideeën, afwisseling en open opties en wil niet vastzitten in sleur.'
+    },
+    motive: {
+      zh: '核心動機：体验快乐与丰富可能；核心恐懼：受困/匮乏痛苦；核心慾望：自由与满足。',
+      en: 'Core Motive: Joy & rich possibilities · Fear: Trapped/deprived · Desire: Freedom & fulfillment.',
+      nl: 'Kernmotivatie: Plezier & mogelijkheden · Angst: Begrensd/tekort · Verlangen: Vrijheid & vervulling.'
+    }
+  },
+  {
+    num: 2,
+    center: 'heart',
+    short: { zh: '第2型 · 古道熱腸者', en: 'Type 2 · Helper', nl: 'Type 2 · Helper' },
+    title: {
+      zh: '第二型：古道熱腸者，樂於助人，渴望被需要',
+      en: 'Type 2: The Helper — Warm and helpful, desires to be needed and appreciated',
+      nl: 'Type 2: De Helper — Behulpzaam en warm, wil graag nodig zijn en gewaardeerd worden'
+    },
+    q: {
+      zh: '我容易察觉他人的情绪与需求，乐于主动伸出援手，也渴望自己的付出被看见与珍视。',
+      en: 'I tune into others’ needs and emotions, gladly help out, and wish to feel valued and needed.',
+      nl: 'Ik voel snel aan wat anderen nodig hebben, help graag en wil gewaardeerd en gewenst zijn.'
+    },
+    motive: {
+      zh: '核心動機：建立联结并被爱与需要；核心恐懼：不被爱/不被需要；核心慾望：感受到爱与归属。',
+      en: 'Core Motive: Connection & being needed · Fear: Unloved/unwanted · Desire: Feeling loved.',
+      nl: 'Kernmotivatie: Verbinding & gewenst zijn · Angst: Ongeliefd/overbodig · Verlangen: Liefde & waardering.'
+    }
+  },
+  {
+    num: 3,
+    center: 'heart',
+    short: { zh: '第3型 · 角色任務者', en: 'Type 3 · Achiever', nl: 'Type 3 · Presteerder' },
+    title: {
+      zh: '第三型：角色任務者，追求成功，注重形象',
+      en: 'Type 3: The Achiever — Driven by success, mindful of image and results',
+      nl: 'Type 3: De Presteerder — Gedreven door succes, oog voor resultaat en imago'
+    },
+    q: {
+      zh: '我习惯设定清晰目标并高效达成成果，在乎专业表现、成功认可与对外呈现的形象。',
+      en: 'I set clear goals and drive results efficiently, caring about achievement, recognition, and image.',
+      nl: 'Ik werk doelgericht aan resultaten en hecht aan succes, waardering en een sterke presentatie.'
+    },
+    motive: {
+      zh: '核心動機：追求成功与价值肯定；核心恐懼：毫无价值/失败；核心慾望：感到有价值与出色。',
+      en: 'Core Motive: Achievement & recognition · Fear: Worthlessness/failure · Desire: Feeling valuable.',
+      nl: 'Kernmotivatie: Succes & erkenning · Angst: Waardeloosheid/falen · Verlangen: Waardevol zijn.'
+    }
+  },
+  {
+    num: 4,
+    center: 'heart',
+    short: { zh: '第4型 · 個人風格者', en: 'Type 4 · Individualist', nl: 'Type 4 · Individualist' },
+    title: {
+      zh: '第四型：個人風格者，重視獨特性，情感豐富',
+      en: 'Type 4: The Individualist — Values uniqueness, rich emotional depth',
+      nl: 'Type 4: De Individualist — Waardeert uniciteit, rijk gevoelsleven'
+    },
+    q: {
+      zh: '我的情感细腻深刻，重视个人独特风格与真实意义，不喜欢千篇一律或虚假客套。',
+      en: 'I experience deep emotions, value authenticity and personal uniqueness, and resist blandness.',
+      nl: 'Ik ervaar diepe emoties, hecht aan echtheid en eigenheid en houd niet van dertien-in-een-dozijn.'
+    },
+    motive: {
+      zh: '核心動機：活出独特自我与深层意义；核心恐懼：没有独特身份/平凡无意义；核心慾望：做真实的自己。',
+      en: 'Core Motive: Identity & deep meaning · Fear: No distinct identity · Desire: Being oneself.',
+      nl: 'Kernmotivatie: Eigen identiteit & betekenis · Angst: Zonder eigenheid · Verlangen: Jezelf zijn.'
+    }
+  },
+  {
+    num: 8,
+    center: 'gut',
+    short: { zh: '第8型 · 力量追求者', en: 'Type 8 · Challenger', nl: 'Type 8 · Uitdager' },
+    title: {
+      zh: '第八型：力量追求者，喜歡掌控，富有保護欲',
+      en: 'Type 8: The Challenger — Values strength and control, strongly protective',
+      nl: 'Type 8: De Uitdager — Houdt van regie en kracht, sterk beschermend'
+    },
+    q: {
+      zh: '我直率果断、敢于承担与发声，喜欢掌控局势，并对身边的人或弱势方富有保护欲。',
+      en: 'I am direct and decisive, like owning control in tough situations, and protect those I care for.',
+      nl: 'Ik ben direct en daadkrachtig, neem graag de regie en bescherm mensen die mij na aan het hart liggen.'
+    },
+    motive: {
+      zh: '核心動機：自主掌控与守护力量；核心恐懼：受制于人/被伤害；核心慾望：自我主宰与保护。',
+      en: 'Core Motive: Autonomy & strength · Fear: Being controlled/harmed · Desire: Self-reliance.',
+      nl: 'Kernmotivatie: Zelfstandigheid & kracht · Angst: Overheerst/geschaad worden · Verlangen: Eigen regie.'
+    }
+  },
+  {
+    num: 9,
+    center: 'gut',
+    short: { zh: '第9型 · 和平忘我者', en: 'Type 9 · Peacemaker', nl: 'Type 9 · Bemiddelaar' },
+    title: {
+      zh: '第九型：和平忘我者，追求和平，避免衝突',
+      en: 'Type 9: The Peacemaker — Seeks harmony and peace, avoids conflict',
+      nl: 'Type 9: De Bemiddelaar — Zoekt harmonie en rust, vermijdt conflicten'
+    },
+    q: {
+      zh: '我喜欢融洽平静的氛围，善于理解多方立场并缓和冲突，有时容易忽视自己的优先需求。',
+      en: 'I value harmony and calm, bridge viewpoints to ease friction, and sometimes put my own needs last.',
+      nl: 'Ik houd van rust en harmonie, overbrug standpunten en cijfer mijn eigen behoeften soms weg.'
+    },
+    motive: {
+      zh: '核心動機：维持内心与外部和平；核心恐懼：分离/冲突撕裂；核心慾望：内心安宁与和谐。',
+      en: 'Core Motive: Inner & outer peace · Fear: Loss/conflict · Desire: Peace of mind & harmony.',
+      nl: 'Kernmotivatie: Rust & harmonie · Angst: Verlies/conflict · Verlangen: Innerlijke vrede.'
+    }
+  },
+  {
+    num: 1,
+    center: 'gut',
+    short: { zh: '第1型 · 標準求正者', en: 'Type 1 · Reformer', nl: 'Type 1 · Perfectionist' },
+    title: {
+      zh: '第一型：標準求正者，追求正確，注重規則',
+      en: 'Type 1: The Reformer — Seeks what is right, principled and rule-attentive',
+      nl: 'Type 1: De Perfectionist — Streeft naar wat klopt, zorgvuldig en principieel'
+    },
+    q: {
+      zh: '我对原则、标准与事情“应该怎样做好”有很高要求，做事自律严谨，希望一切合乎规范。',
+      en: 'I hold high standards of integrity and quality, stay disciplined, and care about doing things right.',
+      nl: 'Ik heb hoge normen voor kwaliteit en zorgvuldigheid, werk gedisciplineerd en wil het goed doen.'
+    },
+    motive: {
+      zh: '核心動機：追求正确、完善与正直；核心恐懼：做错/被指责/不完美；核心慾望：问心无愧与改善。',
+      en: 'Core Motive: Integrity & doing right · Fear: Being wrong/defective · Desire: Goodness & balance.',
+      nl: 'Kernmotivatie: Zorgvuldigheid & juistheid · Angst: Fouten maken/afgekeurd worden · Verlangen: Kloppen.'
+    }
+  }
+];
+
+/* ==================== ESCO S & T SKILLS DATA (S1-S8, T1-T6 incl T6.1-T6.6) ==================== */
+const ESCO_SKILLS = [
+  { code: 'S1', zh: 'S1 - 沟通、协作与创造力 (Communication, collaboration & creativity)', en: 'S1 - communication, collaboration and creativity', nl: 'S1 - communicatie, samenwerking en creativiteit' },
+  { code: 'S2', zh: 'S2 - 信息技能 (Information skills)', en: 'S2 - information skills', nl: 'S2 - informatievaardigheden' },
+  { code: 'S3', zh: 'S3 - 协助与照护 (Assisting and caring)', en: 'S3 - assisting and caring', nl: 'S3 - assisteren en zorgen' },
+  { code: 'S4', zh: 'S4 - 管理技能 (Management skills)', en: 'S4 - management skills', nl: 'S4 - managementvaardigheden' },
+  { code: 'S5', zh: 'S5 - 计算机应用技能 (Working with computers)', en: 'S5 - working with computers', nl: 'S5 - werken met computers' },
+  { code: 'S6', zh: 'S6 - 搬运与移动 (Handling and moving)', en: 'S6 - handling and moving', nl: 'S6 - hanteren en verplaatsen' },
+  { code: 'S7', zh: 'S7 - 建造与施工 (Constructing)', en: 'S7 - constructing', nl: 'S7 - bouwen en construeren' },
+  { code: 'S8', zh: 'S8 - 操作机械与专用设备 (Working with machinery & specialised equipment)', en: 'S8 - working with machinery and specialised equipment', nl: 'S8 - werken met machines en gespecialiseerde apparatuur' },
+  { code: 'T1', zh: 'T1 - 核心技能与能力 (Core skills and competences)', en: 'T1 - core skills and competences', nl: 'T1 - basisvaardigheden en competenties' },
+  { code: 'T2', zh: 'T2 - 思维技能与能力 (Thinking skills and competences)', en: 'T2 - thinking skills and competences', nl: 'T2 - denkvaardigheden en competenties' },
+  { code: 'T3', zh: 'T3 - 自我管理技能与能力 (Self-management skills and competences)', en: 'T3 - self-management skills and competences', nl: 'T3 - zelfmanagementvaardigheden en competenties' },
+  { code: 'T4', zh: 'T4 - 社交与沟通技能及能力 (Social & communication skills and competences)', en: 'T4 - social and communication skills and competences', nl: 'T4 - sociale en communicatieve vaardigheden en competenties' },
+  { code: 'T5', zh: 'T5 - 体力与手工技能及能力 (Physical & manual skills and competences)', en: 'T5 - physical and manual skills and competences', nl: 'T5 - fysieke en manuele vaardigheden en competenties' },
+  { code: 'T6.1', zh: 'T6.1 - 运用健康相关技能与能力 (Applying health-related skills)', en: 'T6.1 - applying health-related skills and competences', nl: 'T6.1 - toepassen van gezondheidsgerelateerde vaardigheden' },
+  { code: 'T6.2', zh: 'T6.2 - 运用环境相关技能与能力 (Applying environmental skills)', en: 'T6.2 - applying environmental skills and competences', nl: 'T6.2 - toepassen van milieuvaardigheden en competenties' },
+  { code: 'T6.3', zh: 'T6.3 - 运用公民相关技能与能力 (Applying civic skills)', en: 'T6.3 - applying civic skills and competences', nl: 'T6.3 - toepassen van burgerschapsvaardigheden' },
+  { code: 'T6.4', zh: 'T6.4 - 运用文化相关技能与能力 (Applying cultural skills)', en: 'T6.4 - applying cultural skills and competences', nl: 'T6.4 - toepassen van culturele vaardigheden en competenties' },
+  { code: 'T6.5', zh: 'T6.5 - 运用创业与财务技能及能力 (Applying entrepreneurial & financial skills)', en: 'T6.5 - applying entrepreneurial and financial skills and competences', nl: 'T6.5 - toepassen van ondernemende en financiële vaardigheden' },
+  { code: 'T6.6', zh: 'T6.6 - 运用通识知识 (Applying general knowledge)', en: 'T6.6 - applying general knowledge', nl: 'T6.6 - toepassen van algemene kennis' }
+];
+
+/* ==================== I18N DICTIONARY ==================== */
+const I18N = {
+  zh: {
+    appTitle: '99题天赋与欧盟职业阶梯测评',
+    appSub: '10大 ESCO 知识领域 · DISC · MBTI · 九型人格 (Enneagram) · Word/PPT 导出',
+    navHome: '开始', navQuiz: '★ 99题天赋测评', navDisc: 'DISC 行为测评', navMbti: 'MBTI 人格测评',
+    navEnneagram: '九型人格 Enneagram',
+    navSkills: 'S/T 技能测评', navKnowledge: 'K 知识测评 (可选)',
+    navEnergy: '① 精力记录', navFb: '② 三人反馈', navCircles: '③ 三个圈', navScore: '④ 四看打分',
+    navRoadmap: '⑤ 30→90天计划', navMap: '⑥ 职业地图',
+    homeTitle: '欢迎来到全景天赋与欧盟 ESCO 职业阶梯探索中心',
+    homeIntro: '本工具整合了<strong>99题天赋测评</strong>、<strong>10大 ESCO 知识领域匹配 (01–10)</strong>、<strong>DISC 行为测评</strong>、<strong>MBTI 人格测评</strong>、<strong>九型人格 (Enneagram) 测评</strong>、<strong>S/T 技能测评</strong>、<strong>可选 K-知识测评</strong>、<strong>30→90天行动实验与计划</strong>，并支持一键导出 <strong>Word (.doc)</strong> 与 <strong>PPT (.ppt)</strong>。',
+    homeVerse: '“我要称谢你，因我受造奇妙可畏。”——诗篇 139:14',
+    homeTip: '<strong>使用建议：</strong>先完成 <b>99题天赋测评</b>、<b>DISC</b>、<b>MBTI</b> 与 <b>九型人格 (Enneagram)</b>，再按需填写 <b>S/T 技能测评</b> 与 <b>可选 K 知识测评</b>，最后在 <b>职业地图</b> 智能综合生成并导出 Word 或 PPT。',
+    btnStartQuiz: '开始 99题测评 →', btnExportWord: '导出 Word 报告 (.doc)', btnExportPpt: '导出 PPT 幻灯片 (.ppt)',
+    btnExportJson: '导出备份 (JSON)', btnImport: '导入备份', btnPrintAll: '打印全部', btnReset: '清空数据', btnClearQuiz: '重置测评',
+    quizTitle: '99题全景天赋测评（含9道关键偏好题 · 映射10大 ESCO 知识领域）',
+    quizDesc: '按真实情况作答：<strong>1 = 完全不符合</strong>，<strong>2 = 较少符合</strong>，<strong>3 = 一般/中立</strong>，<strong>4 = 比较符合</strong>，<strong>5 = 非常符合</strong>。已融入你的9道关键偏好与应对方式题目，系统将自动匹配 <strong>10 大 ESCO 知识领域 (01–10)</strong> 与<strong>四级职业发展阶梯</strong>。',
+    filterAll: '全部99题', filterUnanswered: '仅看未答',
+    discTitle: 'DISC 行为风格问卷与分析 (D · I · S · C)',
+    discDesc: '评估你在日常协作与任务推进中的行为偏好（1–5分）：<strong>D 支配</strong>、<strong>I 影响</strong>、<strong>S 稳健</strong>、<strong>C 严谨</strong>。',
+    mbtiTitle: 'MBTI 人格类型问卷与分析 (E/I · S/N · T/F · J/P)',
+    mbtiDesc: '在每组维度中勾选更贴近你自然状态的选项，系统将自动计算四维倾向与 <strong>MBTI 类型分析</strong>。',
+    enneaTitle: '九型人格测试 (Enneagram · 三大中心与九种类型)',
+    enneaDesc: '九型人格（Enneagram）将性格分为 <strong>9 种类型</strong> 与 <strong>3 大中心</strong>：<strong>思考主導（腦中心：第5、6、7型）</strong>、<strong>感情主導（心中心：第2、3、4型）</strong>、<strong>行動主導（腹中心：第8、9、1型）</strong>。请按 1–5 分评估你的核心动机、恐懼与慾望。',
+    skTitle: '欧盟 ESCO 技能测评 (S - Skills & T - Transversal Skills)',
+    skDesc: '对照 ESCO 技能框架（<strong>S1–S8</strong> 与 <strong>T1–T6</strong>），评估你当前的熟练度（1–5分）并生成优势技能总结。',
+    knTitle: '可选 · 欧盟 ESCO 知识领域测评 (K - Knowledge)',
+    knDesc: '本模块为<strong>选填项</strong>。你可以随时显示或隐藏导航栏中的“K 知识测评 (可选)”，并按 ESCO 知识领域（01–10 十大核心领域及 00/99 参考项）评估掌握度（1–5分）。',
+    btnHideKn: '隐藏导航栏“K 知识测评 (可选)”', btnShowKn: '显示导航栏“K 知识测评 (可选)”',
+    enTitle: '① 精力观察记录表', enDesc: '每天花5分钟记录：哪件事让你越做越有劲（充电）？哪件事让你感到消耗（耗电）？',
+    lblDate: '日期', lblAct: '我做了什么', lblFeel: '精力状态', lblFb: '结果或他人反馈',
+    optPlus: '＋ 越做越有劲 (充电)', optZero: '○ 平常 (中性)', optMinus: '－ 特别疲惫 (耗电)',
+    btnAdd: '添加', thDate: '日期', thAct: '事件', thFeel: '状态', thFb: '反馈', btnDel: '删除',
+    fbTitle: '② 三人视角反馈（家人 · 老师或同学 · 朋友）',
+    fbDesc: '分别邀请<strong>家人</strong>、<strong>老师或同学</strong>、<strong>朋友</strong>回答下面三个问题并提炼关键词，系统自动统计跨视角共识。',
+    fbRoles: [
+      { badge: '第1位 · 家人视角', placeholder: '如：妈妈 / 爸爸 / 伴侣 / 兄弟姐妹' },
+      { badge: '第2位 · 老师或同学视角', placeholder: '如：导师 / 班主任 / 大学同学 / 项目搭档' },
+      { badge: '第3位 · 朋友视角', placeholder: '如：多年挚友 / 社团伙伴 / 知心朋友' }
+    ],
+    fbQs: ['你觉得我最大的优势是什么？', '遇到什么问题时你会特别想找我帮忙？', '你见过我什么时候状态最“发光”？'],
+    fbKw: '提炼关键词（用逗号分隔）',
+    ciTitle: '③ 三个圈：热爱 · 擅长 · 价值',
+    ciDesc: '每行输入一项。尽量使用相同的关键词，系统会自动计算三圈交汇点。',
+    ciL1: '我热爱做的事 (Passion)', ciL2: '我擅长做的事 (Strength)', ciL3: '他人与社会需要的事 (Value)',
+    scTitle: '④ 四看标准打分', scDesc: '将候选方向加入列表，从四个维度（1-5分）评估。16分以上为核心天赋，12-15分为潜力方向。',
+    scDims: [['like', '喜欢'], ['good', '擅长'], ['keep', '持续'], ['use', '有用']],
+    rmTitle: '⑤ 30天微实验与90天职业阶梯计划',
+    rmDesc: '先通过<strong>30天每日微实验</strong>验证真实手感，再推进<strong>90天分阶段计划</strong>稳步攀登职业阶梯。',
+    exSubTitle: 'Part A · 30天微实验打卡与复盘',
+    exName: '实验主题', exStart: '开始日期', exCheck: '30天打卡面板',
+    exR1: '复盘一：我还想继续深耕吗？为什么？', exR2: '复盘二：我取得了哪些具体进步？', exR3: '复盘三：外界或他人给出了什么反馈？',
+    plSubTitle: 'Part B · 90天行动计划清单',
+    mpTitle: '⑥ 智能天赋与 10 大 ESCO 职业阶梯地图',
+    mpDesc: '点击“⚡ 智能综合生成”，系统将自动综合 99 题测评、10 大 ESCO 知识领域、DISC、MBTI、九型人格 (Enneagram)、技能测评及 30→90 天进度，并支持一键导出 Word 或 PPT。',
+    btnAutoMap: '⚡ 智能综合生成', btnPrintMap: '打印地图',
+    mpEditTitle: '可编辑微调字段（自动同步至 Word / PPT 报告）',
+    mpMain: '核心天赋 · DISC · MBTI · 九型人格画像', mpSub: '技能测评 · 知识测评 · 三人共识',
+    mpDirs: '10 大 ESCO 知识领域匹配职业与四级阶梯路径', mpActs: '30→90天核心行动与实验总结',
+    answered: '已作答', topThreeLabel: '核心主力天赋 (Top 3)', subTwoLabel: '复合辅助优势 (Top 4–5)',
+    escoHeader: '10 大 ESCO 知识领域 (01–10) 职业匹配',
+    ladderTitle: '主导领域 · 四级职业发展阶梯', ladderSub: '基于你得分最高的天赋与 ESCO 领域：',
+    btnApplyMap: '⚡ 同步至智能职业地图', alertMapped: '已智能综合生成并更新“职业地图”！',
+    alertNoAct: '请先填写事件内容', confirmReset: '确定清空所有本地数据吗？此操作不可撤销。',
+    logEmpty: '还没有记录，今晚就开始记录第一条吧！',
+    logSummary: '共 {n} 条记录 · 充电项：{p} · 耗电项：{m}',
+    fbStats: '三人视角优势统计：', fbHint: '填写三人的关键词后，系统将自动统计跨视角共同认可的优势。',
+    ciThree: '三圈交汇（核心甜点区）：', ciTwo: '两圈交汇（高潜力区）：',
+    scVerdictHigh: '核心天赋 · 建议作为主赛道深耕', scVerdictMid: '潜力优势 · 建议通过项目继续验证', scVerdictLow: '兴趣爱好 · 保持热爱即可',
+    scRank: '综合排名：', exDone: '30天实验已打卡 {n}/30 天', planTotal: '90天计划总进度',
+    planWeeks: [
+      ['第1周：全景扫描', ['完成99题测评、DISC、MBTI 与九型人格', '开始填写“精力记录表”', '邀请家人、老师/同学、朋友三人填写反馈']],
+      ['第2–4周：交叉聚焦', ['对比测评结果与三人视角关键词', '梳理“三个圈”交汇点与 S/T 技能', '选定 10 大 ESCO 领域目标并启动30天微实验']],
+      ['第5–8周：验证与打分', ['完成30天实验复盘', '用“四看标准”评估候选方向', '对照 ESCO 技能要求或访谈从业者']],
+      ['第9–12周：阶梯落地', ['生成“职业地图”并导出 Word / PPT 报告', '制定下一阶梯技能提升清单', '设定半年后复盘日期']]
+    ],
+    friendlyHeaders: {
+      talents: '天赋 · DISC · MBTI · 九型人格',
+      consensus: '技能 · 知识 · 三人反馈',
+      esco: '10 大 ESCO 领域匹配职业',
+      roadmap: '30→90天实验与计划状态'
+    }
+  },
+  en: {
+    appTitle: '99-Q Talent & 10-Category EU ESCO Career Ladder',
+    appSub: '10 ESCO Knowledge Fields · DISC · MBTI · Enneagram · Word/PPT Export',
+    navHome: 'Start', navQuiz: '★ 99-Q Test', navDisc: 'DISC Test', navMbti: 'MBTI Test',
+    navEnneagram: 'Enneagram',
+    navSkills: 'S/T Skills Test', navKnowledge: 'K Knowledge (Optional)',
+    navEnergy: '① Energy Log', navFb: '② 3-Person FB', navCircles: '③ 3 Circles', navScore: '④ 4-Criteria',
+    navRoadmap: '⑤ 30→90d Plan', navMap: '⑥ Career Map',
+    homeTitle: 'Welcome to the Talent & 10-Category EU ESCO Career Ladder Explorer',
+    homeIntro: 'This tool combines a <strong>99-Question Talent Test</strong>, <strong>10 ESCO Knowledge Field occupation matching (01–10)</strong>, <strong>DISC behavioral analysis</strong>, <strong>MBTI type analysis</strong>, <strong>Enneagram 3-Center / 9-Type assessment</strong>, <strong>S/T Skills assessment</strong>, an <strong>Optional K-Knowledge assessment</strong>, a <strong>30→90-Day Experiment & Plan</strong>, and one-click <strong>Word (.doc)</strong> and <strong>PPT (.ppt)</strong> export.',
+    homeVerse: '“I praise you because I am fearfully and wonderfully made.” — Psalm 139:14',
+    homeTip: '<strong>Recommended Flow:</strong> Complete the <b>99-Question Test</b>, <b>DISC</b>, <b>MBTI</b>, and <b>Enneagram</b>, add optional <b>S/T Skills</b> and <b>K Knowledge</b> ratings, and generate your <b>Career Map</b> for Word or PPT export.',
+    btnStartQuiz: 'Start 99-Q Test →', btnExportWord: 'Export Word Report (.doc)', btnExportPpt: 'Export PPT Slides (.ppt)',
+    btnExportJson: 'Export Backup (JSON)', btnImport: 'Import Backup', btnPrintAll: 'Print All', btnReset: 'Clear All Data', btnClearQuiz: 'Reset Quiz',
+    quizTitle: '99-Question Talent Assessment (With 9 Key Preference Items · 10 ESCO Fields)',
+    quizDesc: 'Rate honestly: <strong>1 = Strongly Disagree</strong>, <strong>2 = Disagree</strong>, <strong>3 = Neutral</strong>, <strong>4 = Agree</strong>, <strong>5 = Strongly Agree</strong>. Includes your 9 key preference and coping questions and maps to the <strong>10 ESCO Knowledge Fields (01–10)</strong> and a <strong>4-Level Career Ladder</strong>.',
+    filterAll: 'All 99 Items', filterUnanswered: 'Unanswered Only',
+    discTitle: 'DISC Behavioral Questionnaire & Analysis (D · I · S · C)',
+    discDesc: 'Rate how naturally each behavior fits you (1–5): <strong>D Dominance</strong>, <strong>I Influence</strong>, <strong>S Steadiness</strong>, <strong>C Conscientiousness</strong>.',
+    mbtiTitle: 'MBTI Personality Questionnaire & Analysis (E/I · S/N · T/F · J/P)',
+    mbtiDesc: 'Pick the option in each pair that fits you more naturally to calculate axis tendencies and your <strong>MBTI profile</strong>.',
+    enneaTitle: 'Enneagram Personality Test (3 Centers & 9 Types)',
+    enneaDesc: 'Enneagram organizes personality into <strong>9 Types</strong> across <strong>3 Centers</strong>: <strong>Thinking/Head (Types 5, 6, 7)</strong>, <strong>Feeling/Heart (Types 2, 3, 4)</strong>, and <strong>Action/Gut (Types 8, 9, 1)</strong>. Rate each type (1–5) to explore core motives, fears, and desires.',
+    skTitle: 'EU ESCO Skills Assessment (S - Skills & T - Transversal Skills)',
+    skDesc: 'Rate your proficiency (1–5) across ESCO <strong>S1–S8</strong> and <strong>T1–T6</strong> skill categories to highlight strengths and focus areas.',
+    knTitle: 'Optional · EU ESCO Knowledge Field Assessment (K - Knowledge)',
+    knDesc: 'This tab is <strong>optional</strong>. You can toggle the "K Knowledge (Optional)" navigation tab at any time and rate your familiarity (1–5) across ESCO Knowledge fields (01–10 plus 00/99 reference).',
+    btnHideKn: 'Hide "K Knowledge (Optional)" in Nav', btnShowKn: 'Show "K Knowledge (Optional)" in Nav',
+    enTitle: '① Daily Energy Audit Log', enDesc: 'Log what energizes you (+) vs. drains you (-) in 5 minutes each evening.',
+    lblDate: 'Date', lblAct: 'Activity / Task', lblFeel: 'Energy Impact', lblFb: 'Outcome or Feedback',
+    optPlus: '＋ Energizing (Charge)', optZero: '○ Neutral', optMinus: '－ Draining (Deplete)',
+    btnAdd: 'Add', thDate: 'Date', thAct: 'Activity', thFeel: 'Energy', thFb: 'Feedback', btnDel: 'Delete',
+    fbTitle: '② 3-Person Perspective Feedback (Family · Teacher/Classmate · Friend)',
+    fbDesc: 'Ask <strong>Family</strong>, <strong>Teacher/Classmate</strong>, and <strong>Friend</strong> three questions and extract keywords.',
+    fbRoles: [
+      { badge: 'Person #1 · Family', placeholder: 'e.g., Mother / Father / Partner / Sibling' },
+      { badge: 'Person #2 · Teacher or Classmate', placeholder: 'e.g., Mentor / Teacher / Classmate / Teammate' },
+      { badge: 'Person #3 · Friend', placeholder: 'e.g., Close Friend / Club Peer / Long-time Friend' }
+    ],
+    fbQs: ['What do you see as my greatest natural strength?', 'What kind of problem would you specifically come to me for?', 'When have you seen me most "in my element"?'],
+    fbKw: 'Extracted Keywords (comma-separated)',
+    ciTitle: '③ The Three Circles: Passion · Strength · Value',
+    ciDesc: 'One item per line. Use matching keywords to spot overlaps.',
+    ciL1: 'What I Love Doing (Passion)', ciL2: 'What I Do Well (Strength)', ciL3: 'What Others Value & Need (Value)',
+    scTitle: '④ 4-Criteria Validation Matrix', scDesc: 'Add candidates and score 1–5 across four pillars. 16+ = Core Talent; 12–15 = High Potential.',
+    scDims: [['like', 'Enjoyment'], ['good', 'Aptitude'], ['keep', 'Endurance'], ['use', 'Usefulness']],
+    rmTitle: '⑤ 30-Day Micro-Experiment & 90-Day Career Plan',
+    rmDesc: 'Test with a <strong>30-Day Micro-Experiment</strong> and execute your <strong>90-Day Plan</strong>.',
+    exSubTitle: 'Part A · 30-Day Micro-Experiment Tracker & Reflection',
+    exName: 'Experiment Focus', exStart: 'Start Date', exCheck: '30-Day Habit Tracker',
+    exR1: 'Review 1: Do I want to keep pursuing this? Why?', exR2: 'Review 2: What measurable progress did I make?', exR3: 'Review 3: What feedback did others give me?',
+    plSubTitle: 'Part B · 90-Day Action Plan Checklist',
+    mpTitle: '⑥ Smart Talent & 10-Category ESCO Career Ladder Map',
+    mpDesc: 'Click "⚡ Smart Auto-Generate" to synthesize your 99-Q results, 10 ESCO knowledge fields, DISC, MBTI, Enneagram, skills, and 30→90-day progress for Word or PPT export.',
+    btnAutoMap: '⚡ Smart Auto-Generate', btnPrintMap: 'Print Map',
+    mpEditTitle: 'Editable Fields (Synced Automatically to Word & PPT Export)',
+    mpMain: 'Core Talent · DISC · MBTI · Enneagram Profile', mpSub: 'Skills · Knowledge · 3-Person Consensus',
+    mpDirs: '10 ESCO Knowledge Field Roles & 4-Level Career Ladder', mpActs: '30→90-Day Actions & Experiment Summary',
+    answered: 'Answered', topThreeLabel: 'Top Core Talents (Top 3)', subTwoLabel: 'Supporting Strengths (Ranks 4–5)',
+    escoHeader: '10 ESCO Knowledge Field (01–10) Role Matches',
+    ladderTitle: 'Primary Field · 4-Level Career Ladder', ladderSub: 'Based on your #1 talent & ESCO field:',
+    btnApplyMap: '⚡ Sync to Career Map', alertMapped: 'Smart Career Map updated!',
+    alertNoAct: 'Please enter an activity first.', confirmReset: 'Clear all saved data? This cannot be undone.',
+    logEmpty: 'No entries yet. Log your first activity tonight!',
+    logSummary: 'Total {n} logs · Energizers: {p} · Drainers: {m}',
+    fbStats: '3-Person Consensus Keywords: ', fbHint: 'Add keywords from Family, Teacher/Classmate, and Friend.',
+    ciThree: '3-Circle Sweet Spot: ', ciTwo: '2-Circle Overlap: ',
+    scVerdictHigh: 'Core Talent · Strong primary track', scVerdictMid: 'High Potential · Validate via projects', scVerdictLow: 'Hobby / Interest · Keep for enjoyment',
+    scRank: 'Ranked Candidates: ', exDone: '30-Day Experiment: {n}/30 days checked', planTotal: '90-Day Plan Progress',
+    planWeeks: [
+      ['Week 1: Full Scan', ['Complete 99-Q Test, DISC, MBTI & Enneagram', 'Start Daily Energy Log', 'Collect 3-Person feedback']],
+      ['Weeks 2–4: Focus & Launch', ['Compare scores & 3-Person keywords', 'Map 3 Circles & S/T skills', 'Pick target ESCO field & start 30-day experiment']],
+      ['Weeks 5–8: Validate & Score', ['Complete 30-day review', 'Score options via 4-Criteria Matrix', 'Check ESCO skill requirements or talk to a practitioner']],
+      ['Weeks 9–12: Ladder Execution', ['Generate Career Map & export Word/PPT', 'Plan next-rung skill growth', 'Set a 6-month check-in']]
+    ],
+    friendlyHeaders: {
+      talents: 'Talents · DISC · MBTI · Enneagram',
+      consensus: 'Skills · Knowledge · 3-Person FB',
+      esco: '10 ESCO Field Role Matches',
+      roadmap: '30→90d Lab & Plan Status'
+    }
+  },
+  nl: {
+    appTitle: '99-Vragen Talent & 10-Categorieën EU ESCO Carrièreladder',
+    appSub: '10 ESCO Kennisdomeinen · DISC · MBTI · Enneagram · Word/PPT Export',
+    navHome: 'Start', navQuiz: '★ 99-Vragen Test', navDisc: 'DISC Test', navMbti: 'MBTI Test',
+    navEnneagram: 'Enneagram',
+    navSkills: 'S/T Vaardigheden', navKnowledge: 'K Kennis (Optioneel)',
+    navEnergy: '① Energielogboek', navFb: '② 3-Personen FB', navCircles: '③ 3 Cirkels', navScore: '④ 4-Criteria',
+    navRoadmap: '⑤ 30→90d Plan', navMap: '⑥ Carrièrekaart',
+    homeTitle: 'Welkom bij de Talent & 10-Categorieën EU ESCO Carrièreladder Verkenner',
+    homeIntro: 'Deze tool combineert een <strong>99-Vragen Test</strong>, <strong>10 ESCO Kennisdomeinen beroepenmatching (01–10)</strong>, <strong>DISC-gedragsanalyse</strong>, <strong>MBTI-typeanalyse</strong>, <strong>Enneagram (3 Centra & 9 Typen)</strong>, <strong>S/T Vaardighedentest</strong>, een <strong>Optionele K-Kennistest</strong>, een <strong>30→90-Dagen Experiment & Plan</strong> en directe export naar <strong>Word (.doc)</strong> en <strong>PPT (.ppt)</strong>.',
+    homeVerse: '“Ik loof U omdat ik ontzagwekkend en wonderlijk gemaakt ben.” — Psalm 139:14',
+    homeTip: '<strong>Aanbevolen volgorde:</strong> Vul de <b>99-Vragen Test</b>, <b>DISC</b>, <b>MBTI</b> en het <b>Enneagram</b> in, vul optioneel <b>S/T Vaardigheden</b> en <b>K Kennis</b> in, en genereer daarna je <b>Carrièrekaart</b> voor Word- of PPT-export.',
+    btnStartQuiz: 'Start 99-Vragen Test →', btnExportWord: 'Exporteer Word Rapport (.doc)', btnExportPpt: 'Exporteer PPT Slides (.ppt)',
+    btnExportJson: 'Exporteer Back-up (JSON)', btnImport: 'Importeer Back-up', btnPrintAll: 'Alles Afdrukken', btnReset: 'Gegevens Wissen', btnClearQuiz: 'Test Resetten',
+    quizTitle: '99-Vragen Talenttest (Met 9 Kernvragen · 10 ESCO Kennisdomeinen)',
+    quizDesc: 'Beoordeel eerlijk: <strong>1 = Helemaal oneens</strong>, <strong>2 = Oneens</strong>, <strong>3 = Neutraal</strong>, <strong>4 = Eens</strong>, <strong>5 = Helemaal eens</strong>. Inclusief jouw 9 kernvragen en gekoppeld aan de <strong>10 ESCO Kennisdomeinen (01–10)</strong> en een <strong>4-traps carrièreladder</strong>.',
+    filterAll: 'Alle 99 Vragen', filterUnanswered: 'Alleen Onbeantwoord',
+    discTitle: 'DISC Gedragsvragenlijst & Analyse (D · I · S · C)',
+    discDesc: 'Scoor hoe herkenbaar elk gedrag is (1–5): <strong>D Dominantie</strong>, <strong>I Invloed</strong>, <strong>S Stabiliteit</strong>, <strong>C Consciëntieusheid</strong>.',
+    mbtiTitle: 'MBTI Persoonlijkheidsvragenlijst & Analyse (E/I · S/N · T/F · J/P)',
+    mbtiDesc: 'Kies per paar de optie die het beste bij je past om voorkeuren en je <strong>MBTI-profiel</strong> te berekenen.',
+    enneaTitle: 'Enneagram Persoonlijkheidstest (3 Centra & 9 Typen)',
+    enneaDesc: 'Het Enneagram verdeelt persoonlijkheid in <strong>9 Typen</strong> en <strong>3 Centra</strong>: <strong>Denk-/Hoofdcentrum (Type 5, 6, 7)</strong>, <strong>Gevoels-/Hartcentrum (Type 2, 3, 4)</strong> en <strong>Actie-/Buikcentrum (Type 8, 9, 1)</strong>. Scoor 1–5 per type.',
+    skTitle: 'EU ESCO Vaardighedentest (S - Skills & T - Transversal Skills)',
+    skDesc: 'Beoordeel je niveau (1–5) over ESCO <strong>S1–S8</strong> en <strong>T1–T6</strong> vaardigheden voor een helder overzicht.',
+    knTitle: 'Optioneel · EU ESCO Kennisdomeinentest (K - Knowledge)',
+    knDesc: 'Dit tabblad is <strong>optioneel</strong>. Je kunt het tabblad "K Kennis (Optioneel)" in de navigatie tonen of verbergen en je vertrouwdheid (1–5) per ESCO-kennisdomein (01–10 plus 00/99) scoren.',
+    btnHideKn: 'Verberg "K Kennis (Optioneel)" in Menu', btnShowKn: 'Toon "K Kennis (Optioneel)" in Menu',
+    enTitle: '① Dagelijks Energielogboek', enDesc: 'Noteer dagelijks in 5 minuten wat energie geeft (+) en kost (-).',
+    lblDate: 'Datum', lblAct: 'Activiteit / Taak', lblFeel: 'Energie-impact', lblFb: 'Resultaat of Feedback',
+    optPlus: '＋ Geeft energie (Opladen)', optZero: '○ Neutraal', optMinus: '－ Kost veel energie (Leeglopen)',
+    btnAdd: 'Toevoegen', thDate: 'Datum', thAct: 'Activiteit', thFeel: 'Energie', thFb: 'Feedback', btnDel: 'Verwijderen',
+    fbTitle: '② Feedback van Drie Personen (Familie · Docent/Klasgenoot · Vriend)',
+    fbDesc: 'Vraag <strong>Familie</strong>, <strong>Docent/Klasgenoot</strong> en <strong>Vriend</strong> drie vragen en noteer kernwoorden.',
+    fbRoles: [
+      { badge: 'Persoon #1 · Familie', placeholder: 'bijv. Moeder / Vader / Partner / Broer of Zus' },
+      { badge: 'Persoon #2 · Docent of Klasgenoot', placeholder: 'bijv. Docent / Begeleider / Studiegenoot' },
+      { badge: 'Persoon #3 · Vriend(in)', placeholder: 'bijv. Goede vriend(in) / Teamgenoot / Clubgenoot' }
+    ],
+    fbQs: ['Wat zie jij als mijn grootste natuurlijke kracht?', 'Voor welk soort probleem zou je specifiek mijn hulp inschakelen?', 'Wanneer zie je mij het meest "op mijn best"?'],
+    fbKw: 'Kernwoorden (gescheiden door komma’s)',
+    ciTitle: '③ De Drie Cirkels: Passie · Kracht · Waarde',
+    ciDesc: 'Eén item per regel. Gebruik gelijke termen om overlappingen te zien.',
+    ciL1: 'Wat ik graag doe (Passie)', ciL2: 'Waar ik goed in ben (Kracht)', ciL3: 'Wat anderen nodig hebben (Waarde)',
+    scTitle: '④ 4-Criteria Validatiematrix', scDesc: 'Voeg opties toe en scoor 1–5 op vier criteria. 16+ = Kerntalent; 12–15 = Hoog potentieel.',
+    scDims: [['like', 'Plezier'], ['good', 'Aanleg'], ['keep', 'Volhouden'], ['use', 'Nut']],
+    rmTitle: '⑤ 30-Dagen Micro-Experiment & 90-Dagen Carrièreplan',
+    rmDesc: 'Test met een <strong>30-Dagen Micro-Experiment</strong> en voer je <strong>90-Dagen Plan</strong> uit.',
+    exSubTitle: 'Deel A · 30-Dagen Micro-Experiment & Evaluatie',
+    exName: 'Onderwerp Experiment', exStart: 'Startdatum', exCheck: '30-Dagen Voortgang',
+    exR1: 'Evaluatie 1: Wil ik hiermee doorgaan? Waarom?', exR2: 'Evaluatie 2: Welke concrete vooruitgang heb ik geboekt?', exR3: 'Evaluatie 3: Welke reacties kreeg ik van anderen?',
+    plSubTitle: 'Deel B · 90-Dagen Actieplan Checklist',
+    mpTitle: '⑥ Slimme Talent- & 10-Categorieën ESCO Carrièreladder Kaart',
+    mpDesc: 'Klik op "⚡ Slim Automatisch Genereren" om je 99-vragen test, 10 ESCO-kennisdomeinen, DISC, MBTI, Enneagram, vaardigheden en 30→90-dagen voortgang te combineren voor Word- en PPT-export.',
+    btnAutoMap: '⚡ Slim Automatisch Genereren', btnPrintMap: 'Kaart Afdrukken',
+    mpEditTitle: 'Bewerkbare Velden (Automatisch Gesynchroniseerd met Word & PPT)',
+    mpMain: 'Kerntalent · DISC · MBTI · Enneagram Profiel', mpSub: 'Vaardigheden · Kennis · 3-Personen Consensus',
+    mpDirs: '10 ESCO Kennisdomeinen Beroepen & 4-Traps Carrièreladder', mpActs: '30→90-Dagen Acties & Experiment-samenvatting',
+    answered: 'Beantwoord', topThreeLabel: 'Top Kerntalenten (Top 3)', subTwoLabel: 'Ondersteunende Kracht (Plaats 4–5)',
+    escoHeader: '10 ESCO Kennisdomeinen (01–10) Beroepenmatching',
+    ladderTitle: 'Hoofddomein · Carrièreladder in 4 Niveaus', ladderSub: 'Op basis van je #1 talent & ESCO-domein:',
+    btnApplyMap: '⚡ Synchroniseer naar Carrièrekaart', alertMapped: 'Slimme Carrièrekaart is bijgewerkt!',
+    alertNoAct: 'Vul eerst een activiteit in.', confirmReset: 'Alle opgeslagen gegevens wissen? Dit kan niet ongedaan worden gemaakt.',
+    logEmpty: 'Nog geen vermeldingen. Begin vanavond met je eerste notitie!',
+    logSummary: 'Totaal {n} items · Energiegevers: {p} · Energievreters: {m}',
+    fbStats: 'Kernwoorden uit 3 Perspectieven: ', fbHint: 'Vul kernwoorden in bij Familie, Docent/Klasgenoot en Vriend.',
+    ciThree: '3-Cirkel Overlap: ', ciTwo: '2-Cirkel Overlap: ',
+    scVerdictHigh: 'Kerntalent · Sterke hoofdrichting', scVerdictMid: 'Hoog Potentieel · Test via projecten', scVerdictLow: 'Hobby / Interesse · Behoud voor plezier',
+    scRank: 'Ranglijst: ', exDone: '30-Dagen Experiment: {n}/30 dagen voltooid', planTotal: '90-Dagen Plan Voortgang',
+    planWeeks: [
+      ['Week 1: Brede Scan', ['Voltooi 99-Vragen Test, DISC, MBTI & Enneagram', 'Start Dagelijks Energielogboek', 'Vraag 3-Personen feedback']],
+      ['Week 2–4: Focus & Start', ['Vergelijk scores & 3-Personen kernwoorden', 'Breng 3 Cirkels & S/T vaardigheden in kaart', 'Kies ESCO-doel & start 30-dagen experiment']],
+      ['Week 5–8: Valideren & Scoren', ['Evalueer 30-dagen experiment', 'Beoordeel opties met 4-Criteria Score', 'Bekijk ESCO-vaardigheden of spreek een vakgenoot']],
+      ['Week 9–12: Carrièreladder', ['Genereer Carrièrekaart & exporteer Word/PPT', 'Bepaal volgende vaardigheidsstappen', 'Plan een evaluatie na 6 maanden']]
+    ],
+    friendlyHeaders: {
+      talents: 'Talenten · DISC · MBTI · Enneagram',
+      consensus: 'Vaardigheden · Kennis · 3-Personen FB',
+      esco: '10 ESCO Domeinen Beroepen',
+      roadmap: '30→90d Lab & Plan Status'
+    }
+  }
+};
+
+/* ==================== NAVIGATION, LANGUAGE & OPTIONAL TAB TOGGLE ==================== */
+function setLang(lang) {
+  S.lang = lang;
+  save();
+  document.querySelectorAll('.lang-switch button').forEach(b => b.classList.remove('active'));
+  $('btn-' + lang).classList.add('active');
+  document.documentElement.lang = lang === 'zh' ? 'zh-CN' : lang;
+
+  const dict = I18N[lang];
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.dataset.i18n;
+    if (dict[key]) el.innerHTML = dict[key];
+  });
+
+  applyKnowledgeTabVisibility();
+  renderQuiz();
+  renderDisc();
+  renderMbti();
+  renderEnneagram();
+  renderSkills();
+  renderKnowledge();
+  renderLog();
+  renderFb();
+  anaCircles();
+  renderCands();
+  renderRoadmap();
+  renderFriendlyMap();
+}
+
+function toggleKnowledgeTab() {
+  S.showKnowledgeTab = !S.showKnowledgeTab;
+  save();
+  applyKnowledgeTabVisibility();
+}
+
+function applyKnowledgeTabVisibility() {
+  const dict = I18N[S.lang];
+  const navBtn = $('navKnowledgeBtn');
+  const toggleBtn = $('btnToggleKnTab');
+  if (navBtn) navBtn.classList.toggle('opt-hidden', !S.showKnowledgeTab);
+  if (toggleBtn) toggleBtn.textContent = S.showKnowledgeTab ? dict.btnHideKn : dict.btnShowKn;
+}
+
+function switchTab(tabId) {
+  document.querySelectorAll('nav button, section').forEach(x => x.classList.remove('active'));
+  const btn = document.querySelector(`nav button[data-tab="${tabId}"]`);
+  if (btn) btn.classList.add('active');
+  $(tabId).classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+document.querySelectorAll('nav button').forEach(b => b.onclick = () => switchTab(b.dataset.tab));
+
+function syncBinds() {
+  document.querySelectorAll('[data-bind]').forEach(el => { el.value = getP(el.dataset.bind) || ''; });
+}
+document.querySelectorAll('[data-bind]').forEach(el => {
+  el.addEventListener('input', () => {
+    setP(el.dataset.bind, el.value);
+    if (el.dataset.after) window[el.dataset.after]();
+  });
+});
+
+/* ==================== 99-QUESTION QUIZ & 10 ESCO CATEGORIES ==================== */
+function setQuizFilter(f) {
+  quizFilter = f;
+  renderQuiz();
+}
+
+function renderQuiz() {
+  const L = S.lang;
+  const dict = I18N[L];
+
+  let pillsHtml = `
+    <button class="${quizFilter === 'all' ? 'active' : ''}" onclick="setQuizFilter('all')">${dict.filterAll}</button>
+    <button class="${quizFilter === 'unanswered' ? 'active' : ''}" onclick="setQuizFilter('unanswered')">${dict.filterUnanswered}</button>
+  `;
+  DIMENSIONS.forEach((d, idx) => {
+    pillsHtml += `<button class="${quizFilter === String(idx) ? 'active' : ''}" onclick="setQuizFilter('${idx}')">${esc(d.short[L])}</button>`;
+  });
+  $('qzFilters').innerHTML = pillsHtml;
+
+  let html = '';
+  let qNum = 1;
+  for (let round = 0; round < 9; round++) {
+    DIMENSIONS.forEach((dim, dIdx) => {
+      const key = `${dIdx}_${round}`;
+      const val = S.quiz[key];
+      const qText = dim.questions[L][round];
+      const hidden = (quizFilter === 'unanswered' && val !== undefined) ||
+        (quizFilter !== 'all' && quizFilter !== 'unanswered' && quizFilter !== String(dIdx));
+
+      html += `
+        <div class="q-item ${hidden ? 'hidden' : ''}" id="qrow_${key}">
+          <div class="q-text">
+            <strong>${qNum++}.</strong> ${esc(qText)}
+            <span class="q-dim-hint">${esc(dim.short[L])} · ESCO ${esc(dim.escoCode)}</span>
+          </div>
+          <div class="likert">
+            ${[1, 2, 3, 4, 5].map(n => `
+              <label>
+                <input type="radio" name="q_${key}" ${val == n ? 'checked' : ''} onchange="ansQuiz('${key}', ${n})">
+                ${n}
+              </label>
+            `).join('')}
+          </div>
+        </div>`;
+    });
+  }
+  $('qzBox').innerHTML = html;
+  anaQuiz();
+}
+
+function ansQuiz(key, val) {
+  S.quiz[key] = val;
+  save();
+  if (quizFilter === 'unanswered') {
+    const row = $('qrow_' + key);
+    if (row) row.classList.add('hidden');
+  }
+  anaQuiz();
+}
+
+function clearQuiz() {
+  S.quiz = {};
+  quizFilter = 'all';
+  save();
+  renderQuiz();
+}
+
+function getQuizResults() {
+  const L = S.lang;
+  return DIMENSIONS.map((dim, dIdx) => {
+    let sum = 0;
+    for (let r = 0; r < 9; r++) sum += (S.quiz[`${dIdx}_${r}`] || 0);
+    return {
+      id: dim.id,
+      escoCode: dim.escoCode,
+      name: dim.name[L],
+      short: dim.short[L],
+      score: sum,
+      escoRoles: dim.escoRoles[L],
+      ladder: dim.ladder[L]
+    };
+  }).sort((a, b) => b.score - a.score);
+}
+
+function getTopTenEscoMatches() {
+  const L = S.lang;
+  const ranked = getQuizResults();
+  const scoreByCode = {};
+  ranked.forEach(item => {
+    scoreByCode[item.escoCode] = (scoreByCode[item.escoCode] || 0) + item.score;
+  });
+
+  return ESCO_K_FIELDS.map(f => {
+    const matchedDim = DIMENSIONS.find(d => d.escoCode === f.code);
+    return {
+      code: f.code,
+      label: f[L],
+      score: scoreByCode[f.code] || 0,
+      roles: matchedDim ? matchedDim.escoRoles[L] : []
+    };
+  }).sort((a, b) => b.score - a.score);
+}
+
+function anaQuiz() {
+  const dict = I18N[S.lang];
+  const answered = Object.keys(S.quiz).length;
+  $('qzCountText').textContent = `${dict.answered}: ${answered} / 99`;
+  $('qzTopBar').style.width = `${(answered / 99) * 100}%`;
+
+  const ranked = getQuizResults();
+  const barsHtml = ranked.map((item, idx) => `
+    <div class="row">
+      <span style="width:270px;font-size:13px;font-weight:${idx < 3 ? '700' : '500'};color:${idx < 3 ? 'var(--primary)' : 'var(--text)'}">
+        ${idx < 3 ? '★ ' : ''}${esc(item.name)}
+      </span>
+      <div class="barwrap"><div class="bar" style="width:${(item.score / 45) * 100}%;background:${idx < 3 ? 'var(--primary)' : '#64748b'}"></div></div>
+      <span style="width:54px;text-align:right;font-size:13px;font-weight:700">${item.score}/45</span>
+    </div>
+  `).join('');
+
+  let resultHtml = '';
+  if (answered > 0) {
+    const top3 = ranked.slice(0, 3);
+    const sub2 = ranked.slice(3, 5);
+    const topEscoFields = getTopTenEscoMatches().slice(0, 3);
+    const combinedRoles = [
+      ...topEscoFields[0].roles,
+      ...topEscoFields[1].roles.slice(0, 2),
+      ...topEscoFields[2].roles.slice(0, 1)
+    ];
+
+    resultHtml = `
+      <div class="result">
+        <div style="font-size:14.5px;line-height:1.8">
+          <strong>${dict.topThreeLabel}:</strong>
+          ${top3.map((t, i) => `<span class="tag" style="background:var(--primary);color:#fff">#${i + 1} ${esc(t.short)} (${t.score}/45)</span>`).join('')}<br>
+          <strong>${dict.subTwoLabel}:</strong>
+          ${sub2.map((t, i) => `<span class="tag">#${i + 4} ${esc(t.short)} (${t.score}/45)</span>`).join('')}
+        </div>
+
+        <div class="ladder-container">
+          <div class="ladder-header">
+            <h3>${dict.ladderTitle}</h3>
+            <p>${dict.ladderSub} <strong>${esc(top3[0].name)}</strong></p>
+          </div>
+          <div class="ladder-steps">
+            ${top3[0].ladder.map((step, idx) => `
+              <div class="ladder-step">
+                <span class="ladder-badge lvl-${idx + 1}">${esc(step.lvl)}</span>
+                <div class="ladder-role">${esc(step.role)}</div>
+                <p class="ladder-desc">${esc(step.desc)}</p>
+              </div>
+            `).join('')}
+          </div>
+          <div class="esco-box">
+            <div style="font-weight:700;font-size:14px;color:var(--text);margin-bottom:6px">
+              🇪🇺 ${dict.escoHeader}
+            </div>
+            <div style="margin-bottom:8px">
+              ${topEscoFields.map(ef => `<span class="tag" style="background:#0f766e;color:#fff">${esc(ef.label)} (${ef.score} pts)</span>`).join('')}
+            </div>
+            <div>
+              ${combinedRoles.map(job => `<span class="esco-tag">${esc(job)}</span>`).join('')}
+            </div>
+          </div>
+        </div>
+        <button class="btn" onclick="autoMap(false)">${dict.btnApplyMap}</button>
+      </div>
+    `;
+  }
+
+  $('qzRes').innerHTML = `<div style="margin-top:16px">${barsHtml}</div>${resultHtml}`;
+}
+
+/* ==================== DISC QUESTIONNAIRE & ANALYSIS ==================== */
+function getDiscSummary() {
+  const L = S.lang;
+  const totals = { D: 0, I: 0, S: 0, C: 0 };
+  DISC_ITEMS.forEach((item, idx) => {
+    totals[item.dim] += (S.disc[idx] || 0);
+  });
+  const sorted = Object.entries(totals).sort((a, b) => b[1] - a[1]);
+  const primary = sorted[0][0];
+  const secondary = sorted[1][0];
+  const code = sorted[0][1] > 0 ? `${primary}${secondary}` : '—';
+  return { totals, sorted, primary, secondary, code, summaryText: `${code} (${DISC_PROFILES[primary][L]})` };
+}
+
+function renderDisc() {
+  const L = S.lang;
+  $('discBox').innerHTML = DISC_ITEMS.map((item, idx) => {
+    const val = S.disc[idx];
+    return `
+      <div class="q-item">
+        <div class="q-text">
+          <strong>${idx + 1}.</strong> ${esc(item[L])}
+          <span class="q-dim-hint">DISC · ${item.dim}</span>
+        </div>
+        <div class="likert">
+          ${[1, 2, 3, 4, 5].map(n => `
+            <label>
+              <input type="radio" name="disc_${idx}" ${val == n ? 'checked' : ''} onchange="S.disc[${idx}]=${n};save();renderDisc()">
+              ${n}
+            </label>
+          `).join('')}
+        </div>
+      </div>`;
+  }).join('');
+
+  const { sorted, primary, code } = getDiscSummary();
+  const labels = {
+    D: 'D · Dominance (支配/果断)',
+    I: 'I · Influence (影响/感染)',
+    S: 'S · Steadiness (稳健/支持)',
+    C: 'C · Conscientiousness (严谨/分析)'
+  };
+  $('discRes').innerHTML = `
+    <div class="result">
+      <div style="font-size:15px;font-weight:700;color:var(--primary);margin-bottom:8px">
+        DISC Style: ${esc(code)} — ${esc(DISC_PROFILES[primary][L])}
+      </div>
+      ${sorted.map(([k, v]) => `
+        <div class="row">
+          <span style="width:240px;font-size:13px;font-weight:600">${esc(labels[k])}</span>
+          <div class="barwrap"><div class="bar" style="width:${(v / 15) * 100}%;background:${k === primary ? 'var(--primary)' : '#0f766e'}"></div></div>
+          <span style="width:48px;text-align:right;font-size:13px;font-weight:700">${v}/15</span>
+        </div>
+      `).join('')}
+    </div>`;
+}
+
+/* ==================== MBTI QUESTIONNAIRE & ANALYSIS ==================== */
+function getMbtiSummary() {
+  const L = S.lang;
+  const counts = { E: 0, I: 0, S: 0, N: 0, T: 0, F: 0, J: 0, P: 0 };
+  MBTI_PAIRS.forEach((p, idx) => {
+    const choice = S.mbti[idx];
+    if (choice && counts[choice] !== undefined) counts[choice]++;
+  });
+  const type =
+    (counts.E >= counts.I ? 'E' : 'I') +
+    (counts.S >= counts.N ? 'S' : 'N') +
+    (counts.T >= counts.F ? 'T' : 'F') +
+    (counts.J >= counts.P ? 'J' : 'P');
+
+  const descMap = {
+    zh: `倾向类型：${type}（E ${counts.E}/I ${counts.I} · S ${counts.S}/N ${counts.N} · T ${counts.T}/F ${counts.F} · J ${counts.J}/P ${counts.P}）`,
+    en: `Profile: ${type} (E ${counts.E}/I ${counts.I} · S ${counts.S}/N ${counts.N} · T ${counts.T}/F ${counts.F} · J ${counts.J}/P ${counts.P})`,
+    nl: `Profiel: ${type} (E ${counts.E}/I ${counts.I} · S ${counts.S}/N ${counts.N} · T ${counts.T}/F ${counts.F} · J ${counts.J}/P ${counts.P})`
+  };
+  return { counts, type, summaryText: descMap[L] };
+}
+
+function renderMbti() {
+  const L = S.lang;
+  $('mbtiBox').innerHTML = MBTI_PAIRS.map((p, idx) => {
+    const cur = S.mbti[idx];
+    return `
+      <div class="mbti-pair">
+        <div style="font-weight:700;font-size:14px">${esc(p.q[L])}</div>
+        <div class="mbti-choices">
+          <label class="mbti-opt">
+            <input type="radio" name="mbti_${idx}" ${cur === p.a ? 'checked' : ''} onchange="S.mbti[${idx}]='${p.a}';save();renderMbti()">
+            <span>${esc(p.optA[L])}</span>
+          </label>
+          <label class="mbti-opt">
+            <input type="radio" name="mbti_${idx}" ${cur === p.b ? 'checked' : ''} onchange="S.mbti[${idx}]='${p.b}';save();renderMbti()">
+            <span>${esc(p.optB[L])}</span>
+          </label>
+        </div>
+      </div>`;
+  }).join('');
+
+  const { counts, type, summaryText } = getMbtiSummary();
+  const pairs = [['E', 'I'], ['S', 'N'], ['T', 'F'], ['J', 'P']];
+  $('mbtiRes').innerHTML = `
+    <div class="result">
+      <div style="font-size:15.5px;font-weight:700;color:var(--primary);margin-bottom:8px">${esc(summaryText)}</div>
+      ${pairs.map(([x, y]) => {
+        const tot = counts[x] + counts[y];
+        const pctX = tot ? Math.round((counts[x] / tot) * 100) : 50;
+        return `
+          <div class="row">
+            <span style="width:55px;font-weight:700">${x}: ${counts[x]}</span>
+            <div class="barwrap"><div class="bar" style="width:${pctX}%"></div></div>
+            <span style="width:55px;text-align:right;font-weight:700">${y}: ${counts[y]}</span>
+          </div>`;
+      }).join('')}
+      <p class="muted" style="margin-top:8px">
+        ${type[0] === 'E' ? 'Interactive/Collaborative rhythm' : 'Reflective/Independent rhythm'} ·
+        ${type[1] === 'N' ? 'Big-picture & conceptual framing' : 'Concrete & practical execution'} ·
+        ${type[2] === 'T' ? 'Analytical & objective decision lens' : 'People- & value-centered lens'} ·
+        ${type[3] === 'J' ? 'Structured & closure-oriented' : 'Flexible & adaptable'}
+      </p>
+    </div>`;
+}
+
+/* ==================== ENNEAGRAM QUESTIONNAIRE & ANALYSIS (3 CENTERS & 9 TYPES) ==================== */
+function getEnneagramSummary() {
+  const L = S.lang;
+  const scored = ENNEAGRAM_TYPES.map(t => ({
+    ...t,
+    score: S.enneagram[t.num] || 0
+  })).sort((a, b) => b.score - a.score);
+
+  const centerTotals = { head: 0, heart: 0, gut: 0 };
+  scored.forEach(item => {
+    centerTotals[item.center] = (centerTotals[item.center] || 0) + item.score;
+  });
+
+  const topCenterEntry = Object.entries(centerTotals).sort((a, b) => b[1] - a[1])[0];
+  const topCenterObj = ENNEAGRAM_CENTERS.find(c => c.id === topCenterEntry[0]) || ENNEAGRAM_CENTERS[0];
+  const topType = scored[0];
+  const hasScore = topType.score > 0;
+
+  return {
+    scored,
+    centerTotals,
+    topCenterObj,
+    topType,
+    hasScore,
+    summaryText: hasScore
+      ? `${topType.short[L]} · ${topCenterObj[L]}`
+      : '—'
+  };
+}
+
+function renderEnneagram() {
+  const L = S.lang;
+  let html = '';
+  ENNEAGRAM_CENTERS.forEach(center => {
+    html += `<div class="center-banner">${esc(center[L])}</div>`;
+    ENNEAGRAM_TYPES.filter(t => t.center === center.id).forEach(t => {
+      const val = S.enneagram[t.num];
+      html += `
+        <div class="q-item">
+          <div class="q-text">
+            <strong>${esc(t.title[L])}</strong>
+            <div style="margin-top:4px">${esc(t.q[L])}</div>
+            <span class="q-dim-hint">${esc(t.motive[L])}</span>
+          </div>
+          <div class="likert">
+            ${[1, 2, 3, 4, 5].map(n => `
+              <label>
+                <input type="radio" name="ennea_${t.num}" ${val == n ? 'checked' : ''} onchange="S.enneagram[${t.num}]=${n};save();renderEnneagram()">
+                ${n}
+              </label>
+            `).join('')}
+          </div>
+        </div>`;
+    });
+  });
+  $('enneaBox').innerHTML = html;
+
+  const { scored, centerTotals, topCenterObj, topType, hasScore } = getEnneagramSummary();
+  const centerSummaryHtml = ENNEAGRAM_CENTERS.map(c =>
+    `<span class="tag">${esc(c[L])}: <strong>${centerTotals[c.id] || 0}/15</strong></span>`
+  ).join('');
+
+  const barsHtml = scored.map((item, idx) => `
+    <div class="row">
+      <span style="width:230px;font-size:13px;font-weight:${idx === 0 && hasScore ? '700' : '500'}">${esc(item.short[L])}</span>
+      <div class="barwrap"><div class="bar" style="width:${(item.score / 5) * 100}%;background:${idx === 0 && hasScore ? 'var(--primary)' : '#0f766e'}"></div></div>
+      <span style="width:42px;text-align:right;font-size:13px;font-weight:700">${item.score}/5</span>
+    </div>
+  `).join('');
+
+  $('enneaRes').innerHTML = `
+    <div class="result">
+      <div style="font-size:15.5px;font-weight:700;color:var(--primary);margin-bottom:8px">
+        ${hasScore ? `${esc(topType.title[L])} (${esc(topCenterObj[L])})` : 'Enneagram'}
+      </div>
+      <div style="margin-bottom:10px">${centerSummaryHtml}</div>
+      ${hasScore ? `<p style="margin:6px 0 12px;font-size:13.5px"><strong>${esc(topType.motive[L])}</strong></p>` : ''}
+      ${barsHtml}
+    </div>`;
+}
+
+/* ==================== S & T SKILLS ASSESSMENT ==================== */
+function getTopSkills() {
+  const L = S.lang;
+  return ESCO_SKILLS.map((sk, idx) => ({
+    code: sk.code,
+    label: sk[L],
+    score: S.skills[idx] || 0
+  })).sort((a, b) => b.score - a.score);
+}
+
+function renderSkills() {
+  const L = S.lang;
+  $('skBox').innerHTML = ESCO_SKILLS.map((sk, idx) => {
+    const val = S.skills[idx];
+    return `
+      <div class="q-item">
+        <div class="q-text">
+          <strong>${esc(sk[L])}</strong>
+        </div>
+        <div class="likert">
+          ${[1, 2, 3, 4, 5].map(n => `
+            <label>
+              <input type="radio" name="sk_${idx}" ${val == n ? 'checked' : ''} onchange="S.skills[${idx}]=${n};save();renderSkills()">
+              ${n}
+            </label>
+          `).join('')}
+        </div>
+      </div>`;
+  }).join('');
+
+  const topSk = getTopSkills().filter(s => s.score > 0).slice(0, 5);
+  $('skRes').innerHTML = `
+    <div class="result">
+      <strong>Top ESCO Skills (S / T):</strong>
+      ${topSk.length
+        ? topSk.map(s => `<span class="tag">${esc(s.code)} (${s.score}/5)</span>`).join('')
+        : '<span class="muted">—</span>'}
+      <div style="margin-top:8px;font-size:13.5px">
+        ${topSk.map(s => `<div>• <strong>${esc(s.label)}</strong> — ${s.score}/5</div>`).join('')}
+      </div>
+    </div>`;
+}
+
+/* ==================== OPTIONAL KNOWLEDGE ASSESSMENT (K - KNOWLEDGE 00-10, 99) ==================== */
+function getTopKnowledge() {
+  const L = S.lang;
+  const allKn = [...ESCO_K_FIELDS, ...ESCO_K_EXTRA];
+  return allKn.map((k, idx) => ({
+    code: k.code,
+    label: k[L],
+    score: S.knowledge[idx] || 0
+  })).sort((a, b) => b.score - a.score);
+}
+
+function renderKnowledge() {
+  const L = S.lang;
+  const allKn = [...ESCO_K_FIELDS, ...ESCO_K_EXTRA];
+  $('knBox').innerHTML = allKn.map((k, idx) => {
+    const val = S.knowledge[idx];
+    return `
+      <div class="q-item">
+        <div class="q-text">
+          <strong>${esc(k[L])}</strong>
+          <span class="q-dim-hint">K - Knowledge · Code ${esc(k.code)}</span>
+        </div>
+        <div class="likert">
+          ${[1, 2, 3, 4, 5].map(n => `
+            <label>
+              <input type="radio" name="kn_${idx}" ${val == n ? 'checked' : ''} onchange="S.knowledge[${idx}]=${n};save();renderKnowledge()">
+              ${n}
+            </label>
+          `).join('')}
+        </div>
+      </div>`;
+  }).join('');
+
+  const topKn = getTopKnowledge().filter(x => x.score > 0).slice(0, 4);
+  $('knRes').innerHTML = `
+    <div class="result">
+      <strong>Top K - Knowledge Domains:</strong>
+      ${topKn.length
+        ? topKn.map(x => `<span class="tag">${esc(x.code)} (${x.score}/5)</span>`).join('')
+        : '<span class="muted">—</span>'}
+      <div style="margin-top:8px;font-size:13.5px">
+        ${topKn.map(x => `<div>• <strong>${esc(x.label)}</strong> — ${x.score}/5</div>`).join('')}
+      </div>
+    </div>`;
+}
+
+/* ==================== 1. ENERGY LOG ==================== */
+function addLog() {
+  const dict = I18N[S.lang];
+  const a = $('lgAct').value.trim();
+  if (!a) { alert(dict.alertNoAct); return; }
+  S.log.push({ d: $('lgDate').value, a, f: $('lgFeel').value, b: $('lgFb').value.trim() });
+  save();
+  $('lgAct').value = '';
+  $('lgFb').value = '';
+  renderLog();
+}
+function delLog(i) { S.log.splice(i, 1); save(); renderLog(); }
+function getEnergizers() {
+  const c = {};
+  S.log.filter(r => r.f === '+').forEach(r => c[r.a] = (c[r.a] || 0) + 1);
+  return Object.entries(c).sort((x, y) => y[1] - x[1]);
+}
+function getDrainers() {
+  const c = {};
+  S.log.filter(r => r.f === '-').forEach(r => c[r.a] = (c[r.a] || 0) + 1);
+  return Object.entries(c).sort((x, y) => y[1] - x[1]);
+}
+function renderLog() {
+  const dict = I18N[S.lang];
+  const feelMap = { '+': '＋', '0': '○', '-': '－' };
+  $('lgBody').innerHTML = S.log.map((r, i) => `
+    <tr>
+      <td>${esc(r.d)}</td><td>${esc(r.a)}</td><td>${feelMap[r.f]}</td><td>${esc(r.b)}</td>
+      <td><button class="btn sec" style="margin:0;padding:3px 8px;font-size:12px" onclick="delLog(${i})">${dict.btnDel}</button></td>
+    </tr>
+  `).join('') || `<tr><td colspan="5" class="muted">${dict.logEmpty}</td></tr>`;
+
+  const fmtArr = arr => arr.map(([k, n]) => `<span class="tag">${esc(k)}${n > 1 ? ' ×' + n : ''}</span>`).join('') || '—';
+  $('lgSum').innerHTML = dict.logSummary
+    .replace('{n}', S.log.length)
+    .replace('{p}', fmtArr(getEnergizers()))
+    .replace('{m}', fmtArr(getDrainers()));
+}
+
+/* ==================== 2. 3-PERSON FEEDBACK ==================== */
+function renderFb() {
+  const dict = I18N[S.lang];
+  while (S.fb.length < 3) S.fb.push({ who: '', q1: '', q2: '', q3: '', kw: '' });
+  if (S.fb.length > 3) S.fb = S.fb.slice(0, 3);
+
+  $('fbBox').innerHTML = S.fb.map((r, i) => {
+    const roleMeta = dict.fbRoles[i];
+    return `
+      <div class="card">
+        <span class="role-badge">${esc(roleMeta.badge)}</span>
+        <input type="text" value="${esc(r.who)}" placeholder="${esc(roleMeta.placeholder)}" oninput="upFb(${i},'who',this.value)">
+        ${dict.fbQs.map((q, j) => `
+          <label>${esc(q)}</label>
+          <textarea oninput="upFb(${i},'q${j + 1}',this.value)">${esc(r['q' + (j + 1)])}</textarea>
+        `).join('')}
+        <label>${dict.fbKw}</label>
+        <input type="text" value="${esc(r.kw)}" oninput="upFb(${i},'kw',this.value)">
+      </div>`;
+  }).join('');
+  anaFb();
+}
+function upFb(i, k, v) { S.fb[i][k] = v; save(); if (k === 'kw') anaFb(); }
+function getFbKeywords() {
+  const c = {};
+  S.fb.slice(0, 3).forEach(r => {
+    const words = String(r.kw || '').split(/[,，、;；]+/).map(x => x.trim()).filter(Boolean);
+    new Set(words).forEach(k => c[k] = (c[k] || 0) + 1);
+  });
+  return Object.entries(c).sort((a, b) => b[1] - a[1]);
+}
+function anaFb() {
+  const dict = I18N[S.lang];
+  const arr = getFbKeywords();
+  $('fbRes').innerHTML = arr.length
+    ? `<strong>${dict.fbStats}</strong>` + arr.map(([k, n]) => `<span class="tag" style="${n >= 2 ? 'background:var(--primary);color:#fff' : ''}">${esc(k)} ×${n}/3</span>`).join('')
+    : `<span class="muted">${dict.fbHint}</span>`;
+}
+
+/* ==================== 3. THREE CIRCLES ==================== */
+function getCirclesAnalysis() {
+  const lines = s => [...new Set(String(s || '').split(/\n+/).map(x => x.trim()).filter(Boolean))];
+  const L = lines(S.circles.like), G = lines(S.circles.good), N = lines(S.circles.need);
+  const three = [], two = [];
+  new Set([...L, ...G, ...N]).forEach(x => {
+    const cnt = [L, G, N].filter(a => a.includes(x)).length;
+    if (cnt === 3) three.push(x);
+    else if (cnt === 2) two.push(x);
+  });
+  return { three, two };
+}
+function anaCircles() {
+  const dict = I18N[S.lang];
+  const { three, two } = getCirclesAnalysis();
+  $('ciRes').innerHTML = `
+    <strong>${dict.ciThree}</strong>${three.map(t => `<span class="tag" style="background:var(--primary);color:#fff">${esc(t)}</span>`).join('') || '—'}<br>
+    <strong>${dict.ciTwo}</strong>${two.map(t => `<span class="tag">${esc(t)}</span>`).join('') || '—'}
+  `;
+}
+
+/* ==================== 4. 4-CRITERIA SCORING ==================== */
+function addCand() {
+  const n = $('cdName').value.trim();
+  if (!n) return;
+  S.cands.push({ n, like: 3, good: 3, keep: 3, use: 3 });
+  $('cdName').value = '';
+  save();
+  renderCands();
+}
+function delCand(i) { S.cands.splice(i, 1); save(); renderCands(); }
+function upCand(i, k, v) { S.cands[i][k] = +v; save(); renderCands(); }
+function getRankedCands() {
+  const dims = I18N[S.lang].scDims;
+  return S.cands.map(c => ({ n: c.n, t: dims.reduce((a, [k]) => a + +c[k], 0) })).sort((a, b) => b.t - a.t);
+}
+function renderCands() {
+  const dict = I18N[S.lang];
+  const dims = dict.scDims;
+  $('cdBox').innerHTML = S.cands.map((c, i) => {
+    const tot = dims.reduce((a, [k]) => a + +c[k], 0);
+    const vText = tot >= 16 ? dict.scVerdictHigh : tot >= 12 ? dict.scVerdictMid : dict.scVerdictLow;
+    const col = tot >= 16 ? 'var(--ok)' : tot >= 12 ? 'var(--warn)' : 'var(--muted)';
+    return `
+      <div class="card">
+        <div class="row" style="justify-content:space-between">
+          <strong>${esc(c.n)}</strong>
+          <button class="btn sec noprint" style="margin:0;padding:3px 8px;font-size:12px" onclick="delCand(${i})">${dict.btnDel}</button>
+        </div>
+        ${dims.map(([k, label]) => `
+          <div class="row">
+            <span style="width:72px;font-size:13px">${label}</span>
+            <input type="range" min="1" max="5" value="${c[k]}" style="flex:1" onchange="upCand(${i},'${k}',this.value)">
+            <span style="width:16px;font-weight:600">${c[k]}</span>
+          </div>
+        `).join('')}
+        <div style="color:${col};font-size:13.5px;margin-top:6px"><strong>${tot}/20</strong> · ${vText}</div>
+      </div>`;
+  }).join('');
+
+  const rk = getRankedCands();
+  $('cdRank').innerHTML = rk.length
+    ? `<strong>${dict.scRank}</strong>` + rk.map((x, i) => `<span class="tag">${i + 1}. ${esc(x.n)} (${x.t}/20)</span>`).join('')
+    : '—';
+}
+
+/* ==================== 5. 30-DAY EXPERIMENT + 90-DAY PLAN ==================== */
+function togDay(i) { S.exp.days[i] = !S.exp.days[i]; save(); renderRoadmap(); }
+function getPlanStats() {
+  const dict = I18N[S.lang];
+  let tot = 0, done = 0;
+  dict.planWeeks.forEach(([, tasks], i) => {
+    tasks.forEach((_, j) => {
+      tot++;
+      if (S.plan[`${i}_${j}`]) done++;
+    });
+  });
+  return { tot, done };
+}
+function renderRoadmap() {
+  const dict = I18N[S.lang];
+  const d = S.exp.days;
+  $('exDays').innerHTML = Array.from({ length: 30 }, (_, i) => `
+    <div class="day ${d[i] ? 'done' : ''}" onclick="togDay(${i})">${i + 1}</div>
+  `).join('');
+  $('exProg').textContent = dict.exDone.replace('{n}', d.filter(Boolean).length);
+
+  const { tot, done } = getPlanStats();
+  $('plBox').innerHTML = dict.planWeeks.map(([head, tasks], i) => `
+    <div class="card">
+      <strong>${esc(head)}</strong>
+      ${tasks.map((t, j) => {
+        const k = `${i}_${j}`;
+        return `
+          <div class="row">
+            <input type="checkbox" ${S.plan[k] ? 'checked' : ''} onchange="S.plan['${k}']=this.checked;save();renderRoadmap()">
+            <span style="font-size:13.5px">${esc(t)}</span>
+          </div>`;
+      }).join('')}
+    </div>
+  `).join('');
+  $('plProg').innerHTML = `
+    <div class="row">
+      <span style="font-weight:600">${dict.planTotal}</span>
+      <div class="barwrap"><div class="bar" style="width:${tot ? (done / tot) * 100 : 0}%;background:var(--ok)"></div></div>
+      <span style="font-weight:600">${done}/${tot}</span>
+    </div>`;
+}
+
+/* ==================== 6. SMART CAREER MAP ==================== */
+function autoMap(silent) {
+  const L = S.lang;
+  const ranked = getQuizResults();
+  const top3 = ranked.slice(0, 3);
+  const disc = getDiscSummary();
+  const mbti = getMbtiSummary();
+  const ennea = getEnneagramSummary();
+  const topSk = getTopSkills().filter(s => s.score > 0).slice(0, 3).map(s => `${s.code}(${s.score}/5)`);
+  const topKn = getTopKnowledge().filter(k => k.score > 0).slice(0, 3).map(k => `${k.code}(${k.score}/5)`);
+  const fbKw = getFbKeywords().slice(0, 4).map(([k, n]) => `${k}(${n}/3)`);
+  const topEscoFields = getTopTenEscoMatches().slice(0, 3);
+  const expCount = S.exp.days.filter(Boolean).length;
+  const { done, tot } = getPlanStats();
+
+  S.map.main = [
+    ...top3.map((t, i) => `#${i + 1} ${t.short} [${t.score}/45]`),
+    `DISC: ${disc.code}`,
+    `MBTI: ${mbti.type}`,
+    ...(ennea.hasScore ? [`Enneagram: ${ennea.topType.short[L]}`] : [])
+  ].join(' | ');
+
+  S.map.sub = [
+    ...(topSk.length ? [`Skills: ${topSk.join(', ')}`] : []),
+    ...(topKn.length ? [`Knowledge: ${topKn.join(', ')}`] : []),
+    ...(fbKw.length ? [`3-Person KW: ${fbKw.join(', ')}`] : [])
+  ].join(' | ');
+
+  S.map.dirs = [
+    ...topEscoFields.map(ef => `${ef.label} [${ef.score} pts]`),
+    ...topEscoFields[0].roles,
+    ...top3[0].ladder.map(step => `${step.lvl} → ${step.role}`)
+  ].join('\n');
+
+  S.map.acts = [
+    `30d Lab: ${S.exp.name || '—'} (${expCount}/30d)`,
+    `90d Plan: ${done}/${tot} tasks`,
+    ...(S.exp.q1 ? [`Reflection: ${S.exp.q1}`] : [])
+  ].join('\n');
+
+  save();
+  syncBinds();
+  renderFriendlyMap();
+  if (!silent) alert(I18N[S.lang].alertMapped);
+}
+
+function renderFriendlyMap() {
+  const dict = I18N[S.lang];
+  const ranked = getQuizResults();
+  const top1 = ranked[0];
+  const topEscoFields = getTopTenEscoMatches().slice(0, 3);
+  const combinedRoles = [
+    ...topEscoFields[0].roles,
+    ...topEscoFields[1].roles.slice(0, 2)
+  ];
+  const mainItems = String(S.map.main || '').split(/\s*\|\s*/).map(x => x.trim()).filter(Boolean);
+  const subItems = String(S.map.sub || '').split(/\s*\|\s*/).map(x => x.trim()).filter(Boolean);
+  const actItems = String(S.map.acts || '').split(/\n+/).map(x => x.trim()).filter(Boolean);
+
+  $('smartFriendlyView').innerHTML = `
+    <div class="map-summary-grid">
+      <div class="map-box">
+        <h4>★ ${esc(dict.friendlyHeaders.talents)}</h4>
+        <ul>${(mainItems.length ? mainItems : ranked.slice(0, 3).map(t => `${t.short} (${t.score}/45)`)).map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+      </div>
+      <div class="map-box">
+        <h4>◎ ${esc(dict.friendlyHeaders.consensus)}</h4>
+        <ul>${(subItems.length ? subItems : ['—']).map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+      </div>
+      <div class="map-box">
+        <h4>🇪🇺 ${esc(dict.friendlyHeaders.esco)}</h4>
+        <div style="margin-bottom:6px">${topEscoFields.map(ef => `<span class="tag">${esc(ef.label)}</span>`).join('')}</div>
+        <div>${combinedRoles.map(j => `<span class="esco-tag">${esc(j)}</span>`).join('')}</div>
+      </div>
+      <div class="map-box">
+        <h4>🚀 ${esc(dict.friendlyHeaders.roadmap)}</h4>
+        <ul>${(actItems.length ? actItems : ['—']).map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+      </div>
+    </div>
+
+    <div class="ladder-container">
+      <div class="ladder-header">
+        <h3>${dict.ladderTitle}</h3>
+        <p>${dict.ladderSub} <strong>${esc(top1.name)}</strong></p>
+      </div>
+      <div class="ladder-steps">
+        ${top1.ladder.map((step, idx) => `
+          <div class="ladder-step">
+            <span class="ladder-badge lvl-${idx + 1}">${esc(step.lvl)}</span>
+            <div class="ladder-role">${esc(step.role)}</div>
+            <p class="ladder-desc">${esc(step.desc)}</p>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `;
+}
+
+function printMap() { document.body.classList.add('pm'); window.print(); document.body.classList.remove('pm'); }
+
+/* ==================== WORD (.DOC) & PPT (.PPT) EXPORTERS ==================== */
+function downloadBlob(content, mime, filename) {
+  const blob = new Blob([content], { type: mime });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function exportWordReport() {
+  const L = S.lang;
+  const dict = I18N[L];
+  const ranked = getQuizResults();
+  const top1 = ranked[0];
+  const disc = getDiscSummary();
+  const mbti = getMbtiSummary();
+  const ennea = getEnneagramSummary();
+  const esco10 = getTopTenEscoMatches();
+  const topSk = getTopSkills().filter(s => s.score > 0).slice(0, 5);
+  const topKn = getTopKnowledge().filter(k => k.score > 0).slice(0, 5);
+  const expCount = S.exp.days.filter(Boolean).length;
+  const { done, tot } = getPlanStats();
+
+  const htmlDoc = `
+  <html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">
+  <head><meta charset="UTF-8"><title>${esc(dict.appTitle)}</title>
+  <style>
+    body { font-family: "Microsoft YaHei", Arial, sans-serif; color: #0f172a; line-height: 1.6; }
+    h1 { color: #1e40af; border-bottom: 2px solid #1e40af; padding-bottom: 6px; }
+    h2 { color: #0f766e; margin-top: 22px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+    th, td { border: 1px solid #cbd5e1; padding: 8px; text-align: left; }
+    th { background: #eff6ff; color: #1e3a8a; }
+    .box { background: #f8fafc; border: 1px solid #e2e8f0; padding: 12px; margin: 10px 0; }
+  </style></head>
+  <body>
+    <h1>${esc(dict.appTitle)}</h1>
+    <p><strong>Date:</strong> ${new Date().toISOString().slice(0, 10)} · <strong>99-Q Progress:</strong> ${Object.keys(S.quiz).length}/99</p>
+
+    <h2>1. DISC · MBTI · Enneagram</h2>
+    <div class="box">
+      <p><strong>DISC:</strong> ${esc(disc.summaryText)}</p>
+      <p><strong>MBTI:</strong> ${esc(mbti.summaryText)}</p>
+      <p><strong>Enneagram:</strong> ${esc(ennea.summaryText)}${ennea.hasScore ? ` — ${esc(ennea.topType.motive[L])}` : ''}</p>
+    </div>
+
+    <h2>2. 10 ESCO Knowledge Fields (01–10)</h2>
+    <table>
+      <tr><th>Code</th><th>ESCO Field</th><th>Match Score</th></tr>
+      ${esco10.map(f => `<tr><td>${esc(f.code)}</td><td>${esc(f.label)}</td><td><strong>${f.score}</strong></td></tr>`).join('')}
+    </table>
+
+    <h2>3. ${esc(dict.ladderTitle)} (${esc(top1.name)})</h2>
+    <table>
+      <tr><th>Level</th><th>Role</th><th>Focus</th></tr>
+      ${top1.ladder.map(s => `<tr><td><strong>${esc(s.lvl)}</strong></td><td>${esc(s.role)}</td><td>${esc(s.desc)}</td></tr>`).join('')}
+    </table>
+
+    <h2>4. Skills (S/T) &amp; Optional Knowledge (K)</h2>
+    <div class="box">
+      <p><strong>Top Skills:</strong> ${esc(topSk.map(s => `${s.label} (${s.score}/5)`).join('; ') || '—')}</p>
+      <p><strong>Top Knowledge:</strong> ${esc(topKn.map(k => `${k.label} (${k.score}/5)`).join('; ') || '—')}</p>
+      <p><strong>30d Lab:</strong> ${esc(S.exp.name || '—')} (${expCount}/30) · <strong>90d Plan:</strong> ${done}/${tot}</p>
+    </div>
+  </body></html>`;
+
+  downloadBlob('\ufeff' + htmlDoc, 'application/msword;charset=utf-8', `talent-esco-10cat-report-${L}.doc`);
+}
+
+function exportPptSlides() {
+  const L = S.lang;
+  const dict = I18N[L];
+  const ranked = getQuizResults();
+  const top3 = ranked.slice(0, 3);
+  const top1 = ranked[0];
+  const disc = getDiscSummary();
+  const mbti = getMbtiSummary();
+  const ennea = getEnneagramSummary();
+  const escoTop3 = getTopTenEscoMatches().slice(0, 3);
+  const expCount = S.exp.days.filter(Boolean).length;
+  const { done, tot } = getPlanStats();
+
+  const slideStyle = 'width:960px;height:540px;padding:36px 44px;margin:0 auto 24px;border:2px solid #cbd5e1;background:#ffffff;font-family:"Microsoft YaHei",Arial,sans-serif;color:#0f172a;page-break-after:always;';
+  const hStyle = 'margin:0 0 12px;color:#1e40af;font-size:28px;border-bottom:3px solid #0f766e;padding-bottom:8px;';
+
+  const pptHtml = `
+  <html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:p="urn:schemas-microsoft-com:office:powerpoint" xmlns="http://www.w3.org/TR/REC-html40">
+  <head><meta charset="UTF-8"><title>${esc(dict.appTitle)} · PPT</title></head>
+  <body style="background:#f1f5f9;margin:0;padding:20px;">
+    <div style="${slideStyle}background:linear-gradient(135deg,#1e3a8a 0%,#0f766e 100%);color:#fff;border:none;">
+      <p style="font-size:15px;opacity:0.9;margin-top:40px;">10 ESCO Knowledge Categories · DISC · MBTI · Enneagram · Career Ladder</p>
+      <h1 style="font-size:36px;margin:10px 0 16px;">${esc(dict.appTitle)}</h1>
+      <p style="font-size:18px;opacity:0.92;">${esc(dict.appSub)}</p>
+      <p style="margin-top:80px;font-size:14px;opacity:0.85;">Generated: ${new Date().toISOString().slice(0, 10)}</p>
+    </div>
+
+    <div style="${slideStyle}">
+      <h2 style="${hStyle}">${esc(dict.topThreeLabel)} &amp; DISC / MBTI / Enneagram</h2>
+      <ul style="font-size:18px;line-height:1.75;padding-left:24px;">
+        ${top3.map((t, i) => `<li><strong>#${i + 1} ${esc(t.name)}</strong> — <strong>${t.score} / 45</strong></li>`).join('')}
+      </ul>
+      <p style="font-size:15px;color:#334155;margin-top:14px;"><strong>DISC:</strong> ${esc(disc.summaryText)}</p>
+      <p style="font-size:15px;color:#334155;"><strong>MBTI:</strong> ${esc(mbti.summaryText)}</p>
+      <p style="font-size:15px;color:#334155;"><strong>Enneagram:</strong> ${esc(ennea.summaryText)}</p>
+    </div>
+
+    <div style="${slideStyle}">
+      <h2 style="${hStyle}">${esc(dict.ladderTitle)}</h2>
+      <p style="font-size:15px;color:#475569;margin-bottom:14px;">${esc(top1.name)}</p>
+      <table style="width:100%;border-collapse:collapse;font-size:14px;">
+        <tr style="background:#eff6ff;"><th style="border:1px solid #cbd5e1;padding:8px;text-align:left;">Level</th><th style="border:1px solid #cbd5e1;padding:8px;text-align:left;">Role</th><th style="border:1px solid #cbd5e1;padding:8px;text-align:left;">Focus</th></tr>
+        ${top1.ladder.map(s => `<tr><td style="border:1px solid #cbd5e1;padding:8px;"><strong>${esc(s.lvl)}</strong></td><td style="border:1px solid #cbd5e1;padding:8px;">${esc(s.role)}</td><td style="border:1px solid #cbd5e1;padding:8px;">${esc(s.desc)}</td></tr>`).join('')}
+      </table>
+    </div>
+
+    <div style="${slideStyle}">
+      <h2 style="${hStyle}">${esc(dict.escoHeader)} &amp; 30→90d Plan</h2>
+      <ul style="font-size:17px;line-height:1.8;padding-left:22px;">
+        ${escoTop3.map(ef => `<li><strong>${esc(ef.label)}</strong> (${ef.score} pts) → ${esc(ef.roles.join(' · '))}</li>`).join('')}
+      </ul>
+      <div style="margin-top:24px;padding:14px;background:#f0fdfa;border-left:5px solid #0f766e;font-size:15px;">
+        <strong>30-Day Lab:</strong> ${esc(S.exp.name || '—')} (${expCount}/30) &nbsp;|&nbsp; <strong>90-Day Plan:</strong> ${done}/${tot}
+      </div>
+    </div>
+  </body></html>`;
+
+  downloadBlob('\ufeff' + pptHtml, 'application/vnd.ms-powerpoint;charset=utf-8', `talent-esco-10cat-slides-${L}.ppt`);
+}
+
+function exportData() {
+  downloadBlob(JSON.stringify(S, null, 2), 'application/json', `talent-esco-10cat-${S.lang}.json`);
+}
+function importData(f) {
+  if (!f) return;
+  const r = new FileReader();
+  r.onload = () => {
+    try {
+      S = Object.assign(JSON.parse(JSON.stringify(def)), JSON.parse(r.result));
+      save();
+      location.reload();
+    } catch (e) { alert('Invalid JSON file'); }
+  };
+  r.readAsText(f);
+}
+function resetAll() {
+  if (confirm(I18N[S.lang].confirmReset)) {
+    localStorage.removeItem(KEY);
+    location.reload();
+  }
+}
+
+/* ==================== INIT ==================== */
+$('lgDate').valueAsDate = new Date();
+syncBinds();
+setLang(S.lang || 'zh');
+if (!S.map.main && Object.keys(S.quiz).length > 0) autoMap(true);
+renderFriendlyMap();
+</script>
+</body>
+</html>
