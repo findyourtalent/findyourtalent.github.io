@@ -3,339 +3,1350 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>发现你的本命天赋 · 探索工具</title>
+<title>Talent & Career Ladder Explorer · 天赋与职业阶梯探索</title>
 <style>
-:root{--c:#2B579A;--c2:#e8eef8;--ok:#2e7d32;--bg:#f7f8fb}
-*{box-sizing:border-box}
-body{margin:0;font-family:"Microsoft YaHei","PingFang SC",sans-serif;background:var(--bg);color:#222;line-height:1.6}
-header{background:var(--c);color:#fff;padding:18px 20px}
-header h1{margin:0;font-size:22px}
-header p{margin:4px 0 0;opacity:.85;font-size:14px}
-nav{display:flex;flex-wrap:wrap;gap:6px;padding:10px 16px;background:#fff;border-bottom:1px solid #ddd;position:sticky;top:0;z-index:5}
-nav button{border:1px solid var(--c);background:#fff;color:var(--c);padding:6px 12px;border-radius:16px;cursor:pointer;font-size:14px}
-nav button.active{background:var(--c);color:#fff}
-main{max-width:960px;margin:0 auto;padding:16px}
-section{display:none;background:#fff;border-radius:10px;padding:18px 20px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
-section.active{display:block}
-h2{color:var(--c);margin-top:0}
-.verse{background:var(--c2);border-left:4px solid var(--c);padding:8px 12px;margin:10px 0;font-size:14px}
-label{display:block;margin:8px 0 4px;font-weight:bold;font-size:14px}
-input[type=text],input[type=date],textarea,select{width:100%;padding:7px;border:1px solid #ccc;border-radius:6px;font:inherit}
-textarea{min-height:70px}
-.btn{background:var(--c);color:#fff;border:none;padding:7px 14px;border-radius:6px;cursor:pointer;margin:6px 6px 0 0;font:inherit;font-size:14px}
-.btn.sec{background:#888}
-table{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px}
-th{background:var(--c);color:#fff;padding:6px}
-td{border:1px solid #ddd;padding:6px;text-align:center}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
-.card{border:1px solid #ddd;border-radius:8px;padding:10px}
-.bar{height:18px;background:var(--c);border-radius:4px}
-.barwrap{background:#eee;border-radius:4px;flex:1}
-.row{display:flex;align-items:center;gap:8px;margin:4px 0}
-.days{display:grid;grid-template-columns:repeat(10,1fr);gap:4px}
-.day{border:1px solid #ccc;border-radius:4px;padding:6px 0;text-align:center;cursor:pointer;font-size:13px;user-select:none}
-.day.done{background:var(--ok);color:#fff}
-.tag{display:inline-block;background:var(--c2);color:var(--c);padding:2px 8px;border-radius:10px;margin:2px;font-size:13px}
-.result{background:#f1f8e9;border:1px solid #c5e1a5;padding:10px;border-radius:8px;margin-top:10px}
-.muted{color:#777;font-size:13px}
-.qrow{display:flex;flex-wrap:wrap;justify-content:space-between;border-bottom:1px dashed #eee;padding:6px 0}
-.qrow label{display:inline;font-weight:normal;margin:0 5px}
-@media print{nav,header,.btn,.noprint{display:none!important}section{display:block!important;box-shadow:none;page-break-after:always}
-body.pm section:not(#map){display:none!important}}
+:root {
+  --primary: #1e40af;
+  --primary-light: #eff6ff;
+  --primary-mid: #dbeafe;
+  --accent: #0f766e;
+  --accent-light: #f0fdfa;
+  --ok: #15803d;
+  --warn: #b45309;
+  --bg: #f8fafc;
+  --card: #ffffff;
+  --text: #0f172a;
+  --muted: #64748b;
+  --border: #e2e8f0;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+header {
+  background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 60%, #0f766e 100%);
+  color: #fff;
+  padding: 20px 24px;
+}
+.header-inner {
+  max-width: 1024px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+header h1 { margin: 0; font-size: 22px; letter-spacing: -0.3px; }
+header p { margin: 4px 0 0; opacity: 0.9; font-size: 13.5px; }
+
+.lang-switch {
+  display: flex;
+  background: rgba(255,255,255,0.15);
+  padding: 4px;
+  border-radius: 999px;
+  gap: 4px;
+}
+.lang-switch button {
+  border: none;
+  background: transparent;
+  color: #fff;
+  padding: 5px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  transition: 0.2s;
+}
+.lang-switch button.active {
+  background: #fff;
+  color: var(--primary);
+}
+
+nav {
+  background: #fff;
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+}
+.nav-inner {
+  max-width: 1024px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 10px 16px;
+}
+nav button {
+  border: 1px solid var(--border);
+  background: #fff;
+  color: var(--text);
+  padding: 6px 13px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 13.5px;
+  font-weight: 500;
+  transition: 0.15s;
+}
+nav button:hover { border-color: var(--primary); color: var(--primary); }
+nav button.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+main { max-width: 1024px; margin: 0 auto; padding: 20px 16px 48px; }
+section {
+  display: none;
+  background: var(--card);
+  border-radius: 12px;
+  padding: 24px;
+  border: 1px solid var(--border);
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+section.active { display: block; }
+h2 { color: var(--primary); margin-top: 0; font-size: 20px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
+h3 { color: var(--text); font-size: 16.5px; margin: 18px 0 8px; }
+
+.verse {
+  background: var(--primary-light);
+  border-left: 4px solid var(--primary);
+  padding: 10px 14px;
+  margin: 14px 0;
+  font-size: 13.5px;
+  color: #1e3a8a;
+  border-radius: 0 8px 8px 0;
+}
+label { display: block; margin: 10px 0 5px; font-weight: 600; font-size: 14px; }
+input[type=text], input[type=date], textarea, select {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 14px;
+  background: #fff;
+}
+input:focus, textarea:focus, select:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(30,64,175,0.1); }
+textarea { min-height: 75px; }
+
+.btn {
+  background: var(--primary);
+  color: #fff;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  margin: 8px 6px 0 0;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.btn:hover { opacity: 0.92; }
+.btn.sec { background: #64748b; }
+.btn.teal { background: var(--accent); }
+
+table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 14px; }
+th { background: var(--primary); color: #fff; padding: 8px; font-weight: 600; }
+td { border: 1px solid var(--border); padding: 8px; text-align: center; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 14px; }
+.card { border: 1px solid var(--border); border-radius: 10px; padding: 14px; background: #fff; }
+.barwrap { background: #e2e8f0; border-radius: 999px; flex: 1; height: 12px; overflow: hidden; }
+.bar { height: 100%; background: var(--primary); border-radius: 999px; transition: width 0.3s ease; }
+.row { display: flex; align-items: center; gap: 10px; margin: 6px 0; }
+
+.days { display: grid; grid-template-columns: repeat(10, 1fr); gap: 6px; }
+.day {
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  padding: 8px 0;
+  text-align: center;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  user-select: none;
+}
+.day.done { background: var(--ok); color: #fff; border-color: var(--ok); }
+
+.tag {
+  display: inline-block;
+  background: var(--primary-mid);
+  color: var(--primary);
+  padding: 3px 10px;
+  border-radius: 999px;
+  margin: 3px;
+  font-size: 13px;
+  font-weight: 500;
+}
+.result {
+  background: var(--accent-light);
+  border: 1px solid #99f6e4;
+  padding: 14px;
+  border-radius: 10px;
+  margin-top: 14px;
+}
+.muted { color: var(--muted); font-size: 13px; }
+
+/* 36-Question Career Ladder Quiz Styling */
+.quiz-progress {
+  position: sticky;
+  top: 52px;
+  background: #fff;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+  z-index: 5;
+  margin-bottom: 12px;
+}
+.q-item {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #f1f5f9;
+  padding: 10px 4px;
+  gap: 10px;
+}
+.q-text { flex: 1; min-width: 250px; font-size: 14.5px; }
+.likert { display: flex; gap: 6px; align-items: center; }
+.likert label {
+  margin: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  font-size: 13px;
+  font-weight: 600;
+  transition: 0.15s;
+}
+.likert input { display: none; }
+.likert label:has(input:checked) {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+}
+
+/* Career Ladder Visual Blueprint */
+.ladder-container {
+  margin-top: 18px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  background: #fff;
+}
+.ladder-header {
+  background: #0f172a;
+  color: #fff;
+  padding: 14px 18px;
+}
+.ladder-header h3 { color: #fff; margin: 0; font-size: 17px; }
+.ladder-header p { margin: 4px 0 0; font-size: 13px; color: #cbd5e1; }
+.ladder-steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 0;
+}
+.ladder-step {
+  padding: 16px;
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  position: relative;
+}
+.ladder-badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: 4px;
+  margin-bottom: 6px;
+}
+.lvl-1 { background: #e0f2fe; color: #0369a1; }
+.lvl-2 { background: #dcfce7; color: #15803d; }
+.lvl-3 { background: #fef3c7; color: #b45309; }
+.lvl-4 { background: #fae8ff; color: #86198f; }
+.ladder-role { font-weight: 700; font-size: 15px; color: var(--text); margin-bottom: 6px; }
+.ladder-desc { font-size: 13px; color: var(--muted); margin: 0; }
+
+@media print {
+  nav, header, .btn, .noprint, .quiz-progress { display: none !important; }
+  section { display: block !important; box-shadow: none; border: none; page-break-after: always; }
+  body.pm section:not(#map) { display: none !important; }
+}
 </style>
 </head>
 <body>
-<header>
-  <h1>发现你的本命天赋 · 探索工具</h1>
-  <p>配合《选择》第六章《探索篇》使用 · 所有记录只保存在你自己的电脑里</p>
-</header>
-<nav>
-  <button data-tab="home" class="active">开始</button>
-  <button data-tab="energy">① 精力记录</button>
-  <button data-tab="easy">② 轻松出色·童年</button>
-  <button data-tab="feedback">③ 五人反馈</button>
-  <button data-tab="circles">④ 三个圈</button>
-  <button data-tab="quiz">⑤ 天赋自测</button>
-  <button data-tab="score">⑥ 四看打分</button>
-  <button data-tab="exp">⑦ 30天实验</button>
-  <button data-tab="plan">⑧ 90天计划</button>
-  <button data-tab="map">⑨ 天赋地图</button>
-</nav>
-<main>
 
+<header>
+  <div class="header-inner">
+    <div>
+      <h1 data-i18n="appTitle">发现你的本命天赋 · 职业阶梯探索</h1>
+      <p data-i18n="appSub">结合天赋探索与职业发展阶梯 · 所有数据仅保存在本地浏览器</p>
+    </div>
+    <div class="lang-switch">
+      <button onclick="setLang('zh')" id="btn-zh" class="active">中文</button>
+      <button onclick="setLang('en')" id="btn-en">English</button>
+      <button onclick="setLang('nl')" id="btn-nl">Nederlands</button>
+    </div>
+  </div>
+</header>
+
+<nav>
+  <div class="nav-inner">
+    <button data-tab="home" class="active" data-i18n="navHome">开始</button>
+    <button data-tab="quiz" data-i18n="navQuiz">★ 36题职业阶梯测评</button>
+    <button data-tab="energy" data-i18n="navEnergy">① 精力记录</button>
+    <button data-tab="easy" data-i18n="navEasy">② 轻松出色·童年</button>
+    <button data-tab="feedback" data-i18n="navFb">③ 五人反馈</button>
+    <button data-tab="circles" data-i18n="navCircles">④ 三个圈</button>
+    <button data-tab="score" data-i18n="navScore">⑤ 四看打分</button>
+    <button data-tab="exp" data-i18n="navExp">⑥ 30天实验</button>
+    <button data-tab="plan" data-i18n="navPlan">⑦ 90天计划</button>
+    <button data-tab="map" data-i18n="navMap">⑧ 天赋与职业地图</button>
+  </div>
+</nav>
+
+<main>
+<!-- HOME -->
 <section id="home" class="active">
-  <h2>欢迎你，探险家！</h2>
-  <p>不是你没有天赋，而是你还没有找到发现它的方法。这个小工具会陪你一步步完成第六章里的方法：观察、记录、收集反馈、打分、实验，最后画出属于你的“天赋地图”。</p>
-  <div class="verse">“我要称谢你，因我受造奇妙可畏。”——诗篇 139:14</div>
-  <p><b>建议顺序：</b>按上方 ①→⑨ 依次进行，不用一次做完，每天花10分钟就好。你填写的内容会自动保存在这台电脑的浏览器里。</p>
+  <h2 data-i18n="homeTitle">欢迎来到天赋与职业阶梯探索中心</h2>
+  <p data-i18n="homeIntro">不是你没有天赋，而是需要一套系统的方法来识别优势并规划成长路径。本工具融合了<strong>36题职业阶梯模型测评</strong>与<strong>日常天赋探索工具箱</strong>，帮助你找到核心赛道并明确从入门到专家的进阶阶梯。</p>
+  <div class="verse" data-i18n="homeVerse">“我要称谢你，因我受造奇妙可畏。”——诗篇 139:14</div>
+  <p data-i18n="homeTip"><strong>使用建议：</strong>可以先完成 <b>36题职业阶梯测评</b> 获取你的天赋画像与职业阶梯建议，再结合 ①→⑧ 逐步验证。所有数据自动保存在当前设备的浏览器中。</p>
   <div class="noprint">
-    <button class="btn" onclick="exportData()">导出记录（备份）</button>
-    <label class="btn" style="display:inline-block;font-weight:normal">导入记录<input type="file" accept=".json" style="display:none" onchange="importData(this.files[0])"></label>
-    <button class="btn" onclick="window.print()">打印全部</button>
-    <button class="btn sec" onclick="resetAll()">清空所有记录</button>
+    <button class="btn" onclick="switchTab('quiz')" data-i18n="btnStartQuiz">立即开始 36题测评 →</button>
+    <button class="btn teal" onclick="exportData()" data-i18n="btnExport">导出备份 (JSON)</button>
+    <label class="btn sec" style="font-weight:500"><span data-i18n="btnImport">导入备份</span><input type="file" accept=".json" style="display:none" onchange="importData(this.files[0])"></label>
+    <button class="btn sec" onclick="window.print()" data-i18n="btnPrintAll">打印全部</button>
+    <button class="btn sec" onclick="resetAll()" data-i18n="btnReset">清空数据</button>
   </div>
 </section>
 
-<section id="energy">
-  <h2>① 精力观察记录表</h2>
-  <p>每天晚上花5分钟记录：今天哪件事让你越做越有劲？哪件事让你特别累？坚持两到四周，规律就会显现。</p>
-  <div class="verse">“凡你手所当做的事，要尽力去做。”——传道书 9:10</div>
-  <div class="grid">
-    <div><label>日期</label><input type="date" id="lgDate"></div>
-    <div><label>我做了什么</label><input type="text" id="lgAct" placeholder="如：给同学讲题"></div>
-    <div><label>当时的感觉</label><select id="lgFeel"><option value="+">＋越做越有劲</option><option value="0">一般</option><option value="-">－很疲惫</option></select></div>
-    <div><label>别人的反馈或结果</label><input type="text" id="lgFb" placeholder="如：他说终于听懂了"></div>
+<!-- 36-QUESTION CAREER LADDER QUIZ -->
+<section id="quiz">
+  <h2 data-i18n="quizTitle">36题天赋与职业阶梯测评</h2>
+  <p data-i18n="quizDesc">请根据你的真实倾向作答：<strong>1 = 完全不符合</strong>，<strong>2 = 较少符合</strong>，<strong>3 = 一般/中立</strong>，<strong>4 = 比较符合</strong>，<strong>5 = 非常符合</strong>。共36题，完成后将自动生成你的职业原型与四级职业阶梯发展建议。</p>
+  <div class="quiz-progress">
+    <div class="row">
+      <span id="qzCountText" style="font-weight:600;font-size:14px">0 / 36</span>
+      <div class="barwrap"><div class="bar" id="qzTopBar" style="width:0%"></div></div>
+      <button class="btn sec noprint" style="margin:0;padding:4px 10px;font-size:12px" onclick="clearQuiz()" data-i18n="btnClearQuiz">重置测评</button>
+    </div>
   </div>
-  <button class="btn" onclick="addLog()">添加记录</button>
-  <table><thead><tr><th>日期</th><th>做了什么</th><th>感觉</th><th>反馈</th><th></th></tr></thead><tbody id="lgBody"></tbody></table>
+  <div id="qzBox"></div>
+  <div id="qzRes"></div>
+</section>
+
+<!-- 1. ENERGY LOG -->
+<section id="energy">
+  <h2 data-i18n="enTitle">① 精力观察记录表</h2>
+  <p data-i18n="enDesc">每天花5分钟记录：哪件事让你越做越有劲（充电）？哪件事让你感到消耗（耗电）？坚持两周，天赋规律自然显现。</p>
+  <div class="grid">
+    <div><label data-i18n="lblDate">日期</label><input type="date" id="lgDate"></div>
+    <div><label data-i18n="lblAct">我做了什么</label><input type="text" id="lgAct"></div>
+    <div><label data-i18n="lblFeel">精力状态</label>
+      <select id="lgFeel">
+        <option value="+" data-i18n="optPlus">＋ 越做越有劲 (充电)</option>
+        <option value="0" data-i18n="optZero">○ 平常 (中性)</option>
+        <option value="-" data-i18n="optMinus">－ 特别疲惫 (耗电)</option>
+      </select>
+    </div>
+    <div><label data-i18n="lblFb">结果或他人反馈</label><input type="text" id="lgFb"></div>
+  </div>
+  <button class="btn" onclick="addLog()" data-i18n="btnAdd">添加记录</button>
+  <table>
+    <thead><tr><th data-i18n="thDate">日期</th><th data-i18n="thAct">事件</th><th data-i18n="thFeel">状态</th><th data-i18n="thFb">反馈</th><th></th></tr></thead>
+    <tbody id="lgBody"></tbody>
+  </table>
   <div class="result" id="lgSum"></div>
 </section>
 
+<!-- 2. EFFORTLESS & CHILDHOOD -->
 <section id="easy">
-  <h2>② “轻松却出色”检验 · 童年回溯</h2>
-  <label>有哪些事，你不太费劲就做得不错，别人却觉得很难？（越“理所当然”越要写下来）</label>
-  <textarea data-bind="easy" placeholder="如：写作文一口气写完；别人搞不定的电脑问题我一试就懂……"></textarea>
-  <label>六到十二岁时：下课最爱做什么？一个人在家会自动玩什么？没人要求时你会做什么？</label>
-  <textarea data-bind="child" placeholder="如：爱拆闹钟、爱给弟弟妹妹讲故事、爱把玩具排整齐……"></textarea>
-  <div class="verse">“我未将你造在腹中，我已晓得你。”——耶利米书 1:5</div>
+  <h2 data-i18n="eaTitle">② “轻松却出色”检验 · 童年回溯</h2>
+  <label data-i18n="eaQ1">有哪些事，你不太费劲就做得不错，别人却觉得很难？</label>
+  <textarea data-bind="easy"></textarea>
+  <label data-i18n="eaQ2">6到12岁时：没人要求时你最爱做什么？什么活动让你忘记时间？</label>
+  <textarea data-bind="child"></textarea>
+  <div class="verse" data-i18n="eaVerse">“我未将你造在腹中，我已晓得你。”——耶利米书 1:5</div>
 </section>
 
+<!-- 3. 5-PERSON FEEDBACK -->
 <section id="feedback">
-  <h2>③ 请五个人告诉你，他们眼中的你</h2>
-  <p>找爸爸或妈妈、一位老师、一位朋友、一位同学、一位长辈，请他们回答下面三个问题。最后从回答里提炼几个关键词，系统会自动统计哪些词反复出现。</p>
-  <div class="verse">“朋友加的伤痕，出于忠诚。”——箴言 27:6</div>
+  <h2 data-i18n="fbTitle">③ 五人视角反馈</h2>
+  <p data-i18n="fbDesc">邀请五位不同角色的人（如家人、导师、同事、朋友）回答三个问题，提炼关键词后系统将自动统计高频优势。</p>
   <div class="grid" id="fbBox"></div>
   <div class="result" id="fbRes"></div>
 </section>
 
+<!-- 4. THREE CIRCLES -->
 <section id="circles">
-  <h2>④ 三个圈：喜欢 · 擅长 · 有用</h2>
-  <p>每行写一项。<b>尽量用相同的说法</b>（例如都写“写作”），系统才能找出交汇的地方。</p>
+  <h2 data-i18n="ciTitle">④ 三个圈：热爱 · 擅长 · 价值</h2>
+  <p data-i18n="ciDesc">每行输入一项。尽量使用相同的关键词（如“数据分析”），系统会自动计算三圈交汇点。</p>
   <div class="grid">
-    <div><label>我喜欢做的事</label><textarea data-bind="circles.like" data-after="anaCircles"></textarea></div>
-    <div><label>我做得比较好的事</label><textarea data-bind="circles.good" data-after="anaCircles"></textarea></div>
-    <div><label>别人需要、对别人有帮助的事</label><textarea data-bind="circles.need" data-after="anaCircles"></textarea></div>
+    <div><label data-i18n="ciL1">我热爱做的事 (Passion)</label><textarea data-bind="circles.like" data-after="anaCircles"></textarea></div>
+    <div><label data-i18n="ciL2">我擅长做的事 (Strength)</label><textarea data-bind="circles.good" data-after="anaCircles"></textarea></div>
+    <div><label data-i18n="ciL3">他人与社会需要的事 (Value)</label><textarea data-bind="circles.need" data-after="anaCircles"></textarea></div>
   </div>
   <div class="result" id="ciRes"></div>
-  <div class="verse">“各人要照所得的恩赐彼此服事。”——彼得前书 4:10</div>
 </section>
 
-<section id="quiz">
-  <h2>⑤ 天赋类型自测（24题）</h2>
-  <p>按真实情况选择：1＝完全不像我，5＝非常像我。没有对错，大多数人都会有一两个主力天赋，加上两三个辅助天赋。</p>
-  <div id="qzBox"></div>
-  <div id="qzRes"></div>
-  <div class="verse">“按我们所得的恩典，各有不同的恩赐。”——罗马书 12:6</div>
-</section>
-
+<!-- 5. 4-CRITERIA SCORING -->
 <section id="score">
-  <h2>⑥ 四看标准打分</h2>
-  <p>把前面发现的候选天赋逐个加进来，从四个方面各打1到5分。<b>16分以上</b>：核心天赋；<b>12到15分</b>：有潜力；<b>11分以下</b>：也许只是爱好。</p>
-  <div class="row noprint"><input type="text" id="cdName" placeholder="输入一个候选天赋，如：写作 / 组织活动 / 编程"><button class="btn" onclick="addCand()" style="margin:0">添加</button></div>
-  <p class="muted">喜欢＝做的时候愉快想继续；擅长＝比同龄人更容易做好；持续＝越做越想做；有用＝能帮到别人。</p>
-  <div class="grid" id="cdBox"></div>
+  <h2 data-i18n="scTitle">⑤ 四看标准打分</h2>
+  <p data-i18n="scDesc">将候选方向加入列表，从四个维度（1-5分）评估。16分以上为核心天赋，12-15分为潜力方向。</p>
+  <div class="row noprint">
+    <input type="text" id="cdName">
+    <button class="btn" onclick="addCand()" style="margin:0" data-i18n="btnAdd">添加</button>
+  </div>
+  <div class="grid" id="cdBox" style="margin-top:12px"></div>
   <div class="result" id="cdRank"></div>
 </section>
 
+<!-- 6. 30-DAY EXPERIMENT -->
 <section id="exp">
-  <h2>⑦ 30天小实验</h2>
-  <p>选一件你感兴趣的事，每天花20到30分钟去做，完成一天就点一下格子。</p>
+  <h2 data-i18n="exTitle">⑥ 30天微实验</h2>
+  <p data-i18n="exDesc">选定一个目标方向，每天投入20-30分钟刻意练习并打卡。</p>
   <div class="grid">
-    <div><label>我的实验内容</label><input type="text" data-bind="exp.name" placeholder="如：每天写300字 / 学一首曲子"></div>
-    <div><label>开始日期</label><input type="date" data-bind="exp.start"></div>
+    <div><label data-i18n="exName">实验主题</label><input type="text" data-bind="exp.name"></div>
+    <div><label data-i18n="exStart">开始日期</label><input type="date" data-bind="exp.start"></div>
   </div>
-  <label>打卡</label>
+  <label data-i18n="exCheck">30天打卡面板</label>
   <div class="days" id="exDays"></div>
   <p id="exProg" class="muted"></p>
-  <label>复盘一：我还想继续吗？为什么？</label><textarea data-bind="exp.q1"></textarea>
-  <label>复盘二：我有没有进步？具体在哪里？</label><textarea data-bind="exp.q2"></textarea>
-  <label>复盘三：别人看到我的变化了吗？</label><textarea data-bind="exp.q3"></textarea>
-  <div class="verse">大卫的投石本领，是在牧羊的日子里一天天练出来的。——参撒母耳记上 17:34–37</div>
+  <label data-i18n="exR1">复盘一：我还想继续深耕吗？为什么？</label><textarea data-bind="exp.q1"></textarea>
+  <label data-i18n="exR2">复盘二：我取得了哪些具体进步？</label><textarea data-bind="exp.q2"></textarea>
+  <label data-i18n="exR3">复盘三：外界或他人给出了什么反馈？</label><textarea data-bind="exp.q3"></textarea>
 </section>
 
+<!-- 7. 90-DAY PLAN -->
 <section id="plan">
-  <h2>⑧ 90天探索计划</h2>
+  <h2 data-i18n="plTitle">⑦ 90天职业与天赋探索计划</h2>
   <div id="plProg"></div>
-  <div class="grid" id="plBox"></div>
-  <p class="muted">初中：广泛尝试，不急着贴标签；高中：聚焦两三个方向并验证；大学及以后：深耕，也允许调整。</p>
-  <div class="verse">“你所做的，要交托耶和华，你所谋的就必成立。”——箴言 16:3</div>
+  <div class="grid" id="plBox" style="margin-top:12px"></div>
 </section>
 
+<!-- 8. TALENT & CAREER MAP -->
 <section id="map">
-  <h2>⑨ 我的天赋地图</h2>
-  <p class="noprint">可以点“自动生成”，从自测和打分结果中填入，再自己修改。建议每半年更新一次。</p>
-  <button class="btn noprint" onclick="autoMap()">从结果自动生成</button>
-  <button class="btn noprint" onclick="printMap()">打印天赋地图</button>
-  <label>我的主力天赋（一到两个）</label><textarea data-bind="map.main"></textarea>
-  <label>我的辅助天赋（两到三个）</label><textarea data-bind="map.sub"></textarea>
-  <label>我想继续探索的方向（三个以内）</label><textarea data-bind="map.dirs"></textarea>
-  <label>我接下来的三个具体行动</label><textarea data-bind="map.acts" placeholder="1. ……&#10;2. ……&#10;3. ……"></textarea>
-  <div class="verse">“你们的光也当这样照在人前。”——马太福音 5:16</div>
-  <p>“谢谢你把我造得这样奇妙。请帮助我认识自己，使用我的才干，成为别人的祝福。”</p>
+  <h2 data-i18n="mpTitle">⑧ 我的天赋与职业阶梯地图</h2>
+  <p class="noprint" data-i18n="mpDesc">点击“从测评与打分自动生成”，系统将汇总你的核心原型、阶梯建议与行动项。</p>
+  <button class="btn noprint" onclick="autoMap()" data-i18n="btnAutoMap">从结果自动生成</button>
+  <button class="btn teal noprint" onclick="printMap()" data-i18n="btnPrintMap">打印天赋地图</button>
+  <label data-i18n="mpMain">核心职业原型 / 主力天赋</label><textarea data-bind="map.main"></textarea>
+  <label data-i18n="mpSub">辅助优势 / 复合能力</label><textarea data-bind="map.sub"></textarea>
+  <label data-i18n="mpDirs">目标职业阶梯与深耕方向</label><textarea data-bind="map.dirs"></textarea>
+  <label data-i18n="mpActs">未来90天的三个具体行动</label><textarea data-bind="map.acts"></textarea>
 </section>
 </main>
 
 <script>
-const KEY='tianfu_v1';
-const def={log:[],easy:'',child:'',fb:[],circles:{like:'',good:'',need:''},quiz:{},cands:[],exp:{name:'',start:'',days:[],q1:'',q2:'',q3:''},plan:{},map:{main:'',sub:'',dirs:'',acts:''}};
-let S={};
-try{S=JSON.parse(localStorage.getItem(KEY)||'{}');}catch(e){S={};}
-for(const k in def){if(S[k]===undefined)S[k]=JSON.parse(JSON.stringify(def[k]));}
-const save=()=>localStorage.setItem(KEY,JSON.stringify(S));
-const $=id=>document.getElementById(id);
-const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const getP=p=>p.split('.').reduce((o,k)=>o[k],S);
-function setP(p,v){const ks=p.split('.');const last=ks.pop();ks.reduce((o,k)=>o[k],S)[last]=v;save();}
-function syncBinds(){document.querySelectorAll('[data-bind]').forEach(el=>{el.value=getP(el.dataset.bind)||'';});}
+const KEY = 'talent_ladder_v2';
+const def = {
+  lang: 'zh',
+  log: [], easy: '', child: '', fb: [],
+  circles: { like: '', good: '', need: '' },
+  quiz: {}, cands: [],
+  exp: { name: '', start: '', days: [], q1: '', q2: '', q3: '' },
+  plan: {}, map: { main: '', sub: '', dirs: '', acts: '' }
+};
+let S = {};
+try { S = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { S = {}; }
+for (const k in def) { if (S[k] === undefined) S[k] = JSON.parse(JSON.stringify(def[k])); }
+const save = () => localStorage.setItem(KEY, JSON.stringify(S));
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const getP = p => p.split('.').reduce((o, k) => o[k], S);
+function setP(p, v) { const ks = p.split('.'); const last = ks.pop(); ks.reduce((o, k) => o[k], S)[last] = v; save(); }
 
-/* 标签切换 */
-document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
-  document.querySelectorAll('nav button,section').forEach(x=>x.classList.remove('active'));
-  b.classList.add('active');$(b.dataset.tab).classList.add('active');window.scrollTo(0,0);
+/* ==================== I18N DICTIONARY ==================== */
+const I18N = {
+  zh: {
+    appTitle: '发现你的本命天赋 · 职业阶梯探索',
+    appSub: '结合天赋探索与职业发展阶梯 · 所有数据仅保存在本地浏览器',
+    navHome: '开始', navQuiz: '★ 36题职业阶梯测评', navEnergy: '① 精力记录',
+    navEasy: '② 轻松出色·童年', navFb: '③ 五人反馈', navCircles: '④ 三个圈',
+    navScore: '⑤ 四看打分', navExp: '⑥ 30天实验', navPlan: '⑦ 90天计划', navMap: '⑧ 天赋与职业地图',
+    homeTitle: '欢迎来到天赋与职业阶梯探索中心',
+    homeIntro: '不是你没有天赋，而是需要一套系统的方法来识别优势并规划成长路径。本工具融合了<strong>36题职业阶梯模型测评</strong>与<strong>日常天赋探索工具箱</strong>，帮助你找到核心赛道并明确从入门到专家的进阶阶梯。',
+    homeVerse: '“我要称谢你，因我受造奇妙可畏。”——诗篇 139:14',
+    homeTip: '<strong>使用建议：</strong>可以先完成 <b>36题职业阶梯测评</b> 获取你的天赋画像与职业阶梯建议，再结合 ①→⑧ 逐步验证。所有数据自动保存在当前设备的浏览器中。',
+    btnStartQuiz: '立即开始 36题测评 →', btnExport: '导出备份 (JSON)', btnImport: '导入备份',
+    btnPrintAll: '打印全部', btnReset: '清空数据', btnClearQuiz: '重置测评',
+    quizTitle: '36题天赋与职业阶梯测评',
+    quizDesc: '请根据你的真实倾向作答：<strong>1 = 完全不符合</strong>，<strong>2 = 较少符合</strong>，<strong>3 = 一般/中立</strong>，<strong>4 = 比较符合</strong>，<strong>5 = 非常符合</strong>。共36题，完成后将自动生成你的职业原型与四级职业阶梯发展建议。',
+    enTitle: '① 精力观察记录表', enDesc: '每天花5分钟记录：哪件事让你越做越有劲（充电）？哪件事让你感到消耗（耗电）？坚持两周，天赋规律自然显现。',
+    lblDate: '日期', lblAct: '我做了什么', lblFeel: '精力状态', lblFb: '结果或他人反馈',
+    optPlus: '＋ 越做越有劲 (充电)', optZero: '○ 平常 (中性)', optMinus: '－ 特别疲惫 (耗电)',
+    btnAdd: '添加', thDate: '日期', thAct: '事件', thFeel: '状态', thFb: '反馈', btnDel: '删除',
+    eaTitle: '② “轻松却出色”检验 · 童年回溯',
+    eaQ1: '有哪些事，你不太费劲就做得不错，别人却觉得很难？',
+    eaQ2: '6到12岁时：没人要求时你最爱做什么？什么活动让你忘记时间？',
+    eaVerse: '“我未将你造在腹中，我已晓得你。”——耶利米书 1:5',
+    fbTitle: '③ 五人视角反馈',
+    fbDesc: '邀请五位不同角色的人（如家人、导师、同事、朋友）回答三个问题，提炼关键词后系统将自动统计高频优势。',
+    fbWho: '第{n}位（如：导师 / 同事 / 好友）',
+    fbQs: ['你觉得我最大的优势是什么？', '遇到什么问题时你会特别想找我帮忙？', '你见过我什么时候状态最“发光”？'],
+    fbKw: '提炼关键词（用逗号分隔）',
+    ciTitle: '④ 三个圈：热爱 · 擅长 · 价值',
+    ciDesc: '每行输入一项。尽量使用相同的关键词（如“数据分析”），系统会自动计算三圈交汇点。',
+    ciL1: '我热爱做的事 (Passion)', ciL2: '我擅长做的事 (Strength)', ciL3: '他人与社会需要的事 (Value)',
+    scTitle: '⑤ 四看标准打分', scDesc: '将候选方向加入列表，从四个维度（1-5分）评估。16分以上为核心天赋，12-15分为潜力方向。',
+    scDims: [['like', '喜欢'], ['good', '擅长'], ['keep', '持续'], ['use', '有用']],
+    exTitle: '⑥ 30天微实验', exDesc: '选定一个目标方向，每天投入20-30分钟刻意练习并打卡。',
+    exName: '实验主题', exStart: '开始日期', exCheck: '30天打卡面板',
+    exR1: '复盘一：我还想继续深耕吗？为什么？', exR2: '复盘二：我取得了哪些具体进步？', exR3: '复盘三：外界或他人给出了什么反馈？',
+    plTitle: '⑦ 90天职业与天赋探索计划',
+    mpTitle: '⑧ 我的天赋与职业阶梯地图',
+    mpDesc: '点击“从结果自动生成”，系统将汇总你的核心原型、阶梯建议与行动项。',
+    btnAutoMap: '从结果自动生成', btnPrintMap: '打印天赋地图',
+    mpMain: '核心职业原型 / 主力天赋', mpSub: '辅助优势 / 复合能力',
+    mpDirs: '目标职业阶梯与深耕方向', mpActs: '未来90天的三个具体行动',
+    // Dynamic texts
+    answered: '已作答',
+    primaryArchetype: '主力职业原型',
+    secondaryArchetype: '辅助职业原型',
+    ladderTitle: '专属职业发展阶梯建议 (Career Ladder Blueprint)',
+    ladderSub: '基于你的最高分天赋原型，以下是从入门到专家的四级跃迁路径与关键能力建议：',
+    btnApplyMap: '一键填入天赋与职业地图',
+    alertMapped: '已将测评与职业阶梯建议填入“天赋与职业地图”！',
+    alertNoAct: '请先填写事件内容',
+    confirmReset: '确定清空所有本地数据吗？此操作不可撤销。',
+    logEmpty: '还没有记录，今晚就开始记录第一条吧！',
+    logSummary: '共 {n} 条记录 · 充电项：{p} · 耗电项：{m}',
+    fbStats: '高频优势关键词：',
+    fbHint: '填写关键词后，系统将自动统计多人共同认可的优势。',
+    ciThree: '三圈交汇（核心甜点区）：',
+    ciTwo: '两圈交汇（高潜力区）：',
+    scVerdictHigh: '核心天赋 · 建议作为主赛道深耕',
+    scVerdictMid: '潜力优势 · 建议通过项目继续验证',
+    scVerdictLow: '兴趣爱好 · 保持热爱即可',
+    scRank: '综合排名：',
+    exDone: '已完成 {n}/30 天',
+    planTotal: '总进度',
+    planWeeks: [
+      ['第1周：收集线索', ['开始填写“精力记录表”', '写下“轻松却出色”的事', '完成童年回溯', '邀请五位伙伴给予反馈']],
+      ['第2–4周：聚焦与实验', ['完成36题职业阶梯测评', '梳理“三个圈”交汇点', '启动一个“30天微实验”']],
+      ['第5–8周：验证与打分', ['完成30天实验复盘', '用“四看标准”评估候选方向', '访谈一位目标阶梯上的前辈']],
+      ['第9–12周：制定阶梯蓝图', ['生成“天赋与职业地图”', '制定下一阶段技能提升清单', '设定半年后复盘日期']]
+    ]
+  },
+  en: {
+    appTitle: 'Discover Your Core Talent & Career Ladder',
+    appSub: 'Talent Discovery & Career Progression Framework · Stored Locally in Your Browser',
+    navHome: 'Start', navQuiz: '★ 36-Q Career Ladder Test', navEnergy: '① Energy Log',
+    navEasy: '② Effortless & Roots', navFb: '③ 5-Person Feedback', navCircles: '④ 3 Circles',
+    navScore: '⑤ 4-Criteria Score', navExp: '⑥ 30-Day Sprint', navPlan: '⑦ 90-Day Roadmap', navMap: '⑧ Talent & Career Map',
+    homeTitle: 'Welcome to the Talent & Career Ladder Explorer',
+    homeIntro: 'You do not lack talent—you simply need a structured framework to identify your natural strengths and map out your progression. This tool combines a <strong>36-Question Career Ladder Assessment</strong> with practical discovery exercises to chart your path from entry-level to mastery.',
+    homeVerse: '“I praise you because I am fearfully and wonderfully made.” — Psalm 139:14',
+    homeTip: '<strong>Recommended Flow:</strong> Start with the <b>36-Question Career Ladder Assessment</b> to uncover your primary archetype and career ladder blueprint, then validate it through steps ①–⑧. All data stays privately in your browser.',
+    btnStartQuiz: 'Start 36-Question Assessment →', btnExport: 'Export Backup (JSON)', btnImport: 'Import Backup',
+    btnPrintAll: 'Print All', btnReset: 'Clear All Data', btnClearQuiz: 'Reset Quiz',
+    quizTitle: '36-Question Talent & Career Ladder Assessment',
+    quizDesc: 'Rate each statement honestly: <strong>1 = Strongly Disagree</strong>, <strong>2 = Disagree</strong>, <strong>3 = Neutral</strong>, <strong>4 = Agree</strong>, <strong>5 = Strongly Agree</strong>. Complete all 36 items to unlock your Career Archetype and 4-Level Career Ladder recommendations.',
+    enTitle: '① Daily Energy Audit Log', enDesc: 'Spend 5 minutes each evening logging what energized you (+) vs. what drained you (-). Patterns emerge within two weeks.',
+    lblDate: 'Date', lblAct: 'Activity / Task', lblFeel: 'Energy Impact', lblFb: 'Outcome or Feedback',
+    optPlus: '＋ Energizing (Charge)', optZero: '○ Neutral', optMinus: '－ Draining (Deplete)',
+    btnAdd: 'Add Entry', thDate: 'Date', thAct: 'Activity', thFeel: 'Energy', thFb: 'Feedback', btnDel: 'Delete',
+    eaTitle: '② "Effortless Excellence" & Early Roots',
+    eaQ1: 'What tasks feel natural and easy to you, yet others find difficult or impressive?',
+    eaQ2: 'Between ages 6–12, what did you gravitate toward when nobody told you what to do?',
+    eaVerse: '“Before I formed you in the womb I knew you.” — Jeremiah 1:5',
+    fbTitle: '③ 5-Person Strength Feedback',
+    fbDesc: 'Ask five people from different areas of your life (mentor, colleague, friend, family) these three questions and extract recurring keywords.',
+    fbWho: 'Person #{n} (e.g., Manager / Peer / Friend)',
+    fbQs: ['What do you see as my greatest natural strength?', 'What kind of problem would you specifically come to me for?', 'When have you seen me most "in my element"?'],
+    fbKw: 'Extracted Keywords (comma-separated)',
+    ciTitle: '④ The Three Circles: Passion · Strength · Value',
+    ciDesc: 'List one item per line. Use identical wording across columns (e.g., "System Design") so the tool can detect overlaps.',
+    ciL1: 'What I Love Doing (Passion)', ciL2: 'What I Do Well (Strength)', ciL3: 'What Others Value & Need (Market/Impact)',
+    scTitle: '⑤ 4-Criteria Validation Matrix', scDesc: 'Add candidate paths and rate each from 1–5 across four pillars. 16+ = Core Talent; 12–15 = High Potential.',
+    scDims: [['like', 'Enjoyment'], ['good', 'Aptitude'], ['keep', 'Endurance'], ['use', 'Usefulness']],
+    exTitle: '⑥ 30-Day Micro-Experiment', exDesc: 'Pick one promising skill or direction and commit 20–30 minutes daily for 30 days.',
+    exName: 'Experiment Focus', exStart: 'Start Date', exCheck: '30-Day Habit Tracker',
+    exR1: 'Review 1: Do I want to keep pursuing this? Why?', exR2: 'Review 2: What measurable progress did I make?', exR3: 'Review 3: What feedback did others give me?',
+    plTitle: '⑦ 90-Day Career & Talent Exploration Plan',
+    mpTitle: '⑧ My Talent & Career Ladder Blueprint',
+    mpDesc: 'Click "Auto-Generate from Results" to synthesize your assessment archetype, ladder trajectory, and next steps.',
+    btnAutoMap: 'Auto-Generate from Results', btnPrintMap: 'Print Career Map',
+    mpMain: 'Primary Career Archetype / Core Strengths', mpSub: 'Secondary Archetype / Supporting Skills',
+    mpDirs: 'Target Career Ladder & Focus Tracks', mpActs: 'Top 3 Concrete Actions for the Next 90 Days',
+    answered: 'Answered',
+    primaryArchetype: 'Primary Career Archetype',
+    secondaryArchetype: 'Secondary Archetype',
+    ladderTitle: 'Recommended Career Ladder Progression Blueprint',
+    ladderSub: 'Based on your highest-scoring archetype, here is your 4-stage career ladder from Entry to Principal level:',
+    btnApplyMap: 'Send to Talent & Career Map',
+    alertMapped: 'Assessment & Career Ladder recommendations saved to your Talent Map!',
+    alertNoAct: 'Please enter an activity first.',
+    confirmReset: 'Clear all saved data? This action cannot be undone.',
+    logEmpty: 'No entries yet. Log your first activity tonight!',
+    logSummary: 'Total {n} logs · Energizers: {p} · Drainers: {m}',
+    fbStats: 'Recurring Strength Keywords: ',
+    fbHint: 'Add keywords above to automatically highlight overlapping strengths.',
+    ciThree: '3-Circle Sweet Spot (Core Alignment): ',
+    ciTwo: '2-Circle Overlap (High Potential): ',
+    scVerdictHigh: 'Core Talent · Ideal primary career track',
+    scVerdictMid: 'High Potential · Validate via real projects',
+    scVerdictLow: 'Hobby / Interest · Keep for enjoyment',
+    scRank: 'Ranked Candidates: ',
+    exDone: 'Completed {n}/30 days',
+    planTotal: 'Overall Progress',
+    planWeeks: [
+      ['Week 1: Gather Clues', ['Start the Daily Energy Log', 'List "Effortless Excellence" tasks', 'Complete childhood roots reflection', 'Request feedback from 5 people']],
+      ['Weeks 2–4: Focus & Test', ['Complete the 36-Q Career Ladder Test', 'Map your 3-Circle intersections', 'Launch a 30-Day Micro-Experiment']],
+      ['Weeks 5–8: Validate & Score', ['Complete 30-day experiment review', 'Score candidates via 4-Criteria Matrix', 'Interview a senior professional on your target ladder']],
+      ['Weeks 9–12: Build Blueprint', ['Finalize your Talent & Career Map', 'Define skill gaps for the next ladder rung', 'Schedule a 6-month review']]
+    ]
+  },
+  nl: {
+    appTitle: 'Ontdek Je Kerntalent & Carrièreladder',
+    appSub: 'Talentontdekking & Carrière-ontwikkeling · Gegevens worden lokaal opgeslagen',
+    navHome: 'Start', navQuiz: '★ 36-Vragen Carrièreladdertest', navEnergy: '① Energielogboek',
+    navEasy: '② Moeiteloos & Jeugd', navFb: '③ 5-Personen Feedback', navCircles: '④ Drie Cirkels',
+    navScore: '⑤ 4-Criteria Score', navExp: '⑥ 30-Dagen Experiment', navPlan: '⑦ 90-Dagen Plan', navMap: '⑧ Talent- & Carrièrekaart',
+    homeTitle: 'Welkom bij de Talent & Carrièreladder Verkenner',
+    homeIntro: 'Je mist geen talent—je hebt alleen een gestructureerde methode nodig om je natuurlijke kracht te herkennen en je groeipad uit te stippelen. Deze tool combineert een <strong>36-Vragen Carrièreladder Assessment</strong> met praktische oefeningen om je pad van starter tot expert te bepalen.',
+    homeVerse: '“Ik loof U omdat ik ontzagwekkend en wonderlijk gemaakt ben.” — Psalm 139:14',
+    homeTip: '<strong>Aanbevolen volgorde:</strong> Begin met de <b>36-Vragen Carrièreladdertest</b> voor jouw talentprofiel en carrièreladder-advies, en valideer dit via stappen ①–⑧. Alle gegevens blijven privé in je browser.',
+    btnStartQuiz: 'Start 36-Vragen Test →', btnExport: 'Exporteer Back-up (JSON)', btnImport: 'Importeer Back-up',
+    btnPrintAll: 'Alles Afdrukken', btnReset: 'Gegevens Wissen', btnClearQuiz: 'Test Resetten',
+    quizTitle: '36-Vragen Talent & Carrièreladder Assessment',
+    quizDesc: 'Beoordeel elke stelling eerlijk: <strong>1 = Helemaal oneens</strong>, <strong>2 = Oneens</strong>, <strong>3 = Neutraal</strong>, <strong>4 = Eens</strong>, <strong>5 = Helemaal eens</strong>. Na 36 vragen ontvang je jouw carrière-archetype en een carrièreladder op 4 niveaus.',
+    enTitle: '① Dagelijks Energielogboek', enDesc: 'Noteer elke avond 5 minuten: wat gaf je energie (+) en wat kostte energie (-)? Na twee weken worden patronen zichtbaar.',
+    lblDate: 'Datum', lblAct: 'Activiteit / Taak', lblFeel: 'Energie-impact', lblFb: 'Resultaat of Feedback',
+    optPlus: '＋ Geeft energie (Opladen)', optZero: '○ Neutraal', optMinus: '－ Kost veel energie (Leeglopen)',
+    btnAdd: 'Toevoegen', thDate: 'Datum', thAct: 'Activiteit', thFeel: 'Energie', thFb: 'Feedback', btnDel: 'Verwijderen',
+    eaTitle: '② "Moeiteloos Goed" & Vroege Interessesporen',
+    eaQ1: 'Welke dingen gaan jou makkelijk af, terwijl anderen ze moeilijk vinden?',
+    eaQ2: 'Waar hield je je tussen je 6e en 12e jaar vanzelf mee bezig als niemand iets van je vroeg?',
+    eaVerse: '“Voordat Ik u in de moederschoot vormde, heb Ik u gekend.” — Jeremia 1:5',
+    fbTitle: '③ Feedback van Vijf Personen',
+    fbDesc: 'Vraag vijf mensen uit verschillende kringen (collega, mentor, vriend, familie) deze drie vragen en noteer de kernwoorden.',
+    fbWho: 'Persoon #{n} (bijv. Leidinggevende / Collega / Vriend)',
+    fbQs: ['Wat zie jij als mijn grootste natuurlijke kracht?', 'Voor welk soort probleem zou je specifiek mijn hulp inschakelen?', 'Wanneer zie je mij het meest "op mijn best"?'],
+    fbKw: 'Kernwoorden (gescheiden door komma’s)',
+    ciTitle: '④ De Drie Cirkels: Passie · Kracht · Waarde',
+    ciDesc: 'Noteer één item per regel. Gebruik exact dezelfde termen (bijv. "Data-analyse") zodat overlappingen automatisch worden herkend.',
+    ciL1: 'Wat ik graag doe (Passie)', ciL2: 'Waar ik goed in ben (Kracht)', ciL3: 'Wat anderen nodig hebben (Waarde)',
+    scTitle: '⑤ 4-Criteria Validatiematrix', scDesc: 'Voeg opties toe en scoor elk op 4 criteria (1–5). 16+ = Kerntalent; 12–15 = Hoog potentieel.',
+    scDims: [['like', 'Plezier'], ['good', 'Aanleg'], ['keep', 'Volhouden'], ['use', 'Nut']],
+    exTitle: '⑥ 30-Dagen Micro-Experiment', exDesc: 'Kies één richting en oefen 30 dagen lang dagelijks 20–30 minuten.',
+    exName: 'Onderwerp Experiment', exStart: 'Startdatum', exCheck: '30-Dagen Voortgang',
+    exR1: 'Evaluatie 1: Wil ik hiermee doorgaan? Waarom?', exR2: 'Evaluatie 2: Welke concrete vooruitgang heb ik geboekt?', exR3: 'Evaluatie 3: Welke reacties kreeg ik van anderen?',
+    plTitle: '⑦ 90-Dagen Talent- & Carrièreplan',
+    mpTitle: '⑧ Mijn Talent- & Carrièreladder Blauwdruk',
+    mpDesc: 'Klik op "Automatisch Genereren" om je testresultaten, carrièreladder en actiepunten samen te voegen.',
+    btnAutoMap: 'Automatisch Genereren', btnPrintMap: 'Kaart Afdrukken',
+    mpMain: 'Primair Carrière-Archetype / Kerntalenten', mpSub: 'Secundair Archetype / Ondersteunende Vaardigheden',
+    mpDirs: 'Beoogde Carrièreladder & Focusrichtingen', mpActs: 'Top 3 Concrete Acties voor de Komende 90 Dagen',
+    answered: 'Beantwoord',
+    primaryArchetype: 'Primair Carrière-Archetype',
+    secondaryArchetype: 'Secundair Archetype',
+    ladderTitle: 'Aanbevolen Carrièreladder Groeipad',
+    ladderSub: 'Op basis van jouw hoogst scorende archetype is dit jouw groeitraject in 4 niveaus:',
+    btnApplyMap: 'Zet in Talent- & Carrièrekaart',
+    alertMapped: 'Testresultaten en carrièreladder-advies zijn opgeslagen op je kaart!',
+    alertNoAct: 'Vul eerst een activiteit in.',
+    confirmReset: 'Alle opgeslagen gegevens wissen? Dit kan niet ongedaan worden gemaakt.',
+    logEmpty: 'Nog geen vermeldingen. Begin vanavond met je eerste notitie!',
+    logSummary: 'Totaal {n} items · Energiegevers: {p} · Energievreters: {m}',
+    fbStats: 'Terugkerende Kernwoorden: ',
+    fbHint: 'Vul kernwoorden in om overlappingen automatisch zichtbaar te maken.',
+    ciThree: '3-Cirkel Overlap (Kernkracht): ',
+    ciTwo: '2-Cirkel Overlap (Hoog Potentieel): ',
+    scVerdictHigh: 'Kerntalent · Sterke basis voor hoofdcarrière',
+    scVerdictMid: 'Hoog Potentieel · Test verder in de praktijk',
+    scVerdictLow: 'Hobby / Interesse · Behoud voor plezier',
+    scRank: 'Ranglijst: ',
+    exDone: '{n}/30 dagen voltooid',
+    planTotal: 'Totale Voortgang',
+    planWeeks: [
+      ['Week 1: Sporen Verzamelen', ['Start het Dagelijks Energielogboek', 'Noteer "Moeiteloos Goed" taken', 'Voltooi jeugdreflectie', 'Vraag 5 mensen om feedback']],
+      ['Week 2–4: Focussen & Testen', ['Voltooi de 36-Vragen Carrièreladdertest', 'Breng de 3-Cirkel overlap in kaart', 'Start een 30-Dagen Micro-Experiment']],
+      ['Week 5–8: Valideren & Scoren', ['Evalueer het 30-dagen experiment', 'Beoordeel richtingen met 4-Criteria Score', 'Spreek iemand hoger op jouw carrièreladder']],
+      ['Week 9–12: Blauwdruk Maken', ['Stel je Talent- & Carrièrekaart op', 'Bepaal welke vaardigheden nodig zijn voor de volgende trede', 'Plan een evaluatie over 6 maanden']]
+    ]
+  }
+};
+
+/* ==================== 36-QUESTION CAREER LADDER DATA (6 ARCHETYPES x 6 QUESTIONS) ==================== */
+const ARCHETYPES = [
+  {
+    id: 'builder',
+    name: { zh: '构建与工程型 (Systems & Engineering)', en: 'Systems & Technical Builder', nl: 'Systeem- & Technisch Bouwer' },
+    questions: {
+      zh: [
+        '我喜欢拆解复杂系统，弄清楚每个部件是如何协同运作的。',
+        '面对重复性工作时，我总想设计一个工具或流程来自动化解决。',
+        '我享受从零开始搭建一个稳定、可运行的软件、模型或实物结构。',
+        '解决深层次的技术故障或逻辑漏洞会让我感到极大的成就感。',
+        '相比于空泛讨论，我更倾向于用原型、代码或数据验证想法。',
+        '我能长时间保持专注，打磨技术细节直到系统达到高可靠性。'
+      ],
+      en: [
+        'I enjoy dissecting complex systems to understand how every component interacts.',
+        'When facing repetitive tasks, I naturally look for ways to automate or streamline them.',
+        'I get deep satisfaction from building reliable tools, code, or physical structures from scratch.',
+        'Debugging tough technical issues or logical flaws energizes rather than frustrates me.',
+        'I prefer validating ideas with working prototypes and technical proof over abstract talk.',
+        'I can focus deeply for long stretches to refine technical details until a system is rock-solid.'
+      ],
+      nl: [
+        'Ik ontleed graag complexe systemen om te begrijpen hoe alle onderdelen samenwerken.',
+        'Bij repetitief werk zoek ik direct naar manieren om het proces te automatiseren of te versnellen.',
+        'Ik haal veel voldoening uit het vanaf nul opbouwen van betrouwbare tools, software of constructies.',
+        'Het oplossen van lastige technische storingen of logische fouten geeft mij juist energie.',
+        'Ik bewijs ideeën liever met een werkend prototype dan met lange theoretische discussies.',
+        'Ik kan me langdurig concentreren om technische details te verfijnen tot alles vlekkeloos werkt.'
+      ]
+    },
+    ladder: {
+      zh: [
+        { lvl: 'L1 · 入门阶梯 (Entry)', role: '初级工程师 / 技术实施专员', desc: '掌握核心工具栈与开发规范，能够独立完成明确模块的实现与测试。' },
+        { lvl: 'L2 · 进阶阶梯 (Mid)', role: '高级工程师 / 系统开发专家', desc: '主导子系统设计，优化性能瓶颈，具备独立解决复杂生产问题的能力。' },
+        { lvl: 'L3 · 高阶阶梯 (Senior)', role: '技术负责人 / 资深架构师', desc: '设计跨团队核心架构，制定技术标准并指导中初级成员提升工程质量。' },
+        { lvl: 'L4 · 专家与领导阶梯 (Principal/VP)', role: '首席架构师 / 工程副总裁 (VP Eng)', desc: '定义多年期技术愿景，平衡商业战略与技术演进，驱动组织级技术创新。' }
+      ],
+      en: [
+        { lvl: 'L1 · Entry Rung', role: 'Junior Engineer / Implementation Specialist', desc: 'Master core tools, write clean modular code/designs, and deliver well-scoped tasks reliably.' },
+        { lvl: 'L2 · Mid Rung', role: 'Senior Engineer / Systems Specialist', desc: 'Own end-to-end subsystems, optimize performance, and resolve ambiguous technical bottlenecks.' },
+        { lvl: 'L3 · Senior Rung', role: 'Tech Lead / Staff Architect', desc: 'Design cross-team architectures, set engineering standards, and mentor junior builders.' },
+        { lvl: 'L4 · Principal / Exec Rung', role: 'Principal Architect / VP of Engineering', desc: 'Shape multi-year technical strategy, align architecture with business scale, and lead org-wide innovation.' }
+      ],
+      nl: [
+        { lvl: 'L1 · Instapniveau', role: 'Junior Engineer / Technisch Specialist', desc: 'Beheers kerntools en bouw betrouwbaar afgebakende modules volgens vaste standaarden.' },
+        { lvl: 'L2 · Medior Niveau', role: 'Senior Engineer / Systeemontwikkelaar', desc: 'Beheer complete deelsystemen, optimaliseer prestaties en los complexe knelpunten zelfstandig op.' },
+        { lvl: 'L3 · Senior Niveau', role: 'Tech Lead / Software Architect', desc: 'Ontwerp teamoverstijgende architecturen, bepaal kwaliteitsnormen en begeleid andere bouwers.' },
+        { lvl: 'L4 · Principal / Directie', role: 'Principal Architect / VP Engineering', desc: 'Bepaal de meerjarige technische visie en verbind schaalbare technologie met bedrijfsstrategie.' }
+      ]
+    }
+  },
+  {
+    id: 'strategist',
+    name: { zh: '分析与战略洞察型 (Data & Strategy)', en: 'Analytical & Strategic Thinker', nl: 'Analytisch & Strategisch Denker' },
+    questions: {
+      zh: [
+        '做决定前，我习惯先收集事实、数据和多方证据进行客观对比。',
+        '我能敏锐地从混乱的信息或数字中发现隐藏的规律与因果关系。',
+        '我喜欢研究商业模式、行业趋势或博弈策略，推演未来的多种可能。',
+        '别人容易被情绪影响时，我通常能保持冷静，用框架拆解问题本质。',
+        '我经常思考“如何用更少的资源撬动更大的产出（杠杆效应）”。',
+        '在规划长期目标时，我擅长识别关键风险点并制定备选方案。'
+      ],
+      en: [
+        'Before making decisions, I instinctively gather data, evidence, and objective comparisons.',
+        'I easily spot hidden patterns, trends, and root causes inside messy information.',
+        'I enjoy analyzing business models, market shifts, and second-order consequences.',
+        'When others react emotionally, I stay calm and break problems down using structured frameworks.',
+        'I constantly look for high-leverage ways to achieve bigger impact with fewer resources.',
+        'When planning ahead, I naturally anticipate key risks and design contingency paths.'
+      ],
+      nl: [
+        'Voordat ik beslissingen neem, verzamel ik eerst feiten, data en objectieve vergelijkingen.',
+        'Ik herken snel verborgen patronen en oorzaak-gevolgrelaties in complexe informatie.',
+        'Ik analyseer graag verdienmodellen, markttrends en langetermijngevolgen.',
+        'Waar anderen emotioneel reageren, blijf ik kalm en ontleed ik het probleem gestructureerd.',
+        'Ik zoek voortdurend naar slimme hefbomen om met minder middelen meer impact te maken.',
+        'Bij langetermijnplannen voorzie ik snel risico’s en bedenk ik alternatieve scenario’s.'
+      ]
+    },
+    ladder: {
+      zh: [
+        { lvl: 'L1 · 入门阶梯 (Entry)', role: '商业/数据分析师 · 咨询助理', desc: '熟练运用SQL/Excel/BI工具清洗数据，输出清晰准确的业务分析报表。' },
+        { lvl: 'L2 · 进阶阶梯 (Mid)', role: '高级商业分析师 / 策略运营专家', desc: '独立诊断业务增长与效率问题，构建预测模型并推动跨部门策略落地。' },
+        { lvl: 'L3 · 高阶阶梯 (Senior)', role: '战略规划总监 / 首席数据科学家', desc: '主导新市场进入、定价与资本配置决策，为高管提供核心经营洞察。' },
+        { lvl: 'L4 · 专家与领导阶梯 (Principal/Exec)', role: '首席战略官 (CSO) / 合伙人 / CFO', desc: '掌舵企业长期竞争壁垒、并购整合与商业模式转型，引领组织基业长青。' }
+      ],
+      en: [
+        { lvl: 'L1 · Entry Rung', role: 'Business / Data Analyst · Associate Consultant', desc: 'Master analytical tools to clean data, build dashboards, and deliver accurate diagnostic reports.' },
+        { lvl: 'L2 · Mid Rung', role: 'Senior Strategy Analyst / Ops Strategist', desc: 'Diagnose growth bottlenecks, build forecasting models, and drive cross-functional initiatives.' },
+        { lvl: 'L3 · Senior Rung', role: 'Director of Strategy / Lead Data Scientist', desc: 'Lead market-entry, pricing, and resource allocation decisions for executive leadership.' },
+        { lvl: 'L4 · Principal / Exec Rung', role: 'Chief Strategy Officer (CSO) / Managing Partner', desc: 'Define long-term competitive moats, M&A strategy, and enterprise-wide business transformation.' }
+      ],
+      nl: [
+        { lvl: 'L1 · Instapniveau', role: 'Business / Data Analist · Junior Consultant', desc: 'Beheers analysetools om data te structureren en heldere rapportages op te leveren.' },
+        { lvl: 'L2 · Medior Niveau', role: 'Senior Strategisch Analist / Business Partner', desc: 'Analyseer groeikansen, bouw prognosemodellen en begeleid datagedreven verbeteringen.' },
+        { lvl: 'L3 · Senior Niveau', role: 'Directeur Strategie / Lead Data Scientist', desc: 'Adviseer de directie over marktuitbreiding, prijsstrategie en kapitaalallocatie.' },
+        { lvl: 'L4 · Principal / Directie', role: 'Chief Strategy Officer (CSO) / Partner', desc: 'Bepaal de langetermijnpositie, overnames en transformatie van de gehele organisatie.' }
+      ]
+    }
+  },
+  {
+    id: 'creator',
+    name: { zh: '产品创造与设计型 (Product & Creative)', en: 'Product & Creative Innovator', nl: 'Product- & Creatief Vernieuwer' },
+    questions: {
+      zh: [
+        '我经常对日常产品或体验产生“如果这样改会更好用”的直觉灵感。',
+        '我对视觉美感、文案表达或用户交互的细节有着天生的敏感度。',
+        '我喜欢把抽象的理念转化为看得见、摸得着的创意作品或产品原型。',
+        '在没有标准答案的开放性任务中，我反而觉得如鱼得水、创意泉涌。',
+        '我善于站在用户或受众的视角体验流程，敏锐捕捉痛点与惊喜点。',
+        '看到自己构思的产品或内容被大众喜爱并传播，是我最大的动力。'
+      ],
+      en: [
+        'I constantly notice everyday products or experiences and imagine how to redesign them better.',
+        'I have a natural sensitivity to visual aesthetics, storytelling, and user-experience details.',
+        'I love turning abstract concepts into tangible prototypes, designs, or creative works.',
+        'Open-ended challenges without a single right answer spark my best ideas and energy.',
+        'I effortlessly step into the user’s shoes to spot friction points and moments of delight.',
+        'Seeing something I envisioned used and loved by people is my strongest motivator.'
+      ],
+      nl: [
+        'Ik zie bij dagelijkse producten of diensten direct hoe het gebruiksvriendelijker kan.',
+        'Ik heb een scherp oog voor vormgeving, verhalen vertellen en gebruikerservaring (UX).',
+        'Ik vertaal abstracte ideeën graag naar tastbare ontwerpen, concepten of prototypes.',
+        'Open vraagstukken zonder vast antwoord geven mij juist creatieve vrijheid en energie.',
+        'Ik verplaats me moeiteloos in de gebruiker om knelpunten en kansen te ontdekken.',
+        'Zien dat mijn ontwerp of creatie mensen raakt en helpt, geeft mij de meeste voldoening.'
+      ]
+    },
+    ladder: {
+      zh: [
+        { lvl: 'L1 · 入门阶梯 (Entry)', role: '助理产品经理 / UI·UX设计师 / 内容创作者', desc: '完成用户调研、线框原型与视觉输出，精准传达产品价值与用户体验。' },
+        { lvl: 'L2 · 进阶阶梯 (Mid)', role: '产品经理 / 资深体验设计师 / 创意策划', desc: '独立负责完整产品线或品牌战役，用数据与用户反馈驱动产品快速迭代。' },
+        { lvl: 'L3 · 高阶阶梯 (Senior)', role: '产品总监 / 设计负责人 (Head of Design)', desc: '定义产品矩阵与品牌美学体系，挖掘从0到1的创新增长曲线。' },
+        { lvl: 'L4 · 专家与领导阶梯 (Principal/Exec)', role: '首席产品官 (CPO) / 创意合伙人', desc: '引领行业级产品创新范式，塑造具有持久影响力的国民级产品与品牌。' }
+      ],
+      en: [
+        { lvl: 'L1 · Entry Rung', role: 'Associate PM / UI·UX Designer / Content Creator', desc: 'Conduct user research, craft wireframes/assets, and ship intuitive user-facing features.' },
+        { lvl: 'L2 · Mid Rung', role: 'Product Manager / Senior Experience Designer', desc: 'Own a full product line or campaign, iterating rapidly via user insights and metrics.' },
+        { lvl: 'L3 · Senior Rung', role: 'Director of Product / Head of Design', desc: 'Define multi-product vision, design systems, and 0-to-1 innovation bets.' },
+        { lvl: 'L4 · Principal / Exec Rung', role: 'Chief Product Officer (CPO) / Creative Founder', desc: 'Set category-defining product standards and build iconic brands with lasting cultural impact.' }
+      ],
+      nl: [
+        { lvl: 'L1 · Instapniveau', role: 'Junior Product Manager / UX Designer / Creator', desc: 'Doe gebruikersonderzoek, maak prototypes en lever gebruiksvriendelijke functionaliteiten op.' },
+        { lvl: 'L2 · Medior Niveau', role: 'Product Manager / Senior UX Designer', desc: 'Beheer een volledige productlijn en verbeter deze continu op basis van gebruikersfeedback.' },
+        { lvl: 'L3 · Senior Niveau', role: 'Product Director / Head of Design', desc: 'Bepaal de productvisie, designsystemen en leid nieuwe 0-naar-1 innovaties.' },
+        { lvl: 'L4 · Principal / Directie', role: 'Chief Product Officer (CPO) / Creative Director', desc: 'Zet nieuwe marktstandaarden neer en bouw toonaangevende producten en merken.' }
+      ]
+    }
+  },
+  {
+    id: 'leader',
+    name: { zh: '组织协调与领导型 (Leadership & Execution)', en: 'Organizational Leader & Executor', nl: 'Organisatorisch Leider & Uitvoerder' },
+    questions: {
+      zh: [
+        '在团队陷入混乱或停滞时，我常自然站出来理清分工、推动进度。',
+        '我擅长把宏大的目标拆解为清晰的里程碑、时间表和责任人。',
+        '我喜欢协调不同背景的人达成共识，让团队合力大于个人之和。',
+        '面对突发危机或紧迫截止日期，我能保持镇定并果断做出取舍。',
+        '我关注团队成员的成长与士气，乐于通过授权和激励激发他人潜能。',
+        '看到一个复杂项目在我的统筹下如期高质量交付，我非常有成就感。'
+      ],
+      en: [
+        'When a group stalls or gets chaotic, I naturally step up to clarify roles and drive momentum.',
+        'I excel at breaking ambitious goals into clear milestones, timelines, and owners.',
+        'I enjoy aligning diverse stakeholders toward a shared goal so the team outperforms.',
+        'Under tight deadlines or sudden crises, I stay composed and make decisive trade-offs.',
+        'I care deeply about team morale and love unlocking others’ potential through coaching.',
+        'Delivering a complex, high-stakes project on time under my coordination thrills me.'
+      ],
+      nl: [
+        'Als een groep vastloopt, neem ik vanzelf het voortouw om rollen te verdelen en vaart te maken.',
+        'Ik ben sterk in het opdelen van grote doelen in heldere mijlpalen en verantwoordelijkheden.',
+        'Ik breng graag mensen met verschillende achtergronden op één lijn voor een gezamenlijk resultaat.',
+        'Onder tijdsdruk of bij onverwachte tegenslagen blijf ik kalm en hak ik knopen door.',
+        'Ik stimuleer de groei en motivatie van teamleden door vertrouwen en duidelijke richting te geven.',
+        'Een complex project onder mijn leiding succesvol afronden geeft mij enorme voldoening.'
+      ]
+    },
+    ladder: {
+      zh: [
+        { lvl: 'L1 · 入门阶梯 (Entry)', role: '项目协调员 / 运营专员 / 管培生', desc: '确保任务跟进、跨部门沟通与会议纪要高效闭环，积累一线业务经验。' },
+        { lvl: 'L2 · 进阶阶梯 (Mid)', role: '项目经理 (PM) / 团队主管 / 业务运营经理', desc: '独立统筹跨职能团队交付大型项目，优化运营SOP并管理小组绩效。' },
+        { lvl: 'L3 · 高阶阶梯 (Senior)', role: '项目集总监 (PgM) / 事业部负责人', desc: '管理多个业务单元与管理者，制定年度预算与OKR，对营收与交付结果负责。' },
+        { lvl: 'L4 · 专家与领导阶梯 (Principal/Exec)', role: '首席运营官 (COO) / 总经理 (GM)', desc: '构建高绩效组织文化与管理体系，带领全公司实现规模化扩张与卓越运营。' }
+      ],
+      en: [
+        { lvl: 'L1 · Entry Rung', role: 'Project Coordinator / Operations Associate', desc: 'Keep deliverables on track, facilitate clear communication, and master operational workflows.' },
+        { lvl: 'L2 · Mid Rung', role: 'Project Manager / Team Lead / Ops Manager', desc: 'Lead cross-functional teams to ship major initiatives and coach direct reports.' },
+        { lvl: 'L3 · Senior Rung', role: 'Program Director / Business Unit Head', desc: 'Manage multiple teams and budgets, set quarterly OKRs, and own P&L or delivery outcomes.' },
+        { lvl: 'L4 · Principal / Exec Rung', role: 'Chief Operating Officer (COO) / General Manager', desc: 'Scale organizational culture, executive alignment, and operational excellence across the enterprise.' }
+      ],
+      nl: [
+        { lvl: 'L1 · Instapniveau', role: 'Projectcoördinator / Operations Medewerker', desc: 'Bewaak deadlines, stroomlijn communicatie en leer de kernprocessen van binnenuit kennen.' },
+        { lvl: 'L2 · Medior Niveau', role: 'Projectmanager / Teamleider / Operations Manager', desc: 'Stuur multidisciplinaire teams aan bij grote projecten en coach teamleden.' },
+        { lvl: 'L3 · Senior Niveau', role: 'Programmadirecteur / Business Unit Manager', desc: 'Beheer meerdere teams en budgetten, bepaal doelstellingen en draag eindverantwoordelijkheid.' },
+        { lvl: 'L4 · Principal / Directie', role: 'Chief Operating Officer (COO) / Algemeen Directeur', desc: 'Bouw een schaalbare organisatiecultuur en leid de gehele operatie naar duurzame groei.' }
+      ]
+    }
+  },
+  {
+    id: 'connector',
+    name: { zh: '沟通影响与商业拓展型 (Influence & Growth)', en: 'Communicator & Growth Catalyst', nl: 'Communicator & Commercieel Verbinder' },
+    questions: {
+      zh: [
+        '我喜欢结识新朋友，并能迅速与陌生人建立信任与轻松的对话。',
+        '我擅长用清晰、有感染力的语言演讲、谈判或说服他人接受新观点。',
+        '我能敏锐察觉对方的核心诉求，找到双方共赢的合作切入点。',
+        '在公开表达、路演或商业洽谈中，我通常越讲越有状态。',
+        '我乐于连接不同圈子的人脉与资源，促成原本不会发生的合作。',
+        '面对拒绝或阻力时，我能迅速调整沟通策略，保持积极的行动力。'
+      ],
+      en: [
+        'I enjoy meeting new people and quickly build rapport and trust in conversations.',
+        'I excel at presenting, negotiating, and persuading others with clear, compelling stories.',
+        'I quickly read what the other side truly needs and craft win-win partnerships.',
+        'Public speaking, pitching, or high-stakes negotiations energize me.',
+        'I love connecting people across different networks to spark new collaborations.',
+        'When facing rejection or pushback, I adapt my message quickly and stay resilient.'
+      ],
+      nl: [
+        'Ik ontmoet graag nieuwe mensen en bouw snel vertrouwen op in gesprekken.',
+        'Ik ben sterk in presenteren, onderhandelen en anderen overtuigen met een helder verhaal.',
+        'Ik voel scherp aan wat de andere partij nodig heeft en creëer win-winsamenwerkingen.',
+        'Spreken in het openbaar, pitchen of onderhandelen geeft mij juist extra energie.',
+        'Ik verbind graag mensen en netwerken met elkaar om nieuwe kansen te laten ontstaan.',
+        'Bij weerstand of afwijzing pas ik mijn aanpak snel aan en blijf ik positief doorzetten.'
+      ]
+    },
+    ladder: {
+      zh: [
+        { lvl: 'L1 · 入门阶梯 (Entry)', role: '客户开发专员 (SDR) / 市场与公关专员', desc: '掌握沟通话术与品牌传播渠道，高效触达潜在客户并建立初步合作关系。' },
+        { lvl: 'L2 · 进阶阶梯 (Mid)', role: '大客户经理 (AE) / 品牌市场经理 / 商务拓展', desc: '独立主导复杂商业谈判、核心渠道合作与市场增长战役，直接创造营收。' },
+        { lvl: 'L3 · 高阶阶梯 (Senior)', role: '销售与商务总监 / 市场增长负责人', desc: '搭建商业化团队与渠道生态，制定大客户战略与品牌市场扩张打法。' },
+        { lvl: 'L4 · 专家与领导阶梯 (Principal/Exec)', role: '首席营收官 (CRO) / 首席市场官 (CMO)', desc: '掌管企业全球商业版图、战略联盟与品牌影响力，驱动公司指数级增长。' }
+      ],
+      en: [
+        { lvl: 'L1 · Entry Rung', role: 'Business Development Rep / Marketing & PR Associate', desc: 'Master outreach, brand messaging, and relationship-building to generate early pipeline.' },
+        { lvl: 'L2 · Mid Rung', role: 'Account Executive / Partnerships & Brand Manager', desc: 'Lead complex negotiations, close key deals, and execute high-ROI growth campaigns.' },
+        { lvl: 'L3 · Senior Rung', role: 'Director of Sales & BD / Head of Growth', desc: 'Build high-performing commercial teams, channel ecosystems, and enterprise go-to-market plans.' },
+        { lvl: 'L4 · Principal / Exec Rung', role: 'Chief Revenue Officer (CRO) / Chief Marketing Officer', desc: 'Own global revenue engine, strategic alliances, and market-leading brand positioning.' }
+      ],
+      nl: [
+        { lvl: 'L1 · Instapniveau', role: 'Business Development Rep / Marketing & PR Specialist', desc: 'Beheers klantbenadering en merkcommunicatie om nieuwe relaties en kansen op te bouwen.' },
+        { lvl: 'L2 · Medior Niveau', role: 'Account Executive / Partnerships & Brand Manager', desc: 'Leid onderhandelingen, sluit belangrijke deals en zet succesvolle groeicampagnes op.' },
+        { lvl: 'L3 · Senior Niveau', role: 'Sales & BD Director / Head of Growth', desc: 'Bouw commerciële teams en partnernetwerken uit en bepaal de marktstrategie.' },
+        { lvl: 'L4 · Principal / Directie', role: 'Chief Revenue Officer (CRO) / CMO', desc: 'Stuur de wereldwijde omzetgroei, strategische allianties en merkpositie aan.' }
+      ]
+    }
+  },
+  {
+    id: 'mentor',
+    name: { zh: '赋能陪伴与人才培育型 (People & Coaching)', en: 'People Mentor & Culture Builder', nl: 'Mensgerichte Coach & Cultuurbouwer' },
+    questions: {
+      zh: [
+        '朋友或同事遇到困惑时，经常愿意向我倾诉，我也善于倾听并共情。',
+        '看到别人因为我的建议、教学或鼓励而取得突破，比我自己获奖还开心。',
+        '我能敏锐地发现每个人身上独特的闪光点，并知道如何鼓励他们发挥出来。',
+        '我擅长把复杂的知识用通俗易懂、循序渐进的方式讲解给别人听。',
+        '我非常重视团队的心理安全感与价值观凝聚力，愿意化解人际摩擦。',
+        '我乐于长期陪伴他人成长，在教育、咨询、HR或社群领域充满热情。'
+      ],
+      en: [
+        'Friends and colleagues naturally confide in me, and I listen with genuine empathy.',
+        'Seeing someone succeed thanks to my coaching or teaching brings me immense joy.',
+        'I quickly spot each person’s unique strengths and know how to help them shine.',
+        'I excel at breaking down complex ideas into clear, patient, step-by-step explanations.',
+        'I care deeply about psychological safety, team culture, and resolving interpersonal friction.',
+        'I love investing in long-term human growth through mentoring, education, HR, or community.'
+      ],
+      nl: [
+        'Vrienden en collega’s nemen mij snel in vertrouwen omdat ik oprecht en empathisch luister.',
+        'Iemand zien groeien dankzij mijn begeleiding of uitleg geeft mij enorm veel vreugde.',
+        'Ik herken snel de unieke talenten van anderen en weet hoe ik ze kan aanmoedigen.',
+        'Ik leg ingewikkelde onderwerpen graag geduldig en stap voor stap begrijpelijk uit.',
+        'Ik hecht veel waarde aan psychologische veiligheid, teamcultuur en goede onderlinge relaties.',
+        'Ik investeer graag op lange termijn in de ontwikkeling van mensen via coaching, onderwijs of HR.'
+      ]
+    },
+    ladder: {
+      zh: [
+        { lvl: 'L1 · 入门阶梯 (Entry)', role: '人力资源专员 / 培训助教 / 客户成功专员', desc: '倾听员工与用户需求，提供温暖专业的支持、入职引导与基础培训服务。' },
+        { lvl: 'L2 · 进阶阶梯 (Mid)', role: 'HRBP / 组织发展专家 / 资深讲师与顾问', desc: '诊断团队人才梯队与文化痛点，设计核心培养项目并为管理者提供教练辅导。' },
+        { lvl: 'L3 · 高阶阶梯 (Senior)', role: '人才与组织发展总监 / 学院负责人', desc: '构建全公司人才选育用留体系与领导力学院，塑造高凝聚力的组织文化。' },
+        { lvl: 'L4 · 专家与领导阶梯 (Principal/Exec)', role: '首席人才官 (CPO/CHRO) / 资深高管教练', desc: '作为CEO核心战略伙伴，引领组织变革、高管团队建设与长期人才战略。' }
+      ],
+      en: [
+        { lvl: 'L1 · Entry Rung', role: 'HR Specialist / Training Facilitator / Customer Success', desc: 'Support people empathetically through onboarding, training delivery, and client enablement.' },
+        { lvl: 'L2 · Mid Rung', role: 'HR Business Partner / L&D Specialist / Coach', desc: 'Diagnose team dynamics, design growth programs, and coach managers through challenges.' },
+        { lvl: 'L3 · Senior Rung', role: 'Director of People & Culture / Head of Academy', desc: 'Architect talent development systems, leadership academies, and thriving workplace culture.' },
+        { lvl: 'L4 · Principal / Exec Rung', role: 'Chief People Officer (CHRO) / Executive Coach', desc: 'Partner with the CEO on organizational transformation, executive succession, and people strategy.' }
+      ],
+      nl: [
+        { lvl: 'L1 · Instapniveau', role: 'HR Specialist / Trainer / Customer Success', desc: 'Begeleid mensen betrokken en professioneel bij onboarding, training en ondersteuning.' },
+        { lvl: 'L2 · Medior Niveau', role: 'HR Business Partner / L&D Specialist / Coach', desc: 'Analyseer teamdynamiek, ontwikkel leertrajecten en coach leidinggevenden.' },
+        { lvl: 'L3 · Senior Niveau', role: 'Directeur People & Culture / Head of Academy', desc: 'Ontwerp talentprogramma’s, leiderschapsontwikkeling en een sterke organisatiecultuur.' },
+        { lvl: 'L4 · Principal / Directie', role: 'Chief People Officer (CHRO) / Executive Coach', desc: 'Adviseer de directie over organisatieontwikkeling, leiderschap en langetermijn-talentbeleid.' }
+      ]
+    }
+  }
+];
+
+/* ==================== LANGUAGE & NAVIGATION ==================== */
+function setLang(lang) {
+  S.lang = lang;
+  save();
+  document.querySelectorAll('.lang-switch button').forEach(b => b.classList.remove('active'));
+  $('btn-' + lang).classList.add('active');
+  document.documentElement.lang = lang === 'zh' ? 'zh-CN' : lang;
+
+  const dict = I18N[lang];
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.dataset.i18n;
+    if (dict[key]) el.innerHTML = dict[key];
+  });
+
+  renderQuiz();
+  renderLog();
+  renderFb();
+  anaCircles();
+  renderCands();
+  renderExp();
+  renderPlan();
+}
+
+function switchTab(tabId) {
+  document.querySelectorAll('nav button, section').forEach(x => x.classList.remove('active'));
+  document.querySelector(`nav button[data-tab="${tabId}"]`).classList.add('active');
+  $(tabId).classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+document.querySelectorAll('nav button').forEach(b => b.onclick = () => switchTab(b.dataset.tab));
+
+function syncBinds() {
+  document.querySelectorAll('[data-bind]').forEach(el => { el.value = getP(el.dataset.bind) || ''; });
+}
+document.querySelectorAll('[data-bind]').forEach(el => {
+  el.addEventListener('input', () => {
+    setP(el.dataset.bind, el.value);
+    if (el.dataset.after) window[el.dataset.after]();
+  });
 });
 
-/* 通用输入绑定 */
-document.querySelectorAll('[data-bind]').forEach(el=>{
-  el.addEventListener('input',()=>{setP(el.dataset.bind,el.value);if(el.dataset.after)window[el.dataset.after]();});
-});
-
-/* ① 精力记录 */
-const FEEL={'+':'＋有劲','0':'一般','-':'－疲惫'};
-function addLog(){
-  const a=$('lgAct').value.trim();
-  if(!a){alert('请先填写“我做了什么”');return;}
-  S.log.push({d:$('lgDate').value,a:a,f:$('lgFeel').value,b:$('lgFb').value.trim()});
-  save();$('lgAct').value='';$('lgFb').value='';renderLog();
+/* ==================== 36-QUESTION CAREER LADDER ENGINE ==================== */
+function renderQuiz() {
+  const L = S.lang;
+  let html = '';
+  let qNum = 1;
+  // Interleave questions across all 6 archetypes (6 rounds x 6 archetypes = 36 questions)
+  for (let round = 0; round < 6; round++) {
+    ARCHETYPES.forEach((arch, aIdx) => {
+      const key = `${aIdx}_${round}`;
+      const val = S.quiz[key];
+      const qText = arch.questions[L][round];
+      html += `
+        <div class="q-item">
+          <div class="q-text"><strong>${qNum++}.</strong> ${esc(qText)}</div>
+          <div class="likert">
+            ${[1, 2, 3, 4, 5].map(n => `
+              <label>
+                <input type="radio" name="q_${key}" ${val == n ? 'checked' : ''} onchange="ansQuiz('${key}', ${n})">
+                ${n}
+              </label>
+            `).join('')}
+          </div>
+        </div>`;
+    });
+  }
+  $('qzBox').innerHTML = html;
+  anaQuiz();
 }
-function delLog(i){S.log.splice(i,1);save();renderLog();}
-function renderLog(){
-  $('lgBody').innerHTML=S.log.map((r,i)=>`<tr><td>${esc(r.d)}</td><td>${esc(r.a)}</td><td>${FEEL[r.f]}</td><td>${esc(r.b)}</td><td><button class="btn sec" onclick="delLog(${i})">删除</button></td></tr>`).join('')||'<tr><td colspan="5" class="muted">还没有记录，今晚就开始吧！</td></tr>';
-  const cnt=f=>{const c={};S.log.filter(r=>r.f===f).forEach(r=>c[r.a]=(c[r.a]||0)+1);return Object.entries(c).sort((x,y)=>y[1]-x[1]);};
-  const tags=arr=>arr.map(([k,n])=>`<span class="tag">${esc(k)}${n>1?' ×'+n:''}</span>`).join('')||'—';
-  $('lgSum').innerHTML=`共 ${S.log.length} 条记录<br><b>让你越做越有劲的事：</b>${tags(cnt('+'))}<br><b>让你疲惫的事：</b>${tags(cnt('-'))}<p class="muted">反复出现在“有劲”里的事，很可能藏着你的天赋线索。</p>`;
+
+function ansQuiz(key, val) {
+  S.quiz[key] = val;
+  save();
+  anaQuiz();
 }
 
-/* ③ 五人反馈 */
-const FBQ=['你觉得我最大的优点是什么？','有什么事，你会特别想找我帮忙？','你见过我什么时候特别“发光”？'];
-function renderFb(){
-  while(S.fb.length<5)S.fb.push({who:'',q1:'',q2:'',q3:'',kw:''});
-  $('fbBox').innerHTML=S.fb.map((r,i)=>`<div class="card"><label>第${i+1}位（如：妈妈 / 班主任 / 好友）</label><input type="text" value="${esc(r.who)}" oninput="upFb(${i},'who',this.value)">${FBQ.map((q,j)=>`<label>${q}</label><textarea oninput="upFb(${i},'q${j+1}',this.value)">${esc(r['q'+(j+1)])}</textarea>`).join('')}<label>从回答中提炼的关键词（用逗号分隔）</label><input type="text" value="${esc(r.kw)}" placeholder="如：耐心，会讲解，有条理" oninput="upFb(${i},'kw',this.value)"></div>`).join('');
+function clearQuiz() {
+  S.quiz = {};
+  save();
+  renderQuiz();
+}
+
+function getQuizResults() {
+  const L = S.lang;
+  return ARCHETYPES.map((arch, aIdx) => {
+    let sum = 0;
+    for (let r = 0; r < 6; r++) sum += (S.quiz[`${aIdx}_${r}`] || 0);
+    return {
+      id: arch.id,
+      name: arch.name[L],
+      score: sum,
+      ladder: arch.ladder[L]
+    };
+  }).sort((a, b) => b.score - a.score);
+}
+
+function anaQuiz() {
+  const dict = I18N[S.lang];
+  const answered = Object.keys(S.quiz).length;
+  $('qzCountText').textContent = `${dict.answered}: ${answered} / 36`;
+  $('qzTopBar').style.width = `${(answered / 36) * 100}%`;
+
+  const ranked = getQuizResults();
+  let barsHtml = ranked.map(item => `
+    <div class="row">
+      <span style="width:230px;font-size:13.5px;font-weight:600">${esc(item.name)}</span>
+      <div class="barwrap"><div class="bar" style="width:${(item.score / 30) * 100}%"></div></div>
+      <span style="width:52px;text-align:right;font-size:13.5px;font-weight:700">${item.score}/30</span>
+    </div>
+  `).join('');
+
+  let ladderHtml = '';
+  if (answered > 0) {
+    const top1 = ranked[0];
+    const top2 = ranked[1];
+    ladderHtml = `
+      <div class="result">
+        <div style="font-size:15px;margin-bottom:6px">
+          <strong>${dict.primaryArchetype}:</strong> <span class="tag" style="background:var(--primary);color:#fff">${esc(top1.name)} (${top1.score}/30)</span><br>
+          <strong>${dict.secondaryArchetype}:</strong> <span class="tag">${esc(top2.name)} (${top2.score}/30)</span>
+        </div>
+        <div class="ladder-container">
+          <div class="ladder-header">
+            <h3>${dict.ladderTitle} — ${esc(top1.name)}</h3>
+            <p>${dict.ladderSub}</p>
+          </div>
+          <div class="ladder-steps">
+            ${top1.ladder.map((step, idx) => `
+              <div class="ladder-step">
+                <span class="ladder-badge lvl-${idx + 1}">${esc(step.lvl)}</span>
+                <div class="ladder-role">${esc(step.role)}</div>
+                <p class="ladder-desc">${esc(step.desc)}</p>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+        <button class="btn" onclick="quizToMap(false)">${dict.btnApplyMap}</button>
+      </div>
+    `;
+  }
+
+  $('qzRes').innerHTML = `<div style="margin-top:16px">${barsHtml}</div>${ladderHtml}`;
+}
+
+function quizToMap(silent) {
+  const ranked = getQuizResults();
+  const top1 = ranked[0];
+  const top2 = ranked[1];
+  S.map.main = `${top1.name} (${top1.score}/30)`;
+  S.map.sub = `${top2.name} (${top2.score}/30)`;
+  S.map.dirs = top1.ladder.map(s => `${s.lvl}: ${s.role}`).join('\n');
+  save();
+  syncBinds();
+  if (!silent) alert(I18N[S.lang].alertMapped);
+}
+
+/* ==================== 1. ENERGY LOG ==================== */
+function addLog() {
+  const dict = I18N[S.lang];
+  const a = $('lgAct').value.trim();
+  if (!a) { alert(dict.alertNoAct); return; }
+  S.log.push({ d: $('lgDate').value, a, f: $('lgFeel').value, b: $('lgFb').value.trim() });
+  save();
+  $('lgAct').value = '';
+  $('lgFb').value = '';
+  renderLog();
+}
+function delLog(i) { S.log.splice(i, 1); save(); renderLog(); }
+function renderLog() {
+  const dict = I18N[S.lang];
+  const feelMap = { '+': '＋', '0': '○', '-': '－' };
+  $('lgBody').innerHTML = S.log.map((r, i) => `
+    <tr>
+      <td>${esc(r.d)}</td><td>${esc(r.a)}</td><td>${feelMap[r.f]}</td><td>${esc(r.b)}</td>
+      <td><button class="btn sec" style="margin:0;padding:3px 8px;font-size:12px" onclick="delLog(${i})">${dict.btnDel}</button></td>
+    </tr>
+  `).join('') || `<tr><td colspan="5" class="muted">${dict.logEmpty}</td></tr>`;
+
+  const countBy = f => {
+    const c = {};
+    S.log.filter(r => r.f === f).forEach(r => c[r.a] = (c[r.a] || 0) + 1);
+    return Object.entries(c).sort((x, y) => y[1] - x[1]).map(([k, n]) => `<span class="tag">${esc(k)}${n > 1 ? ' ×' + n : ''}</span>`).join('') || '—';
+  };
+  $('lgSum').innerHTML = dict.logSummary
+    .replace('{n}', S.log.length)
+    .replace('{p}', countBy('+'))
+    .replace('{m}', countBy('-'));
+}
+
+/* ==================== 3. 5-PERSON FEEDBACK ==================== */
+function renderFb() {
+  const dict = I18N[S.lang];
+  while (S.fb.length < 5) S.fb.push({ who: '', q1: '', q2: '', q3: '', kw: '' });
+  $('fbBox').innerHTML = S.fb.map((r, i) => `
+    <div class="card">
+      <label>${dict.fbWho.replace('{n}', i + 1)}</label>
+      <input type="text" value="${esc(r.who)}" oninput="upFb(${i},'who',this.value)">
+      ${dict.fbQs.map((q, j) => `
+        <label>${esc(q)}</label>
+        <textarea oninput="upFb(${i},'q${j + 1}',this.value)">${esc(r['q' + (j + 1)])}</textarea>
+      `).join('')}
+      <label>${dict.fbKw}</label>
+      <input type="text" value="${esc(r.kw)}" oninput="upFb(${i},'kw',this.value)">
+    </div>
+  `).join('');
   anaFb();
 }
-function upFb(i,k,v){S.fb[i][k]=v;save();if(k==='kw')anaFb();}
-const splitKw=s=>String(s||'').split(/[,，、;；\s]+/).map(x=>x.trim()).filter(Boolean);
-function anaFb(){
-  const c={};S.fb.forEach(r=>new Set(splitKw(r.kw)).forEach(k=>c[k]=(c[k]||0)+1));
-  const arr=Object.entries(c).sort((a,b)=>b[1]-a[1]);
-  $('fbRes').innerHTML=arr.length?'<b>关键词统计：</b>'+arr.map(([k,n])=>`<span class="tag" style="${n>=3?'background:#2B579A;color:#fff':n>=2?'background:#c8d8f0':''}">${esc(k)} ×${n}</span>`).join('')+'<p class="muted">被3人以上提到的（深色）很可能是你的天赋；被2人提到的（浅色）值得继续观察。</p>':'<span class="muted">填写关键词后，这里会自动统计重复出现的词。</span>';
-}
-
-/* ④ 三个圈 */
-const lines=s=>[...new Set(String(s||'').split(/\n+/).map(x=>x.trim()).filter(Boolean))];
-function anaCircles(){
-  const L=lines(S.circles.like),G=lines(S.circles.good),N=lines(S.circles.need);
-  const three=[],two=[];
-  new Set([...L,...G,...N]).forEach(x=>{const n=[L,G,N].filter(a=>a.includes(x)).length;if(n===3)three.push(x);else if(n===2)two.push(x);});
-  $('ciRes').innerHTML=`<b>三圈交汇（最值得投入）：</b>${three.map(t=>`<span class="tag" style="background:#2B579A;color:#fff">${esc(t)}</span>`).join('')||'—'}<br><b>两圈交汇（有潜力）：</b>${two.map(t=>`<span class="tag">${esc(t)}</span>`).join('')||'—'}`;
-}
-
-/* ⑤ 天赋自测 */
-const TYPES=[
- {n:'思考分析型',d:'科研、工程、数据分析、医学研究',q:['我常常追问“为什么”','我喜欢解谜、推理或数学题','我愿意花时间把一个问题研究透']},
- {n:'语言表达型',d:'写作、教学、演讲、传媒、法律',q:['我喜欢写东西或讲故事','别人常说我说话有说服力','我容易用语言打动或安慰别人']},
- {n:'创造设计型',d:'艺术、设计、音乐、建筑',q:['我常有新奇的点子','我对颜色、形状或声音很敏感','我喜欢画画、做音乐或设计东西']},
- {n:'动手实践型',d:'技术、制造、实验、农业',q:['我喜欢拆装、修理或做手工','比起看说明书，我更想直接动手','我做出来的东西常常很实用']},
- {n:'人际关怀型',d:'辅导、护理、心理咨询、社会工作',q:['朋友难过时常来找我倾诉','我能很快察觉别人的情绪','帮助别人让我很有满足感']},
- {n:'组织领导型',d:'策划、管理、项目负责人',q:['我喜欢安排计划和分工','小组活动时我常自然成为带头人','我能把乱糟糟的事理清楚']},
- {n:'身体运动型',d:'体育、舞蹈、康复、户外教育',q:['我喜欢运动或户外活动','我的身体协调性比较好','动起来时我比坐着更有精神']},
- {n:'洞察趋势型',d:'产品、投资、新闻、创业',q:['我常注意到别人没留意的问题或机会','我喜欢关注新事物和新趋势','我经常想“这件事还能怎么做得更好”']}
-];
-function renderQuiz(){
-  let html='',no=1;
-  for(let j=0;j<3;j++)TYPES.forEach((t,i)=>{
-    const k=i+'_'+j,v=S.quiz[k];
-    html+=`<div class="qrow"><span style="flex:1;min-width:220px">${no++}. ${t.q[j]}</span><span>${[1,2,3,4,5].map(n=>`<label><input type="radio" name="q${k}" ${v==n?'checked':''} onchange="S.quiz['${k}']=${n};save();anaQuiz()"> ${n}</label>`).join('')}</span></div>`;
+function upFb(i, k, v) { S.fb[i][k] = v; save(); if (k === 'kw') anaFb(); }
+function anaFb() {
+  const dict = I18N[S.lang];
+  const c = {};
+  S.fb.forEach(r => {
+    const words = String(r.kw || '').split(/[,，、;；]+/).map(x => x.trim()).filter(Boolean);
+    new Set(words).forEach(k => c[k] = (c[k] || 0) + 1);
   });
-  $('qzBox').innerHTML=html;anaQuiz();
-}
-const quizScores=()=>TYPES.map((t,i)=>({n:t.n,d:t.d,s:[0,1,2].reduce((a,j)=>a+(S.quiz[i+'_'+j]||0),0)}));
-function anaQuiz(){
-  const answered=Object.keys(S.quiz).length;
-  const sorted=quizScores().sort((a,b)=>b.s-a.s);
-  let h=`<p class="muted">已作答 ${answered}/24 题</p>`+sorted.map(x=>`<div class="row"><span style="width:96px">${x.n}</span><div class="barwrap"><div class="bar" style="width:${x.s/15*100}%"></div></div><span style="width:48px">${x.s}/15</span></div>`).join('');
-  if(answered===24)h+=`<div class="result"><b>你的主力天赋：</b>${sorted.slice(0,2).map(x=>x.n).join('、')}<br><b>辅助天赋：</b>${sorted.slice(2,4).map(x=>x.n).join('、')}<br><b>可以考虑的方向：</b>${sorted.slice(0,2).map(x=>x.d).join('；')}<br><span class="muted">这只是参考，请结合记录表、反馈和小实验一起判断。</span><br><button class="btn" onclick="quizToMap()">填入我的天赋地图</button></div>`;
-  $('qzRes').innerHTML=h;
-}
-function quizToMap(silent){
-  const s=quizScores().sort((a,b)=>b.s-a.s);
-  S.map.main=s.slice(0,2).map(x=>x.n).join('、');S.map.sub=s.slice(2,4).map(x=>x.n).join('、');
-  save();syncBinds();if(!silent)alert('已填入“天赋地图”，你可以再修改。');
+  const arr = Object.entries(c).sort((a, b) => b[1] - a[1]);
+  $('fbRes').innerHTML = arr.length
+    ? `<strong>${dict.fbStats}</strong>` + arr.map(([k, n]) => `<span class="tag" style="${n >= 3 ? 'background:var(--primary);color:#fff' : ''}">${esc(k)} ×${n}</span>`).join('')
+    : `<span class="muted">${dict.fbHint}</span>`;
 }
 
-/* ⑥ 四看打分 */
-const DIMS=[['like','喜欢'],['good','擅长'],['keep','持续'],['use','有用']];
-const total=c=>DIMS.reduce((a,[k])=>a+ +c[k],0);
-const verdict=t=>t>=16?['核心天赋，值得重点投入','#2e7d32']:t>=12?['有潜力，继续观察与练习','#e69500']:['也许只是爱好，保留这份乐趣','#888'];
-function addCand(){const n=$('cdName').value.trim();if(!n)return;S.cands.push({n:n,like:3,good:3,keep:3,use:3});$('cdName').value='';save();renderCands();}
-function delCand(i){S.cands.splice(i,1);save();renderCands();}
-function upCand(i,k,v){S.cands[i][k]=+v;save();renderCands();}
-function renderCands(){
-  $('cdBox').innerHTML=S.cands.map((c,i)=>{const t=total(c),[v,col]=verdict(t);
-    return `<div class="card"><div class="row" style="justify-content:space-between"><b>${esc(c.n)}</b><button class="btn sec noprint" onclick="delCand(${i})">删除</button></div>${DIMS.map(([k,l])=>`<div class="row"><span style="width:40px">${l}</span><input type="range" min="1" max="5" value="${c[k]}" style="flex:1" oninput="this.nextElementSibling.textContent=this.value" onchange="upCand(${i},'${k}',this.value)"><span>${c[k]}</span></div>`).join('')}<div style="color:${col}"><b>总分 ${t}/20</b> · ${v}</div></div>`;
-  }).join('')||'<p class="muted">先添加一个候选天赋，例如“写作”“讲解题目”“组织活动”。</p>';
-  const rk=S.cands.map(c=>({n:c.n,t:total(c)})).sort((a,b)=>b.t-a.t);
-  $('cdRank').innerHTML=rk.length?'<b>排名：</b>'+rk.map((x,i)=>`<span class="tag">${i+1}. ${esc(x.n)}（${x.t}分）</span>`).join(''):'<span class="muted">添加后，这里会自动排名。</span>';
+/* ==================== 4. THREE CIRCLES ==================== */
+function anaCircles() {
+  const dict = I18N[S.lang];
+  const lines = s => [...new Set(String(s || '').split(/\n+/).map(x => x.trim()).filter(Boolean))];
+  const L = lines(S.circles.like), G = lines(S.circles.good), N = lines(S.circles.need);
+  const three = [], two = [];
+  new Set([...L, ...G, ...N]).forEach(x => {
+    const cnt = [L, G, N].filter(a => a.includes(x)).length;
+    if (cnt === 3) three.push(x);
+    else if (cnt === 2) two.push(x);
+  });
+  $('ciRes').innerHTML = `
+    <strong>${dict.ciThree}</strong>${three.map(t => `<span class="tag" style="background:var(--primary);color:#fff">${esc(t)}</span>`).join('') || '—'}<br>
+    <strong>${dict.ciTwo}</strong>${two.map(t => `<span class="tag">${esc(t)}</span>`).join('') || '—'}
+  `;
 }
 
-/* ⑦ 30天实验 */
-function togDay(i){S.exp.days[i]=!S.exp.days[i];save();renderExp();}
-function renderExp(){
-  const d=S.exp.days;
-  $('exDays').innerHTML=Array.from({length:30},(_,i)=>`<div class="day ${d[i]?'done':''}" onclick="togDay(${i})">${i+1}</div>`).join('');
-  const n=d.filter(Boolean).length;
-  $('exProg').textContent=`已完成 ${n}/30 天`+(n>=30?'，太棒了！请完成下面的复盘。':n>=15?'，已经过半，继续加油！':'');
+/* ==================== 5. 4-CRITERIA SCORING ==================== */
+function addCand() {
+  const n = $('cdName').value.trim();
+  if (!n) return;
+  S.cands.push({ n, like: 3, good: 3, keep: 3, use: 3 });
+  $('cdName').value = '';
+  save();
+  renderCands();
+}
+function delCand(i) { S.cands.splice(i, 1); save(); renderCands(); }
+function upCand(i, k, v) { S.cands[i][k] = +v; save(); renderCands(); }
+function renderCands() {
+  const dict = I18N[S.lang];
+  const dims = dict.scDims;
+  $('cdBox').innerHTML = S.cands.map((c, i) => {
+    const tot = dims.reduce((a, [k]) => a + +c[k], 0);
+    const vText = tot >= 16 ? dict.scVerdictHigh : tot >= 12 ? dict.scVerdictMid : dict.scVerdictLow;
+    const col = tot >= 16 ? 'var(--ok)' : tot >= 12 ? 'var(--warn)' : 'var(--muted)';
+    return `
+      <div class="card">
+        <div class="row" style="justify-content:space-between">
+          <strong>${esc(c.n)}</strong>
+          <button class="btn sec noprint" style="margin:0;padding:3px 8px;font-size:12px" onclick="delCand(${i})">${dict.btnDel}</button>
+        </div>
+        ${dims.map(([k, label]) => `
+          <div class="row">
+            <span style="width:72px;font-size:13px">${label}</span>
+            <input type="range" min="1" max="5" value="${c[k]}" style="flex:1" onchange="upCand(${i},'${k}',this.value)">
+            <span style="width:16px;font-weight:600">${c[k]}</span>
+          </div>
+        `).join('')}
+        <div style="color:${col};font-size:13.5px;margin-top:6px"><strong>${tot}/20</strong> · ${vText}</div>
+      </div>
+    `;
+  }).join('');
+
+  const rk = S.cands.map(c => ({ n: c.n, t: dims.reduce((a, [k]) => a + +c[k], 0) })).sort((a, b) => b.t - a.t);
+  $('cdRank').innerHTML = rk.length
+    ? `<strong>${dict.scRank}</strong>` + rk.map((x, i) => `<span class="tag">${i + 1}. ${esc(x.n)} (${x.t}/20)</span>`).join('')
+    : '—';
 }
 
-/* ⑧ 90天计划 */
-const PLAN=[
- ['第1周：收集线索',['开始填写“精力记录表”','写下“轻松却出色”的事','完成童年回溯','请五个人给我反馈']],
- ['第2–4周：整理与选择',['画出“三个圈”','选出2–3个想尝试的方向','开始一个“30天小实验”']],
- ['第5–8周：验证与打分',['完成小实验复盘','用“四看标准”给每个方向打分','完成天赋类型自测','采访一位相关领域的前辈或做一次体验']],
- ['第9–12周：写下天赋地图',['填写“我的天赋地图”','和父母分享我的发现','定下接下来的三个行动','设定半年后更新的日期']]
-];
-function renderPlan(){
-  let tot=0,done=0;
-  $('plBox').innerHTML=PLAN.map(([h,ts],i)=>`<div class="card"><b>${h}</b>${ts.map((t,j)=>{const k=i+'_'+j;tot++;if(S.plan[k])done++;return `<div class="row"><input type="checkbox" ${S.plan[k]?'checked':''} onchange="S.plan['${k}']=this.checked;save();renderPlan()"><span>${t}</span></div>`;}).join('')}</div>`).join('');
-  $('plProg').innerHTML=`<div class="row"><span>总进度</span><div class="barwrap"><div class="bar" style="width:${done/tot*100}%;background:var(--ok)"></div></div><span>${done}/${tot}</span></div>`;
+/* ==================== 6. 30-DAY EXPERIMENT ==================== */
+function togDay(i) { S.exp.days[i] = !S.exp.days[i]; save(); renderExp(); }
+function renderExp() {
+  const dict = I18N[S.lang];
+  const d = S.exp.days;
+  $('exDays').innerHTML = Array.from({ length: 30 }, (_, i) => `
+    <div class="day ${d[i] ? 'done' : ''}" onclick="togDay(${i})">${i + 1}</div>
+  `).join('');
+  const n = d.filter(Boolean).length;
+  $('exProg').textContent = dict.exDone.replace('{n}', n);
 }
 
-/* ⑨ 天赋地图 */
-function autoMap(){
-  if(Object.keys(S.quiz).length===24)quizToMap(true);
-  const rk=S.cands.map(c=>({n:c.n,t:total(c)})).sort((a,b)=>b.t-a.t).slice(0,3);
-  if(rk.length)S.map.dirs=rk.map(x=>x.n).join('、');
-  save();syncBinds();
-  alert('已根据自测和打分结果生成，你可以继续修改。');
+/* ==================== 7. 90-DAY PLAN ==================== */
+function renderPlan() {
+  const dict = I18N[S.lang];
+  let tot = 0, done = 0;
+  $('plBox').innerHTML = dict.planWeeks.map(([head, tasks], i) => `
+    <div class="card">
+      <strong>${esc(head)}</strong>
+      ${tasks.map((t, j) => {
+        const k = `${i}_${j}`;
+        tot++;
+        if (S.plan[k]) done++;
+        return `
+          <div class="row">
+            <input type="checkbox" ${S.plan[k] ? 'checked' : ''} onchange="S.plan['${k}']=this.checked;save();renderPlan()">
+            <span style="font-size:13.5px">${esc(t)}</span>
+          </div>
+        `;
+      }).join('')}
+    </div>
+  `).join('');
+  $('plProg').innerHTML = `
+    <div class="row">
+      <span style="font-weight:600">${dict.planTotal}</span>
+      <div class="barwrap"><div class="bar" style="width:${(done / tot) * 100}%;background:var(--ok)"></div></div>
+      <span style="font-weight:600">${done}/${tot}</span>
+    </div>
+  `;
 }
-function printMap(){document.body.classList.add('pm');window.print();document.body.classList.remove('pm');}
 
-/* 备份与恢复 */
-function exportData(){
-  const b=new Blob([JSON.stringify(S,null,2)],{type:'application/json'});
-  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='我的天赋探索记录.json';a.click();
+/* ==================== 8. MAP & BACKUP ==================== */
+function autoMap() {
+  if (Object.keys(S.quiz).length > 0) quizToMap(true);
+  const dims = I18N[S.lang].scDims;
+  const rk = S.cands.map(c => ({ n: c.n, t: dims.reduce((a, [k]) => a + +c[k], 0) })).sort((a, b) => b.t - a.t).slice(0, 3);
+  if (rk.length && !S.map.dirs) S.map.dirs = rk.map(x => x.n).join(', ');
+  save();
+  syncBinds();
+  alert(I18N[S.lang].alertMapped);
 }
-function importData(f){
-  if(!f)return;const r=new FileReader();
-  r.onload=()=>{try{S=Object.assign(JSON.parse(JSON.stringify(def)),JSON.parse(r.result));save();location.reload();}catch(e){alert('文件格式不正确');}};
+function printMap() { document.body.classList.add('pm'); window.print(); document.body.classList.remove('pm'); }
+
+function exportData() {
+  const b = new Blob([JSON.stringify(S, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(b);
+  a.download = `talent-career-ladder-${S.lang}.json`;
+  a.click();
+}
+function importData(f) {
+  if (!f) return;
+  const r = new FileReader();
+  r.onload = () => {
+    try {
+      S = Object.assign(JSON.parse(JSON.stringify(def)), JSON.parse(r.result));
+      save();
+      location.reload();
+    } catch (e) { alert('Invalid JSON file'); }
+  };
   r.readAsText(f);
 }
-function resetAll(){if(confirm('确定清空所有记录吗？此操作无法撤销。')){localStorage.removeItem(KEY);location.reload();}}
+function resetAll() {
+  if (confirm(I18N[S.lang].confirmReset)) {
+    localStorage.removeItem(KEY);
+    location.reload();
+  }
+}
 
-/* 初始化 */
-$('lgDate').valueAsDate=new Date();
-syncBinds();renderLog();renderFb();anaCircles();renderQuiz();renderCands();renderExp();renderPlan();
+/* ==================== INIT ==================== */
+$('lgDate').valueAsDate = new Date();
+syncBinds();
+setLang(S.lang || 'zh');
 </script>
 </body>
 </html>
-
-
